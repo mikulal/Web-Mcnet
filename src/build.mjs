@@ -54,7 +54,7 @@ const FOTKY = {
   'detmarovice-buben-s-kabelem': { w: 1200, h: 1078, alt: 'Buben s optickým kabelem a zafukovací stroj, Teplárna Dětmarovice' },
   'ibc-ostrava-svazky-kabelu': { w: 1000, h: 1414, alt: 'Svazky datových kabelů v otevřeném rozvaděči, IBC Ostrava' },
   'ibc-ostrava-svitidla': { w: 1200, h: 1152, alt: 'Řada svítidel v podhledu, IBC Ostrava' },
-  'opticka-vana-konektory': { w: 1100, h: 1507, alt: 'Otevřená optická vana s konektory a kazetou svarů' },
+  'opticka-vana-konektory': { w: 1100, h: 1566, alt: 'Otevřená optická vana s konektory a kazetou svarů' },
   'rozvadec-opticky-panel': { w: 1100, h: 1165, alt: 'Rozvaděč s optickým panelem a napájecí lištou' },
 };
 

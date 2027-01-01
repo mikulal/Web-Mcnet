@@ -10,7 +10,7 @@ F = {
  'detmarovice-buben-s-kabelem': ('zafukovani-buben', (.08, .30, 1, .92), 1200, 1.0),
  'ibc-ostrava-svazky-kabelu': ('rozvadec-kabelaz', (.30, .02, .96, .72), 1000, .9),
  'ibc-ostrava-svitidla': ('svitidla-podhled', (0, 0, 1, .72), 1200, .95),
- 'opticka-vana-konektory': ('vana-24-zelena', (.16, .10, .88, .84), 1100, .85),
+ 'opticka-vana-konektory': ('vana-24-zelena', (.04, 0, .87, 1), 1100, .85),
  'rozvadec-opticky-panel': ('rozvadec-triton', (.13, .20, .86, .78), 1100, 1.05),
 }
 stops = np.array([0, .28, .62, 1.0]); cols = np.array([[6, 20, 35], [24, 58, 89], [136, 162, 184], [240, 245, 248]], float)

@@ -107,6 +107,7 @@ Odborné stránky bez data, 500–900 slov, strukturované H2/H3, bez marketingu
 - Podstránka má v hlavičce jen jedno vlákno, ve stejné barvě jako na úvodu, a vpravo fotku (`"foto"` v meta).
 - Nedělat z obsahu stejné sloupce a karty. Přehledy jsou souvislý text nebo prostý seznam.
 - Nepoužívat: čísla 01/02/03 u sekcí, šipky za odkazy, popisky verzálkami, řetězce „A · B · C“, stíny, gradienty, ikonky, countery, hvězdičky, chatbota.
+- Zdroj fotek: vyčištěné verze z `mcnet-profil/zdroj/foto-upravene` mají přednost před `foto-original`.
 - Fotky sjednocuje modrý dvoutón a těsný výřez: `python3 tools/fotky.py <složka s originály>`. Syrové fotky z telefonu na web nedávat (Luboš 1. 1. 2027: „vůbec nezapadají“).
 - Fotky výhradně vlastní, JPEG + WebP, max. 1600 px, bez EXIF, s rozměry a popisným `alt`. Seznam je ve `FOTKY` v `src/build.mjs`. Pokud místo fotky neznáme, nepíšeme ho.
 
