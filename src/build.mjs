@@ -4,7 +4,7 @@
 // Výstup: public/**/*.html, public/sitemap.xml, PLACEHOLDERY.md
 // Vygenerované HTML je součástí repa, Cloudflare Pages nic nesestavuje.
 
-import { vlakno, koncovka, obalkaMobil } from './kresby.mjs';
+import { vlakno, arealBudovy, arealKonce, arealBody, kresba, maKresbu, schemaTeplarna } from './kresby.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -91,17 +91,21 @@ const TRASY = [
 const BARVA = Object.fromEntries([...SLUZBY, ...OBORY, ...TRASY].map(([u], i) => [u, VLAKNA[11 - i]]));
 const barvaStranky = (page) => BARVA[page.url] || VLAKNA[page.url.startsWith('/reference/') ? 1 : page.url.startsWith('/know-how/') ? 3 : 0];
 const konektor = (c) => `<svg class="kon" aria-hidden="true" width="64" height="20" viewBox="0 0 64 20">${vlakno('M0 10H42', c, 2.5)}<rect x="40" y="6" width="20" height="8" rx="1" fill="${c}"${c === '#ffffff' ? ' stroke="#8ba1b5"' : ''}/></svg>`;
-// Svazek na úvodu podle obálky profilu: z koncovek vpravo vede každé vlákno k jednomu řádku. Výšky řádků musí souhlasit s .blok a .vyvody ve style.css.
+// Svazek na úvodu: z každé budovy areálu vede vlákno k jednomu řádku. Výšky řádků musí souhlasit s .blok a .vyvody ve style.css.
 function svazekUvod() {
   const HERO = 640, radky = [
     ...SLUZBY.map((_, i) => HERO + 190 + i * 92), ...OBORY.map((_, i) => HERO + 830 + i * 72), ...TRASY.map((_, i) => HERO + 1440 + i * 84),
   ];
   const cx = 172, cy = HERO - 10, q = 14;
   const d = radky.map((y, n) => {
-    const i = 11 - n, x = i * 8 + 3, r = cx - x, yy = y + 17, h = cy - r, r1 = 20 + i * 8, xv = 690 + r1, yp = 70 + i * 29, r2 = 24 + (11 - i) * 8;
-    return `${vlakno(`M1160 ${yp}H${xv + r2}A${r2} ${r2} 0 0 0 ${xv} ${yp + r2}V${h - r1}A${r1} ${r1} 0 0 1 690 ${h}H${cx}A${r} ${r} 0 0 0 ${x} ${cy}V${yy - q}A${q} ${q} 0 0 0 ${x + q} ${yy}H184`, VLAKNA[i], 3, ' class="vl" pathLength="1"')}${koncovka(1158, yp, VLAKNA[i])}<rect class="kn" x="182" y="${yy - 4}" width="20" height="8" rx="1" fill="${VLAKNA[i]}"${VLAKNA[i] === '#ffffff' ? ' stroke="#8ba1b5"' : ''}/>`;
+    const i = 11 - n, x = i * 8 + 3, r = cx - x, yy = y + 17, [bx, by] = arealKonce[i];
+    return `${vlakno(`M${bx} ${by}V${cy - r - q}A${q} ${q} 0 0 1 ${bx - q} ${cy - r}H${cx}A${r} ${r} 0 0 0 ${x} ${cy}V${yy - q}A${q} ${q} 0 0 0 ${x + q} ${yy}H184`, VLAKNA[i], 2.5, ' class="vl" pathLength="1"')}<rect class="kn" x="182" y="${yy - 4}" width="20" height="8" rx="1" fill="${VLAKNA[i]}"${VLAKNA[i] === '#ffffff' ? ' stroke="#8ba1b5"' : ''}/>`;
   });
-  return `<svg class="svazek" aria-hidden="true" width="210" height="2300" viewBox="0 0 210 2300">${d.join('')}</svg>`;
+  return `<svg class="svazek" aria-hidden="true" width="210" height="2300" viewBox="0 0 210 2300">${arealBudovy}${d.join('')}${arealBody}</svg>`;
+}
+// Totéž na mobil: jen areál, vlákna odcházejí vlevo
+function arealMobil() {
+  return `<svg class="areal" aria-hidden="true" viewBox="630 100 700 470">${arealBudovy}${arealKonce.map(([x, y], i) => vlakno(`M${x} ${y}V${448 + i * 9}A14 14 0 0 1 ${x - 14} ${462 + i * 9}H0`, VLAKNA[i], 2.5)).join('')}${arealBody}</svg>`;
 }
 const radek = ([u, t, p], tag) => `<li>${konektor(BARVA[u])}<${tag}><a href="${u}">${esc(t)}</a></${tag}><p>${esc(p)}</p></li>`;
 
@@ -209,7 +213,8 @@ function render(tpl) {
       case 'osoby': return firma.kontakty.map((k) => `<div><dt>${esc(k.role[0].toUpperCase() + k.role.slice(1))}</dt><dd>${esc(k.jmeno)}${k.email ? `<br><a href="mailto:${esc(k.email)}">${esc(k.email)}</a>` : ''}</dd></div>`).join('\n            ');
 case 'svg': { const [n, cls] = arg.split('|'); return `<figure class="diagram ${cls || ''}">${svg(n)}</figure>`; }
       case 'kresba': return svg(arg);
-      case 'obalka': return obalkaMobil(VLAKNA);
+      case 'areal': return arealMobil();
+      case 'schema_teplarna': return schemaTeplarna(TRASY.map(([u]) => BARVA[u]));
       case 'svazek': return svazekUvod();
       case 'vyvody': return parts.vyvody(arg);
       case 'rozcestnik': return parts.rozcestnik(arg);
@@ -374,12 +379,13 @@ function layout(page) {
   }<li aria-current="page">${esc(m.crumb || m.h1)}</li></ol></nav>`;
 
   const barva = barvaStranky(page);
-  const head = m.h1 ? `<section class="page-head">
+  const head = m.h1 ? `<section class="page-head${maKresbu(m.kresba) ? ' s-kresbou' : ''}">
+    ${maKresbu(m.kresba) ? kresba(m.kresba, barva) : ''}
     <div class="wrap">
       ${crumbs}
       <h1>${esc(m.h1)}</h1>
       ${m.lead ? `<p class="lead">${m.lead}</p>` : ''}
-      <svg class="vlakno" aria-hidden="true" width="104" height="24" viewBox="0 0 104 24">${vlakno('M-3000 12H84', barva, 3)}<rect x="82" y="7" width="22" height="10" rx="1" fill="${barva}"/></svg>
+      ${maKresbu(m.kresba) ? '' : `<svg class="vlakno" aria-hidden="true" width="104" height="24" viewBox="0 0 104 24">${vlakno('M-3000 12H84', barva, 3)}<rect x="82" y="7" width="22" height="10" rx="1" fill="${barva}"/></svg>`}
     </div>
   </section>` : '';
 
