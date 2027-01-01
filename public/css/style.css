@@ -48,9 +48,7 @@ figcaption{padding-top:10px;font-size:16px;line-height:1.45;color:var(--muted)}
 .hero .wrap{padding-top:68px}
 .hero .wrap>*{max-width:min(600px,calc(50vw - 64px))}
 .hero .lead{margin:22px 0 26px}
-.hero picture{position:absolute;top:0;bottom:0;left:50%;right:0}
-.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 34%}
-.hero .pruh{display:none}
+.areal{display:none}
 .uvod-telo{position:relative;height:1800px}
 .svazek{position:absolute;left:32px;top:-640px;overflow:visible;max-width:none;pointer-events:none}
 .blok{position:absolute;left:266px;right:32px}
@@ -66,18 +64,17 @@ figcaption{padding-top:10px;font-size:16px;line-height:1.45;color:var(--muted)}
 .dovetek{position:absolute;top:558px;margin:0;color:var(--muted)}
 .blok-trasy .lead{margin-top:18px}
 .blok-trasy .ph{position:absolute;left:calc(100% + 48px);width:380px;top:0}
-@media (min-width:1344px){.blok-trasy .ph{width:calc(380px + (100vw - 1280px)/2 - 32px)}.blok-trasy .ph img{height:460px;object-fit:cover}.svazek{left:32px}}
+@media (min-width:1344px){.blok-trasy .ph{width:calc(380px + (100vw - 1280px)/2 - 32px)}}
 @keyframes kresli{from{stroke-dasharray:1 1;stroke-dashoffset:.72}to{stroke-dasharray:1 1;stroke-dashoffset:0}}
 @keyframes ukaz{from{opacity:0}}
 .vl{animation:kresli 2s cubic-bezier(.4,0,.2,1)}.kn{animation:ukaz .3s 1.7s backwards}
 @media (prefers-reduced-motion:reduce){.vl,.kn{animation:none}}
 
-/* Další zakázky: fotka k levému okraji, souvislý text */
-.dalsi{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:#fff}
-.dalsi .ph,.dalsi picture,.dalsi img{height:100%}
-.dalsi img{width:100%;object-fit:cover;max-height:760px}
-.dalsi-text{padding:96px 32px 88px clamp(32px,6vw,96px);max-width:820px}
-.dalsi ul{list-style:none;margin:32px 0 28px}
+/* Další zakázky: nadpis vlevo, souvislý text vpravo */
+.dalsi{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px 32px;padding-top:104px;padding-bottom:24px}
+.dalsi ul{list-style:none;margin:6px 0 28px;max-width:720px}
+.schema-tep{display:block;width:100%;height:auto;font-size:17px;fill:var(--muted);font-weight:700}
+.schema-tep text{fill:var(--navy)}.schema-tep text[fill]{fill:#fff}
 .dalsi li{font-size:clamp(19px,1.7vw,22px);line-height:1.5;margin-bottom:22px}
 .dalsi li a{font-weight:700}
 .stavby{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px clamp(40px,8vw,120px);padding-top:104px;padding-bottom:112px;align-items:end}
@@ -88,7 +85,7 @@ figcaption{padding-top:10px;font-size:16px;line-height:1.45;color:var(--muted)}
 .mapa-pas h2,.mapa-pas a{color:#fff}
 .mapa-pas h2{margin-bottom:20px}
 
-/* Hlavička podstránky: jedno vlákno, vpravo fotka */
+/* Hlavička podstránky: jedno vlákno, vpravo kresba */
 .page-head{position:relative;overflow:hidden;background:var(--navy);color:#fff}
 .page-head h1{color:#fff}
 .page-head .wrap{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;padding-top:28px;padding-bottom:44px;min-height:330px}
@@ -98,11 +95,9 @@ figcaption{padding-top:10px;font-size:16px;line-height:1.45;color:var(--muted)}
 .vlakno{margin-top:auto;overflow:visible;position:relative;top:0;flex:none}
 .page-head .lead+.vlakno,.page-head h1+.vlakno{margin-top:auto}
 .page-head .lead{margin-bottom:36px}
-.s-fotkou .wrap{min-height:440px}
-.s-fotkou .wrap>*{max-width:min(620px,calc(56vw - 64px))}
-.s-fotkou picture{position:absolute;top:0;bottom:0;left:58%;right:0}
-.s-fotkou picture img{width:100%;height:100%;object-fit:cover}
-.s-fotkou .vlakno{margin-left:min(620px,calc(58vw - 190px))}
+.s-kresbou .wrap{min-height:420px;padding-bottom:64px}
+.s-kresbou .wrap>*{max-width:min(600px,calc(56vw - 64px))}
+.kresba{position:absolute;bottom:18px;left:max(58%,calc(50% + 90px));overflow:visible;max-width:none}
 .crumbs{display:flex;flex-wrap:wrap;gap:2px 8px;margin:0;padding:0;list-style:none;font-size:16px;color:var(--na-modre)}
 .crumbs li+li::before{content:"/";margin-right:8px}
 .crumbs a{color:var(--na-modre)}.crumbs a:hover{color:#fff}
@@ -127,9 +122,9 @@ figcaption{padding-top:10px;font-size:16px;line-height:1.45;color:var(--muted)}
 .trasy section{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:12px 48px}
 .trasy h2{font-size:26px;line-height:1.25}
 .trasy .schema{grid-column:2;grid-row:1/span 2;margin:0}
-.dvojfoto{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;padding-bottom:96px;align-items:start}
-.dvojfoto img{width:100%;height:520px;object-fit:cover}
-.dvojfoto figcaption{padding-left:32px}
+.dvojfoto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-bottom:96px;align-items:start}
+.dvojfoto img{width:100%;height:300px;object-fit:cover}
+.prose figure{max-width:420px}
 .kontakt{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px clamp(40px,8vw,120px)}
 .osoba{font-size:24px;line-height:1.6;margin-bottom:32px}
 
@@ -198,14 +193,14 @@ figcaption{padding-top:10px;font-size:16px;line-height:1.45;color:var(--muted)}
   .hero{height:auto;min-height:0;display:flex;flex-direction:column-reverse}
   .hero .wrap{width:100%;padding-top:44px;padding-bottom:28px}
   .hero .wrap>*{max-width:620px}
-  .hero picture{position:static;height:min(64vw,420px)}
-  .hero .pruh{display:block;position:absolute;left:0;bottom:22px;width:100%;height:84px;max-width:none}
+  .areal{display:block;width:100%;height:auto;max-height:440px}.areal path[stroke]{vector-effect:non-scaling-stroke}
+  .kresba{width:42vw;height:auto}
   .uvod-telo{height:auto;padding-top:64px;padding-bottom:72px;display:flex;flex-direction:column;gap:64px}
   .blok,.blok-sluzby,.blok-obory,.blok-trasy,.vyvody,.dovetek,.blok-trasy .ph{position:static;width:auto}
   .blok .vyvody{margin-top:26px}
   .vyvody li,.vyvody-trasy li{display:block;height:auto;position:relative;padding:0 0 22px 76px}
   .vyvody .kon{display:block;position:absolute;left:-32px;top:7px;overflow:visible;width:84px;height:20px}
-  .blok-trasy .ph{margin-top:16px}.blok-trasy .ph img{width:100%;max-height:440px;object-fit:cover}
+  .blok-trasy .ph{margin-top:16px}.schema-tep{max-width:420px}
 }
 @media (max-width:820px){
   body{font-size:17px}
@@ -213,24 +208,22 @@ figcaption{padding-top:10px;font-size:16px;line-height:1.45;color:var(--muted)}
   .site-bar{min-height:66px}
   .vyvody .kon{left:-20px}.vyvody li,.vyvody-trasy li{padding-left:72px}
   .dalsi,.stavby,.mapa-pas .wrap,.ref-skupina,.trasy section,.dvojfoto,.kontakt,.clanek,.poptavka,.foot-dole{grid-template-columns:minmax(0,1fr)}
-  .dalsi img{max-height:360px}
-  .dalsi-text{padding:56px 20px 24px}
+  .dalsi{padding-top:56px;padding-bottom:16px}
   .stavby{padding-top:48px;padding-bottom:64px}
   .mapa-pas .wrap{padding-top:56px;padding-bottom:24px}
   .mp{width:100vw!important;max-width:none;margin-left:-20px}
-  .page-head .wrap,.s-fotkou .wrap{min-height:0;padding-top:16px;padding-bottom:28px}
+  .page-head .wrap,.s-kresbou .wrap{min-height:0;padding-top:16px;padding-bottom:28px}
   .page-head h1{margin-top:22px}.page-head .lead{margin-bottom:28px}
-  .s-fotkou .wrap>*{max-width:none}
-  .s-fotkou{display:flex;flex-direction:column-reverse}
-  .s-fotkou picture{position:static;height:58vw}
-  .s-fotkou .vlakno{margin-left:0}
+  .s-kresbou .wrap>*{max-width:none}.s-kresbou .wrap{padding-bottom:0}
+  .s-kresbou{display:flex;flex-direction:column-reverse}
+  .kresba{position:static;display:block;width:calc(100% - 40px);margin:0 20px 8px}
   .telo,.sec{padding-top:48px;padding-bottom:64px}
   .rozcestnik li{padding-left:72px;padding-bottom:34px}.rozcestnik .kon{left:-12px}
   .rozcestnik h2{line-height:1.25;padding-top:8px}
   .ref-skupina{padding-top:48px}
   .trasy .schema{grid-column:auto;grid-row:auto}
   .schema{padding:24px 20px}.dodavka svg{margin-left:-20px;width:60px}
-  .dvojfoto img{height:320px}.dvojfoto figcaption{padding-left:20px}
+  .dvojfoto img{height:240px}
   .kv div{grid-template-columns:130px minmax(0,1fr)}
   .poptavka{padding:56px 0 44px}
   .foot-nav b{display:block;color:var(--na-modre)}.foot-nav p{margin-bottom:16px}.foot-nav a{padding:5px 0}

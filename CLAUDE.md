@@ -102,9 +102,10 @@ Odborné stránky bez data, 500–900 slov, strukturované H2/H3, bez marketingu
 
 - Barvy: tmavě modrá `#0d2b45`, bílá, světle šedá `#f1f4f7`, text `#16222d`, vedlejší `#4a5764`. Žádná krémová ani cihlová.
 - Písmo Instrument Sans 400 a 700, self-hosted v `public/fonts/`. Žádné strojopisné písmo.
-- Hlavní prvek je svazek 12 vláken v barvách značení (`src/svg/svazek-*.svg`, `pruh.svg`). Tyto barvy patří jen kresbě vláken, ne textu, tlačítkům ani plochám.
+- Hlavní prvek je svazek 12 tenkých vláken (2,5 px, konektor 20 × 8) v barvách značení (`src/build.mjs`). Luboš 1. 1. 2027: čáry tenčí a méně výrazné. Barvy patří jen kresbě vláken, ne textu, tlačítkům ani plochám.
+- Úvod, služby a obory nese grafika, fotky jsou jen menší na stránkách konkrétních referencí (Luboš 1. 1. 2027: na reálné fotky moc nevěří, víc na něj působí grafika). Doporučení agentury, čeká na potvrzení.
 - Úvod: svazek vede z úvodní plochy dolů a každé z 12 vláken končí u jednoho řádku (5 služeb, 4 obory, 3 trasy v Dětmarovicích). Kreslí ho `svazekUvod()` v `src/build.mjs`, výšky řádků musí souhlasit s `.blok` a `.vyvody` ve `style.css`. Při načtení se jednou vykreslí, respektuje omezený pohyb.
-- Podstránka má v hlavičce jen jedno vlákno, ve stejné barvě jako na úvodu, a vpravo fotku (`"foto"` v meta).
+- Podstránka má v hlavičce jedno vlákno ve stejné barvě jako na úvodu. Služby, obory a stránka pro zhotovitele mají vpravo kresbu, do které vlákno vede (`"kresba"` v meta, kresby v `src/kresby.mjs`).
 - Nedělat z obsahu stejné sloupce a karty. Přehledy jsou souvislý text nebo prostý seznam.
 - Nepoužívat: čísla 01/02/03 u sekcí, šipky za odkazy, popisky verzálkami, řetězce „A · B · C“, stíny, gradienty, ikonky, countery, hvězdičky, chatbota.
 - Zdroj fotek: vyčištěné verze z `mcnet-profil/zdroj/foto-upravene` mají přednost před `foto-original`.
