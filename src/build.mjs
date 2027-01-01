@@ -4,7 +4,7 @@
 // Výstup: public/**/*.html, public/sitemap.xml, PLACEHOLDERY.md
 // Vygenerované HTML je součástí repa, Cloudflare Pages nic nesestavuje.
 
-import { vlakno, arealBudovy, arealKonce, arealBody, kresba, maKresbu, schemaTeplarna } from './kresby.mjs';
+import { vlakno, arealBudovy, arealKonce, arealBody, kresba, maKresbu } from './kresby.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -68,7 +68,7 @@ const svg = (n) => {
 // Barvy vláken podle značení. Jen pro kresbu vláken, nikdy pro text a plochy.
 const VLAKNA = ['#2f7fd6', '#ff8a1f', '#2fa84f', '#8a5a34', '#8b98a5', '#ffffff', '#e0322f', '#11161c', '#ffd21f', '#8a4fc0', '#ff8fb4', '#2cc5c9'];
 
-// Každé vlákno svazku vede na úvodní stránce k jedné službě, oboru nebo trase
+// Každé vlákno svazku vede na úvodní stránce k jedné službě, oboru nebo další stránce
 // a stejnou barvu má i hlavička té stránky. Pořadí shora dolů, v svazku zprava doleva.
 const SLUZBY = [
   ['/sluzby/opticke-trasy', 'Optické trasy', 'Propojíme budovy v areálu: chráničky, zafouknutí kabelu, sváry a ukončení v rozvaděčích.', 'Jednovidová vlákna G.652D a G.657, mnohovidová OM3 až OM5, mikrotrubičky.'],
@@ -83,18 +83,18 @@ const OBORY = [
   ['/pro-zadavatele/zdravotnictvi', 'Nemocnice', 'Počítáme s požárními úseky a s provozem oddělení.', 'Pracovali jsme v Městské nemocnici Ostrava na Fifejdách.'],
   ['/pro-zadavatele/obce-a-urady', 'Obce a úřady', 'Známe stavby v bezpečnostním režimu.', 'Pracovali jsme pro Moravskoslezský kraj a Policii ČR.'],
 ];
-const TRASY = [
-  ['/reference/detmarovice-so04-so09', 'SYSTHERM', 'Z nové kotelny do správní budovy, 300 metrů, 24 vláken.'],
-  ['/reference/detmarovice-so06-so09', 'DELAUDA', 'Mezi objekty SO06 a SO09, 250 metrů, 24 vláken.'],
-  ['/reference/detmarovice-kotelna-so06-docasny-velin', 'ČEZ ESL', 'Z kotelny do dočasného velínu, 300 metrů, 4 vlákna.'],
+const DALSI = [
+  ['/pro-zhotovitele', 'Pro zhotovitele', 'Máte v zakázce optiku? Naceníme ji položku po položce podle vašeho výkazu výměr.'],
+  ['/know-how/', 'Odborné texty', 'Co patří do výkazu výměr, jak poznat neúplný měřicí protokol a co znamená třída B2ca.'],
+  ['/o-firme', 'O firmě', 'Základny máme v Ostravě a ve Frýdku-Místku, za zakázkou jezdíme po celé republice.'],
 ];
-const BARVA = Object.fromEntries([...SLUZBY, ...OBORY, ...TRASY].map(([u], i) => [u, VLAKNA[11 - i]]));
+const BARVA = Object.fromEntries([...SLUZBY, ...OBORY, ...DALSI].map(([u], i) => [u, VLAKNA[11 - i]]));
 const barvaStranky = (page) => BARVA[page.url] || VLAKNA[page.url.startsWith('/reference/') ? 1 : page.url.startsWith('/know-how/') ? 3 : 0];
 const konektor = (c) => `<svg class="kon" aria-hidden="true" width="64" height="20" viewBox="0 0 64 20">${vlakno('M0 10H42', c, 2.5)}<rect x="40" y="6" width="20" height="8" rx="1" fill="${c}"${c === '#ffffff' ? ' stroke="#8ba1b5"' : ''}/></svg>`;
 // Svazek na úvodu: z každé budovy areálu vede vlákno k jednomu řádku. Výšky řádků musí souhlasit s .blok a .vyvody ve style.css.
 function svazekUvod() {
   const HERO = 640, radky = [
-    ...SLUZBY.map((_, i) => HERO + 190 + i * 92), ...OBORY.map((_, i) => HERO + 830 + i * 72), ...TRASY.map((_, i) => HERO + 1440 + i * 84),
+    ...SLUZBY.map((_, i) => HERO + 190 + i * 92), ...OBORY.map((_, i) => HERO + 830 + i * 72), ...DALSI.map((_, i) => HERO + 1258 + i * 72),
   ];
   const cx = 172, cy = HERO - 10, q = 14;
   const d = radky.map((y, n) => {
@@ -102,6 +102,19 @@ function svazekUvod() {
     return `${vlakno(`M${bx} ${by}V${cy - r - q}A${q} ${q} 0 0 1 ${bx - q} ${cy - r}H${cx}A${r} ${r} 0 0 0 ${x} ${cy}V${yy - q}A${q} ${q} 0 0 0 ${x + q} ${yy}H184`, VLAKNA[i], 2.5, ' class="vl" pathLength="1"')}<rect class="kn" x="182" y="${yy - 4}" width="20" height="8" rx="1" fill="${VLAKNA[i]}"${VLAKNA[i] === '#ffffff' ? ' stroke="#8ba1b5"' : ''}/>`;
   });
   return `<svg class="svazek" aria-hidden="true" width="210" height="2300" viewBox="0 0 210 2300">${arealBudovy}${d.join('')}${arealBody}</svg>`;
+}
+// Úvod: jedna zakázka podle toho, kdo se ptá. Bez skriptu jsou vidět všechny pod sebou, přepíná public/js/menu.js.
+function ukazky() {
+  const T = (x) => `<div class="schema">${x.map((u) => parts.trasa(refBySlug[u].trasa)).join('')}</div>`, D = (x) => `<div class="schema">${parts.dodavka(x)}</div>`;
+  const list = [
+    ['Průmyslový areál', 'Teplárna Dětmarovice, 2026', '/reference/teplarna-detmarovice', 'Tři optické trasy pro tři objednatele, dohromady 850 metrů a 104 svarů. Část práce šla z plošiny a z lešení ve výšce do 12 metrů.', T(['detmarovice-so04-so09', 'detmarovice-so06-so09', 'detmarovice-kotelna-so06-docasny-velin'])],
+    ['Školu', 'Matiční gymnázium Ostrava, 2026', '/reference/maticni-gymnazium-ostrava', 'Škola měnila Wi‑Fi, přepínače, firewall i úložiště. Dodali jsme je, nastavili a zaškolili správce.', D(refBySlug['maticni-gymnazium-ostrava'].dodavka.slice(0, 5))],
+    ['Nemocnici', 'Městská nemocnice Ostrava, Fifejdy, 2022 až 2024', '/reference/nemocnice-fifejdy-arealove-rozvody-mar', 'Páteřní rozvody pro měření a regulaci v celém areálu nemocnice. Nejdřív trasy, potom aktivní prvky a nastavení sítě.', D([['13 předávacích stanic', 'propojených jednou sítí'], ['Trasy do 5 kilometrů', 'dokončené v únoru 2023'], ['Aktivní prvky', 'osazené a nastavené do září 2024']])],
+    ['Úřad', 'IBC Ostrava pro Moravskoslezský kraj, 2026', '/reference/ibc-ostrava-slaboproude-kabelaze', 'Kraj rozšiřoval kanceláře. Data, silnoproud i osvětlení jsme dodali přímo jemu, během ledna a února.', D([['120 datových portů', '60 dvojitých zásuvek Cat6'], ['6 600 metrů kabelu', 'třída reakce na oheň B2ca-s1,d1,a1'], ['Silnoproud a osvětlení', 'řízení DALI'], ['Podklady k předání', 'měřicí protokoly, revize, skutečné provedení']])],
+    ['Stavbu jako zhotovitel', 'Střední umělecká škola Ostrava, 2025', '/reference/sus-ostrava-sitova-infrastruktura', 'Subdodávka pro VAE Energo ve dvou budovách. Většina práce se musela stihnout o letních prázdninách.', D([['20 kilometrů kabelu Cat6A', '7 patch panelů'], ['Kolem 20 přístupových bodů', 'Wi‑Fi v obou budovách'], ['Rozvaděče a záložní zdroje', 'včetně aktivních prvků'], ['Certifikační měření', 'ucpávky prostupů, opravy omítek']])],
+  ];
+  return `<div class="ukazky"><div class="volby" role="tablist" aria-label="Co řešíte" hidden>${list.map(([t], i) => `<button type="button" role="tab" id="uk-t${i}" aria-controls="uk-${i}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ''}>${esc(t)}</button>`).join('')}</div>
+      <div class="ukazky-obsah">${list.map(([, n, u, p, g], i) => `<div class="ukazka" id="uk-${i}" role="tabpanel" aria-labelledby="uk-t${i}"><div><h3>${esc(n)}</h3><p>${esc(p)}</p><p><a href="${u}">Celá reference</a></p></div>${g}</div>`).join('')}</div></div>`;
 }
 // Totéž na mobil: jen areál, vlákna odcházejí vlevo
 function arealMobil() {
@@ -111,7 +124,7 @@ const radek = ([u, t, p], tag) => `<li>${konektor(BARVA[u])}<${tag}><a href="${u
 
 const parts = {
   vyvody(co) {
-    const list = { sluzby: SLUZBY, obory: OBORY, trasy: TRASY }[co];
+    const list = { sluzby: SLUZBY, obory: OBORY, dalsi: DALSI }[co];
     return `<ul class="vyvody vyvody-${co}">${list.map((x) => radek(x, 'h3')).join('')}</ul>`;
   },
   rozcestnik(co) {
@@ -214,7 +227,7 @@ function render(tpl) {
 case 'svg': { const [n, cls] = arg.split('|'); return `<figure class="diagram ${cls || ''}">${svg(n)}</figure>`; }
       case 'kresba': return svg(arg);
       case 'areal': return arealMobil();
-      case 'schema_teplarna': return schemaTeplarna(TRASY.map(([u]) => BARVA[u]));
+      case 'ukazky': return ukazky();
       case 'svazek': return svazekUvod();
       case 'vyvody': return parts.vyvody(arg);
       case 'rozcestnik': return parts.rozcestnik(arg);

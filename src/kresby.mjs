@@ -1,10 +1,5 @@
-// Kresby na úvod a do hlaviček podstránek. Plochy jsou ve dvou modrých jako na mapce, barvu má jen vlákno.
-const A = '#184263', B = '#245a85', C = '#0d2b45', W = '#ffffff';
-const box = (x, y, w, h, f = A) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
-const okna = (x, y, cols, rows, dx, dy, w, h, f = B) => Array.from({ length: cols * rows }, (_, i) => box(x + (i % cols) * dx, y + Math.floor(i / cols) * dy, w, h, f)).join('');
-const bod = (x, y, r = 5) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${W}"/>`;
+// Kresby na úvod a do hlaviček podstránek: obrysy jako na výkresu (Luboš 1. 1. 2027 vybral variantu B). Barvu má jen vlákno.
 const cara = (d, c, w = 3) => `${c === '#11161c' ? `<path d="${d}" fill="none" stroke="#8ba1b5" stroke-width="${w + 2.4}" stroke-linejoin="round"/>` : ''}<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`;
-const pila = (x, y, n, w, h, dno, f = A) => `<path d="M${x} ${dno}V${y}${Array.from({ length: n }, () => `l${w} ${-h}v${h}`).join('')}V${dno}Z" fill="${f}"/>`;
 // bílé a černé vlákno by na světlé, resp. tmavé ploše zmizelo, proto mají obrys
 const OBRYS = { '#ffffff': '#8ba1b5', '#11161c': '#7790a6' };
 export const vlakno = (d, c, w, cls = '') => `${OBRYS[c] ? `<path${cls} d="${d}" fill="none" stroke="${OBRYS[c]}" stroke-width="${w + 1.4}"/>` : ''}<path${cls} d="${d}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
@@ -25,41 +20,37 @@ export const arealBudovy = obrys('M652 440V250H756V440M646 250H762M690 250V236H7
 export const arealKonce = [[704, 364], [728, 402], [803, 348], [857, 348], [911, 348], [965, 348], [1066, 236], [1086, 300], [1106, 236], [1166, 392], [1200, 346], [1232, 300]];
 export const arealBody = arealKonce.map(([x, y], i) => `<path d="M${x - 5} ${y}H${x + 5}" stroke="#fff" stroke-width="3"/>`).join('');
 
-// Hlavičky podstránek: výřez 560 × 360, vlákno přichází zleva na y = 322
+// Hlavičky podstránek: výřez 560 × 360, obrysy jako na výkresu, vlákno přichází zleva na y = 322
+const zn = (x, y) => `<path d="M${x - 5} ${y}H${x + 5}" stroke="#fff" stroke-width="3"/>`;
+const zem = obrys('M-20 280H620');
+const rada = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
 const K = {
-  'opticke-trasy': (c) => box(40, 120, 120, 160) + okna(54, 136, 4, 4, 26, 32, 14, 18) + pila(360, 190, 3, 56, 34, 280) + box(392, 228, 104, 52, B) + box(-20, 280, 620, 2, B)
-    + box(196, 322 - 9, 130, 18, A) + cara('M-3000 322H404A16 16 0 0 0 420 306V212', c) + cara('M84 322A16 16 0 0 0 100 306V205', c) + bod(100, 205) + bod(420, 212),
-  'strukturovana-kabelaz': (c) => box(150, 30, 300, 312) + [60, 124, 188].map((y) => box(166, y, 268, 40, B) + Array.from({ length: 12 }, (_, i) => box(176 + i * 21, y + 12, 14, 14, C)).join('')).join('')
-    + box(166, 252, 268, 40, B)
-    + cara('M120 322A16 16 0 0 0 136 306V115A8 8 0 0 1 144 107H407V86', c) + cara('M136 180A9 9 0 0 1 145 171H344V150', c) + cara('M136 244A9 9 0 0 1 145 235H281V214', c) + bod(407, 79, 6) + bod(344, 143, 6) + bod(281, 207, 6),
-  'aktivni-prvky': (c) => box(60, 50, 440, 220) + box(68, 58, 138, 98, C) + box(214, 58, 138, 98, C) + box(360, 58, 132, 98, C) + box(68, 190, 284, 72, C) + box(360, 190, 132, 72, C)
-    + [[137, 107], [283, 107], [426, 107], [210, 226]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="44" fill="${B}" opacity=".55"/><circle cx="${x}" cy="${y}" r="26" fill="${B}"/>`).join('')
-    + cara('M-3000 322H410A16 16 0 0 0 426 306V107M426 173H137V107M283 173V107M210 173V226', c) + [[137, 107], [283, 107], [426, 107], [210, 226]].map(([x, y]) => bod(x, y)).join('') + box(408, 216, 36, 16, W),
-  'mereni-a-dokumentace': (c) => [70, 130, 190, 250].map((y) => box(60, y, 440, 1.5, B)).join('') + [60, 170, 280, 390, 500].map((x) => box(x, 50, 1.5, 230, A)).join('')
-    + cara('M-3000 322H20A16 16 0 0 0 36 306V100A16 16 0 0 1 52 84H60L196 112V76L204 118L324 142V150L440 174V104L450 262L474 250L500 264', c) + bod(200, 113) + bod(324, 146) + bod(440, 174),
-  'projekce-slaboproudu': (c) => `<g fill="none" stroke="${B}" stroke-width="5"><path d="M70 40H490V280H70ZM70 150H190M230 150H330V40M330 190V280M330 150V156M400 190H490M330 190H362"/></g>` + box(440, 246, 34, 20, B)
-    + cara('M-3000 322H441A16 16 0 0 0 457 306V256M457 256V172H110V80M210 172V80M300 172V240M410 172V80', c) + [[110, 80], [210, 80], [300, 240], [410, 80], [457, 256]].map(([x, y]) => bod(x, y)).join(''),
-  'prumyslove-arealy': (c) => pila(20, 180, 4, 50, 32, 280) + box(48, 226, 40, 54, B) + box(112, 226, 40, 54, B) + `<path d="M250 280l5-250h16l5 250Z" fill="${B}"/>` + box(270, 120, 90, 160) + box(282, 136, 66, 24, B) + box(384, 200, 160, 80) + box(404, 232, 50, 48, B) + box(474, 232, 50, 48, B) + box(-20, 280, 620, 2, B)
-    + cara('M-3000 322H448A16 16 0 0 0 464 306V216M79 322A16 16 0 0 0 95 306V205M299 322A16 16 0 0 0 315 306V190', c) + bod(95, 205) + bod(315, 190) + bod(464, 216),
-  skoly: (c) => box(30, 110, 500, 170) + `<path d="M226 110L280 66L334 110Z" fill="${A}"/>` + okna(48, 128, 11, 3, 43, 48, 28, 28) + box(262, 224, 36, 56, C) + box(-20, 280, 620, 2, B)
-    + cara('M-3000 322H264A16 16 0 0 0 280 306V94M280 210H105M280 210H449M280 162H148M280 162H492', c) + [[105, 210], [449, 210], [148, 162], [492, 162], [280, 94]].map(([x, y]) => bod(x, y)).join(''),
-  zdravotnictvi: (c) => box(40, 40, 200, 240) + box(252, 120, 280, 160) + okna(56, 56, 5, 2, 36, 40, 22, 22) + okna(56, 146, 5, 1, 36, 40, 22, 22) + okna(56, 226, 5, 1, 36, 40, 22, 22) + okna(268, 136, 7, 1, 37, 40, 22, 22) + okna(268, 226, 7, 1, 37, 40, 22, 22)
-    + box(40, 128, 200, 4, W) + box(40, 204, 492, 4, W) + box(244, 120, 4, 160, W) + box(-20, 280, 620, 2, B)
-    + cara('M-3000 322H134A16 16 0 0 0 150 306V107M150 190H412M150 272H412', c) + [[150, 107], [150, 190], [412, 190], [412, 272]].map(([x, y]) => bod(x, y)).join(''),
-  'obce-a-urady': (c) => box(60, 140, 440, 140) + okna(78, 158, 10, 3, 42, 38, 24, 22) + box(246, 56, 68, 224) + `<path d="M240 56L280 6L320 56Z" fill="${B}"/><circle cx="280" cy="88" r="15" fill="${B}"/>` + box(264, 232, 32, 48, C) + box(-20, 280, 620, 2, B)
-    + cara('M-3000 322H264A16 16 0 0 0 280 306V120M280 208H132M280 208H426', c) + bod(132, 208) + bod(426, 208) + bod(280, 120),
-  'pro-zhotovitele': (c) => box(130, 40, 300, 240, A) + `<rect x="160" y="66" width="240" height="188" rx="94" fill="${C}"/><rect x="186" y="92" width="188" height="136" rx="68" fill="${B}"/>` + box(236, 126, 88, 68, A) + [136, 150, 164, 178].map((y) => box(246, y, 68, 5, W)).join('')
-    + cara('M-3000 322H94A16 16 0 0 0 110 306V96A16 16 0 0 1 126 80H306A80 80 0 0 1 306 240H254A74 74 0 0 1 180 166A26 26 0 0 1 206 140H246', c) + bod(250, 138),
+  'opticke-trasy': (c) => obrys('M40 280V120H160V280M34 120H166M84 120V106H116V120') + slabe('M40 160H160M40 200H160M40 240H160')
+    + obrys('M360 280V190L416 156V190L472 156V190L528 156V280M392 280V226H496V280') + slabe('M360 204H528M392 244H496M392 262H496') + zem + slabe('M196 312H326V332H196Z')
+    + cara('M-3000 322H404A16 16 0 0 0 420 306V204', c) + cara('M84 322A16 16 0 0 0 100 306V200', c) + zn(100, 200) + zn(420, 204),
+  'strukturovana-kabelaz': (c) => obrys('M150 30H450V342H150Z') + slabe('M162 30V342M438 30V342') + [60, 124, 188, 252].map((y) => obrys(`M162 ${y}H438V${y + 40}H162Z`)).join('')
+    + slabe([60, 124, 188].map((y) => rada(12, (i) => `M${176 + i * 21} ${y + 13}h13v13h-13Z`)).join(''))
+    + cara('M-3000 322H120A16 16 0 0 0 136 306V115A8 8 0 0 1 144 107H414V86', c) + cara('M136 180A9 9 0 0 1 145 171H351V150', c) + cara('M136 244A9 9 0 0 1 145 235H288V214', c) + zn(414, 86) + zn(351, 150) + zn(288, 214),
+  'aktivni-prvky': (c) => obrys('M60 50H500V270H60ZM60 160H180M220 160H330M370 160H500M210 50V160M356 50V160M60 186H110M150 186H356V270M356 186H400M440 186H500')
+    + [[137, 107], [283, 107], [426, 107], [210, 226]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="34" fill="none" stroke="#3d6180" stroke-dasharray="3 4"/>`).join('') + obrys('M408 222H444V238H408Z')
+    + cara('M-3000 322H410A16 16 0 0 0 426 306V107M426 173H137V107M283 173V107M210 173V226', c) + [[137, 107], [283, 107], [426, 107], [210, 226]].map(([x, y]) => zn(x, y)).join(''),
+  'mereni-a-dokumentace': (c) => slabe('M60 70H500M60 130H500M60 190H500M60 250H500M170 50V280M280 50V280M390 50V280M500 50V280') + obrys('M60 50V280H500')
+    + cara('M-3000 322H20A16 16 0 0 0 36 306V100A16 16 0 0 1 52 84H60L196 112V76L204 118L324 142V150L440 174V104L450 262L474 250L500 264', c),
+  'projekce-slaboproudu': (c) => obrys('M70 40H490V280H70ZM78 48H482V272H78ZM78 150H190M230 150H330V48M330 190V272M400 190H482M330 190H362') + slabe('M190 150A40 40 0 0 1 230 110V150M362 190A38 38 0 0 1 400 228V190M70 20H490M70 14V26M330 14V26M490 14V26') + obrys('M440 244H474V266H440Z')
+    + cara('M-3000 322H441A16 16 0 0 0 457 306V256M457 256V172H110V80M210 172V80M300 172V240M410 172V80', c) + [[110, 80], [210, 80], [300, 240], [410, 80], [457, 256]].map(([x, y]) => zn(x, y)).join(''),
+  'prumyslove-arealy': (c) => obrys('M20 280V180L70 148V180L120 148V180L170 148V180L220 148V280M48 280V226H88V280M130 280V226H170V280') + slabe('M20 194H220M48 244H88M48 262H88M130 244H170M130 262H170')
+    + obrys('M244 280L249 30H263L268 280M248 56H264M247.500 82H264.500M280 280V120H370V280M280 142H370') + slabe('M280 196H370M280 238H370')
+    + obrys('M392 280V200H548V280M410 280V232H454V280M486 280V232H530V280') + slabe('M392 214H548M410 250H454M486 250H530') + zem
+    + cara('M-3000 322H454A16 16 0 0 0 470 306V214M93 322A16 16 0 0 0 109 306V194M309 322A16 16 0 0 0 325 306V142', c) + zn(109, 194) + zn(325, 142) + zn(470, 214),
+  skoly: (c) => obrys('M30 280V110H530V280M222 110L280 66L338 110M262 280V232H298V280') + slabe('M30 166H530M30 222H530M222 110V280M338 110V280M76 110V280M176 110V280M384 110V280M484 110V280') + zem
+    + cara('M-3000 322H264A16 16 0 0 0 280 306V94M280 222H126M280 222H434M280 166H76M280 166H484', c) + [[126, 222], [434, 222], [76, 166], [484, 166], [280, 94]].map(([x, y]) => zn(x, y)).join(''),
+  zdravotnictvi: (c) => obrys('M40 280V40H240V280M240 120H532V280M110 40V24H170V40') + slabe('M40 84H240M40 128H240M40 240H532M240 164H532') + obrys('M40 204H532M248 120V280', 3, '#c6d2dd') + zem
+    + cara('M-3000 322H134A16 16 0 0 0 150 306V84M150 164H412M150 240H412', c) + [[150, 84], [412, 164], [412, 240]].map(([x, y]) => zn(x, y)).join(''),
+  'obce-a-urady': (c) => obrys('M60 280V140H246M314 140H500V280M246 280V56H314V280M238 56L280 10L322 56ZM264 280V236H296V280') + `<circle cx="280" cy="88" r="14" fill="none" stroke="#7f9db8" stroke-width="1.5"/>` + slabe('M60 186H246M60 232H246M314 186H500M314 232H500M122 140V280M184 140V280M376 140V280M438 140V280') + zem
+    + cara('M-3000 322H264A16 16 0 0 0 280 306V120M280 186H122M280 186H438', c) + zn(122, 186) + zn(438, 186) + zn(280, 120),
+  'pro-zhotovitele': (c) => obrys('M130 40H430V280H130Z') + obrys('M254 66H306A94 94 0 0 1 306 254H254A94 94 0 0 1 254 66Z') + slabe('M254 96H306A64 64 0 0 1 306 224H254A64 64 0 0 1 254 96Z') + obrys('M236 126H324V194H236Z') + slabe('M246 140H314M246 153H314M246 166H314M246 179H314')
+    + `<g fill="none" stroke="#7f9db8" stroke-width="1.5"><circle cx="146" cy="56" r="5"/><circle cx="414" cy="56" r="5"/><circle cx="146" cy="264" r="5"/><circle cx="414" cy="264" r="5"/></g>`
+    + cara('M-3000 322H94A16 16 0 0 0 110 306V96A16 16 0 0 1 126 80H306A80 80 0 0 1 306 240H254A74 74 0 0 1 180 166A26 26 0 0 1 206 140H246', c) + zn(250, 140),
 };
 export const maKresbu = (n) => !!K[n];
 export const kresba = (n, c) => `<svg class="kresba" aria-hidden="true" width="560" height="360" viewBox="0 0 560 360">${K[n](c)}</svg>`;
-
-// Tři trasy v Dětmarovicích: délka čáry odpovídá délce trasy, poloha objektů ne
-export const schemaTeplarna = ([z, o, m]) => {
-  const obj = (x, y, t, w = 92) => `<rect x="${x}" y="${y}" width="${w}" height="44" fill="#0d2b45"/><text x="${x + w / 2}" y="${y + 28}" text-anchor="middle" fill="#fff">${t}</text>`;
-  const n = (d, c) => vlakno(d, c, 3);
-  return `<svg class="schema-tep" role="img" aria-label="Schéma tří tras: SO04 a SO09 300 metrů, SO06 a SO09 250 metrů, SO06 a dočasný velín 300 metrů" viewBox="0 0 380 420">
-  ${n('M46 44V196A16 16 0 0 0 62 212H238', z)}${n('M284 234V274A16 16 0 0 1 268 290H62A16 16 0 0 0 46 306V330', o)}${n('M92 352H238', m)}
-  ${obj(0, 20, 'SO04')}${obj(238, 190, 'SO09')}${obj(0, 330, 'SO06')}${obj(238, 330, 'Velín', 92)}
-  <text x="62" y="130">300 metrů</text><text x="110" y="280">250 metrů</text><text x="114" y="400">300 metrů</text></svg>`;
-};

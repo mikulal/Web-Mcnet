@@ -57,7 +57,7 @@ Navigace (hlavička): Služby, Obory, Reference, Pro zhotovitele, O firmě, Kont
 ## 4. Obsah stránek
 
 ### Úvod `/`
-Rozcestník: úvodní plocha se svazkem vláken a titulkem „Propojujeme haly, budovy a areály“ (vybral Luboš), služby, obory, vybrané reference (první Teplárna Dětmarovice, pak Matiční gymnázium), pro zhotovitele, firma a odborné texty, kontakt. Každá část vede na vlastní stránku.
+Rozcestník: úvodní plocha se svazkem vláken a titulkem „Propojujeme haly, budovy a areály“ (vybral Luboš), služby, obory, pro zhotovitele, odborné texty a firma, ukázka zakázky s výběrem podle typu zákazníka (`ukazky()` v `src/build.mjs`), mapka, kontakt. Reference nesmí být hned nahoře (Luboš 1. 1. 2027). Každá část vede na vlastní stránku.
 
 ### Reference `/reference/<slug>` – formát jedné reference
 Vzor: britské case studies (NM Cabling, Mr Cable), délka 120–180 slov.
@@ -103,8 +103,8 @@ Odborné stránky bez data, 500–900 slov, strukturované H2/H3, bez marketingu
 - Barvy: tmavě modrá `#0d2b45`, bílá, světle šedá `#f1f4f7`, text `#16222d`, vedlejší `#4a5764`. Žádná krémová ani cihlová.
 - Písmo Instrument Sans 400 a 700, self-hosted v `public/fonts/`. Žádné strojopisné písmo.
 - Hlavní prvek je svazek 12 tenkých vláken (2,5 px, konektor 20 × 8) v barvách značení (`src/build.mjs`). Luboš 1. 1. 2027: čáry tenčí a méně výrazné. Barvy patří jen kresbě vláken, ne textu, tlačítkům ani plochám.
-- Úvod, služby a obory nese grafika, fotky jsou jen menší na stránkách konkrétních referencí (Luboš 1. 1. 2027: na reálné fotky moc nevěří, víc na něj působí grafika). Ke kresleným domům Luboš 1. 1. 2027 nejdřív „extrémní AI vzhled“, po verzi bez nich „předtím s těmi domy to bylo lepší asi“. Čeká na výběr z variant.
-- Úvod: svazek vede z úvodní plochy dolů a každé z 12 vláken končí u jednoho řádku (5 služeb, 4 obory, 3 trasy v Dětmarovicích). Kreslí ho `svazekUvod()` v `src/build.mjs`, výšky řádků musí souhlasit s `.blok` a `.vyvody` ve `style.css`. Při načtení se jednou vykreslí, respektuje omezený pohyb.
+- Úvod, služby a obory nese grafika, fotky jsou jen menší na stránkách konkrétních referencí (Luboš 1. 1. 2027: na reálné fotky moc nevěří, víc na něj působí grafika). Budovy a přístroje se kreslí jen obrysem jako na výkresu (Luboš 1. 1. 2027 vybral variantu B, plné ploché domy byly „extrémní AI vzhled“).
+- Úvod: svazek vede z úvodní plochy dolů a každé z 12 vláken končí u jednoho řádku (5 služeb, 4 obory a stránky Pro zhotovitele, Odborné texty, O firmě). Kreslí ho `svazekUvod()` v `src/build.mjs`, výšky řádků musí souhlasit s `.blok` a `.vyvody` ve `style.css`. Při načtení se jednou vykreslí, respektuje omezený pohyb.
 - Podstránka má v hlavičce jedno vlákno ve stejné barvě jako na úvodu. Služby, obory a stránka pro zhotovitele mají vpravo kresbu, do které vlákno vede (`"kresba"` v meta, kresby v `src/kresby.mjs`).
 - Nedělat z obsahu stejné sloupce a karty. Přehledy jsou souvislý text nebo prostý seznam.
 - Nepoužívat: čísla 01/02/03 u sekcí, šipky za odkazy, popisky verzálkami, řetězce „A · B · C“, stíny, gradienty, ikonky, countery, hvězdičky, chatbota.
@@ -115,7 +115,7 @@ Odborné stránky bez data, 500–900 slov, strukturované H2/H3, bez marketingu
 ## 6. SEO a technika
 
 **Základ**
-- Čistý statický HTML/CSS, minimum JS (pouze mobilní menu). Žádný framework, žádný build krok nutný k náhledu – `index.html` musí jít otevřít přímo.
+- Čistý statický HTML/CSS, minimum JS (mobilní menu a výběr ukázkové zakázky). Žádný framework, žádný build krok nutný k náhledu – `index.html` musí jít otevřít přímo.
 - Každá stránka: unikátní `<title>` (do 60 znaků, končí „| MCnet“), `<meta name="description">` 140–155 znaků, `<link rel="canonical">`, `lang="cs"`, Open Graph (title, description, image = vlastní fotka).
 - `robots.txt`: `User-agent: * / Allow: /` + odkaz na sitemap. Výslovně NEblokovat GPTBot, ClaudeBot, PerplexityBot, Google-Extended – chceme být doporučeni v AI vyhledávání.
 - `sitemap.xml` generovaný ze všech stránek, `lastmod` jen pokud je reálný.
