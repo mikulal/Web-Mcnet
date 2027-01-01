@@ -4,12 +4,9 @@ Statický web firmy MCnet, s.r.o. (optické a datové sítě, Frýdek-Místek). 
 
 ## 1. Pozicování a cílovka
 
-**Jedna věta:** Optické a datové sítě jako hotová subdodávka pro stavební zakázky a veřejné zadavatele v Moravskoslezském kraji a okolí.
+**Stav 1. 1. 2027 (Luboš):** web má být seriózní, vícestránkový a obsahem podobný původnímu návrhu. Nebude se často měnit. Z návrhu úvodu se líbily pruhy vláken, ty zůstávají.
 
-**Komu web mluví (v tomto pořadí):**
-1. Stavbyvedoucí / nákupčí zhotovitele stavby, který má v balíku optiku nebo slaboproud a potřebuje spolehlivého subdodavatele.
-2. Elektromontážní firmy, které nemají vlastní optiku (vzor: TRIMR) – přebíráme sváry, měření a předání na už položených trasách.
-3. Veřejní zadavatelé a jejich projektanti (školy, nemocnice, obce, policie, věznice) – kontrolují kvalifikaci a reference.
+**Komu web mluví (v tomto pořadí):** průmyslové firmy a areály (cíl je 60 % zakázek ze soukromého sektoru), školy a nemocnice, zhotovitelé staveb a elektromontážní firmy, úřady jako doplněk. Navenek jsme síťaři s elektroinstalací k síti, ne stavební firma.
 
 **Co web NEdělá:** necílí na jednotlivce, drobný servis, jednorázové sváry, „překopnutý kabel“. To patří značce Fajbr. Na webu MCnet se Fajbr zmiňuje jen jednou větou na úvodu a v patičce (servisní značka pro drobné zakázky v optice: svařování, ukončení, měření OTDR, opravy, celá ČR) s odkazem na https://fajbr.cz, nikde jinde. Nikdy nepoužívej klíčová slova typu „svařování optiky Ostrava“, „oprava optického kabelu“, „ceník sváru“.
 
@@ -34,6 +31,10 @@ Všechny URL malými písmeny, bez diakritiky, bez koncovky .html (Cloudflare Pa
 /sluzby/opticke-trasy               Optické trasy a páteře
 /sluzby/strukturovana-kabelaz       Strukturovaná kabeláž
 /sluzby/mereni-a-dokumentace        Měření a dokumentace
+/o-firme                            O firmě
+/know-how/                          Přehled odborných textů
+/pro-zadavatele/                    Přehled oborů
+/reference/teplarna-detmarovice     Souhrn tří tras
 /sluzby/projekce-slaboproudu        Projekce slaboproudu (studie, DPS)
 /sluzby/aktivni-prvky               Aktivní prvky (HPE Aruba, Cisco, Dell, Ubiquiti, MikroTik)
 /reference/                         Seznam referencí (tabulka)
@@ -51,20 +52,12 @@ Všechny URL malými písmeny, bez diakritiky, bez koncovky .html (Cloudflare Pa
 /know-how/kabely-b2ca               Kabely B2ca a požární bezpečnost datových rozvodů
 ```
 
-Navigace (hlavička): Služby · Reference · Pro zhotovitele · Doklady · telefon (mono). Patička navíc: Pro zadavatele, Know-how, Kontakt, právní.
+Navigace (hlavička): Služby, Obory, Reference, Pro zhotovitele, O firmě, Kontakt, telefon. Patička navíc odborné texty a právní.
 
 ## 4. Obsah stránek
 
 ### Úvod `/`
-Přesně podle schváleného návrhu (artboard „Homepage – desktop“ v Claude Design, soubor `design/Main.dc.html` v tomto repu je jeho export). Pořadí sekcí:
-1. Hero – pouze text, bez obrázku a bez tabulky: eyebrow, H1 „Optickou část stavby odevzdáme hotovou. Včetně protokolů.“, podtitulek, 2 tlačítka („Poslat výkaz výměr k nacenění“ → /kontakt, „Prohlédnout reference“ → /reference/).
-2. Pás dvou fotek ze staveb (7/12 + 5/12).
-3. Vybrané realizace – tabulka 6 řádků (č. · Stavba · Objednatel/zhotovitel · Rozsah · Rok), odkaz „Všechny reference“.
-4. Co dodáváme – 5 sloupců (od 8. 11. 2026 projekce a aktivní prvky zvlášť), každý s názvem, 2 větami a řádkem technické specifikace v mono.
-5. Pro zhotovitele – 4 kroky (nacenění z výkazu výměr → koordinace se stavbou → realizace vlastními lidmi → předání s dokumentací).
-6. Doklady ke stažení – seznam PDF.
-7. Kontakt – tmavý blok s výzvou „Pošlete výkaz výměr. Ozveme se do dvou pracovních dnů.“, e-mail, telefon, adresa, IČO, DIČ, datová schránka.
-8. Patička.
+Rozcestník: úvodní plocha se svazkem vláken a titulkem „Propojujeme haly, budovy a areály“ (vybral Luboš), služby, obory, vybrané reference (první Teplárna Dětmarovice, pak Matiční gymnázium), pro zhotovitele, firma a odborné texty, kontakt. Každá část vede na vlastní stránku.
 
 ### Reference `/reference/<slug>` – formát jedné reference
 Vzor: britské case studies (NM Cabling, Mr Cable), délka 120–180 slov.
@@ -87,7 +80,9 @@ Reference k zpracování (data doplní Luboš, do té doby `[PLACEHOLDER]`, nikd
 - Dodávka a zprovoznění aktivních prvků, Matiční gymnázium Ostrava (VZMR, 10/2026) – uvádět jen realizaci, ne studii
 - DPS stavební připravenosti, ÚO Policie ČR Karviná, Havířská 1511 (KŘP MSK, 09/2024)
 - Instalace 11 AP Wi‑Fi, CS-Cont Zlaté Hory (objednatel ICZ a.s., 2022)
-- Na úvodu z Dětmarovic jen trasa pro ČEZ.
+- Upřesněno 1. 1. 2027: Dětmarovice jsou hlavní reference, všechny tři trasy na `/reference/teplarna-detmarovice`. Mosty (NM1 apod.) nikde neuvádět. Gymnázium má 8 přepínačů, ne 7. Přístupové body a přepínače jsou HPE Aruba, ostatní prvky jiné značky.
+- Nepsat „žádný další subdodavatel“ ani „vše vlastními lidmi“.
+- Hyundai Glovis Nošovice: rozsah a roky musí Luboš potvrdit před spuštěním.
 - Fotky: zatím 4 vlastní fotky převzaté z webu Fajbr (public/img), seznam v FOTKY v src/build.mjs.
 - Další dle seznamu od Luboše
 
@@ -104,36 +99,14 @@ Každá 300–500 slov: specifika sektoru (normy, požární bezpečnost, provoz
 ### Know-how (4 stránky)
 Odborné stránky bez data, 500–900 slov, strukturované H2/H3, bez marketingu. Píšou se z pohledu rozpočtáře nebo nákupčího, který má konkrétní problém. Na konci jedna věta s odkazem na službu.
 
-## 5. Design
+## 5. Design (platí od 1. 1. 2027, nahrazuje `design/Main.dc.html`)
 
-Vychází z artboardu v `design/Main.dc.html`. Převeď na čistý HTML/CSS, zachovej:
-
-**Barvy**
-- Pozadí: `#F3F1EC` (papír), karty/vložené bloky `#FBFAF7`
-- Text: `#1C1B19`, sekundární text `#3B3934`, popisky `#5A574F`
-- Linky: `#C9C4B9` (tenké), `#1C1B19` (sekční)
-- Akcent: `#B3431A` (cihlová) – pouze čísla řádků, hover, drobné zvýraznění. Nikdy jako velké plochy.
-- Tmavý blok (kontakt, patička): `#1C1B19`, text `#F3F1EC` / `#C9C4B9`
-
-**Typografie**
-- IBM Plex Sans 400/500/600 pro text, IBM Plex Mono 400/500 pro čísla, specifikace, popisky, telefon, IČO.
-- Fonty self-hostované ve `/public/fonts/` (woff2, pouze latin-ext), ne Google Fonts CDN (GDPR, rychlost).
-- H1 54px/1.08, H2 32px, H3 20px, text 15–16px/1.5, mono 12–13px. Letter-spacing nadpisů −0.02em.
-
-**Layout**
-- Max šířka 1180px, 12sloupcový grid, gap 24px, boční padding 32px (mobil 16px).
-- Sekce oddělené linkami, ne barevnými plochami. Žádné stíny, žádné zaoblené rohy (radius 0), žádné gradienty, žádné ikonky, žádné animace, žádný parallax.
-- Tabulky a seznamy jako ve výkazu: linka nad každým řádkem, mono čísla.
-- Tlačítka: hranatá, 48px vysoká, plná tmavá nebo obrysová.
-- Mobil: grid na 1 sloupec, tabulka referencí se přeskládá na řádky (label: hodnota), navigace do jednoduchého menu bez JS animací.
-
-**Fotky**
-- Výhradně vlastní fotky ze staveb (rozvaděče, vany, sváry, výkopy, měření). Žádné fotobanky, žádné AI obrázky.
-- Formát WebP + JPEG fallback, max 1600px šířka, `loading="lazy"` mimo hero, vždy `alt` s konkrétním popisem („Ukončená optická vana 48 vl., Dětmarovice SO 06“).
-- Dokud fotka chybí: šedý blok `#DCD8CF` s mono popiskem co tam má být. Nikdy stock.
-
-**Co je zakázané (znaky AI webu)**
-Inter/Roboto, fialové/modré gradienty, karty s levým barevným okrajem, tři ikonky ve sloupcích, „hero“ s ilustrací, animovaný canvas, countery „500+ projektů“, hvězdičky recenzí, emoji, chatbot bublina, cookie lišta přes půl obrazovky.
+- Barvy: tmavě modrá `#0d2b45`, bílá, světle šedá `#f1f4f7`, text `#16222d`, vedlejší `#4a5764`. Žádná krémová ani cihlová.
+- Písmo Instrument Sans 400 a 700, self-hosted v `public/fonts/`. Žádné strojopisné písmo.
+- Hlavní prvek je svazek 12 vláken v barvách značení (`src/svg/svazek-*.svg`, `pruh.svg`). Tyto barvy patří jen kresbě vláken, ne textu, tlačítkům ani plochám.
+- Svazek na úvodu se při načtení jednou vykreslí, respektuje omezený pohyb. Jiné animace nejsou.
+- Nepoužívat: čísla 01/02/03 u sekcí, šipky za odkazy, popisky verzálkami, řetězce „A · B · C“, stíny, gradienty, ikonky, countery, hvězdičky, chatbota.
+- Fotky výhradně vlastní, JPEG + WebP, max. 1600 px, bez EXIF, s rozměry a popisným `alt`. Seznam je ve `FOTKY` v `src/build.mjs`. Pokud místo fotky neznáme, nepíšeme ho.
 
 ## 6. SEO a technika
 
@@ -155,7 +128,7 @@ Název, adresa a telefon musí být písmeno po písmeni stejné na webu, v Goog
 
 **Výkon**
 - Cíl Lighthouse ≥ 95 ve všech kategoriích na mobilu.
-- Fonty `font-display: swap`, preload pro Plex Sans 400/600.
+- Fonty `font-display: swap`, preload pro Instrument Sans 400/700.
 - Obrázky s explicitními `width`/`height`.
 - Žádné externí skripty. Statistiky: Umami na vlastním VPS (statistiky.minipujcovnaostrava.cz, web „MCnet“), skript i odesílání přes `/u/` na vlastní doméně (`functions/u/[[path]].js`), bez cookies a bez lišty; domény v `data/firma.json` → `statistiky`.
 - CSS a JS se načítají s `?v=<hash obsahu>` (build), protože `_headers` je cachuje na den.
@@ -178,7 +151,7 @@ Datová schránka: t4wksyx (ze smluv MGO a IBC)
 Zápis v OR:      Krajský soud v Ostravě, oddíl C, vložka 18136
 Kontakty:        Ing. Luboš Mikula, Ph.D. – poptávky, příprava staveb (není jednatel, neuvádět „jednatel“); Josef Mikula – realizace staveb
 E-maily:         lubos.mikula@mcnet.cz (poptávky a nacenění), josef.mikula@mcnet.cz, info@mcnet.cz (obecné dotazy), faktury@mcnet.cz, ucetni@mcnet.cz
-Oprávnění:       TIČR – MCnet vlastní oprávnění nemá (na disku je jen oprávnění M. Spiška), na webu neuvádět (Luboš 8. 11. 2026)
+Oprávnění:       Máme oprávnění TIČR, vydané na MCnet, s.r.o. (Luboš 1. 1. 2027, ruší údaj z 8. 11. 2026). Kopii na web nedávat.
 Partnerství:     HPE (po dokončení registrace)
 Působnost:       Moravskoslezský kraj, Olomoucký kraj, dle zakázky celá ČR
 ```

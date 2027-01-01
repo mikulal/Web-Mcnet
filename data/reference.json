@@ -1,6 +1,113 @@
 {
-  "_poznamka": "Pořadí = pořadí v tabulce. `na_uvodu` = řádek na úvodní stránce (max. 6). Detailní stránka /reference/<slug> se vygeneruje až při `detail: true` – vyplň předtím odstavce, rozsah a fotky. Nic nevymýšlet, chybějící údaje nechat v hranatých závorkách. Zdroje údajů: krycí listy OTDR, nabídky a osvědčení ve složce iCloudDrive\\Projekty\\08-Mcnet, Realizované stavby.docx (stav 8. 11. 2026).",
+  "_poznamka": "Pořadí = pořadí v tabulce. Detailní stránka /reference/<slug> vznikne při `detail: true`; prázdné odstavce se vynechají. `trasa` nakreslí schéma vláken, `dodavka` seznam dodávky s konektory. Nic nevymýšlet. Mosty v Dětmarovicích neuvádět (Luboš 1. 1. 2027). Zdroje: krycí listy OTDR, nabídky, osvědčení, Realizované stavby.docx, doplnění Luboše 1. 1. 2027.",
   "reference": [
+    {
+      "slug": "detmarovice-so04-so09",
+      "nazev": "Optická trasa SO04 – SO09, Teplárna TAS Dětmarovice",
+      "mesto": "Dětmarovice",
+      "objednatel": "ČEZ",
+      "zhotovitel": "SYSTHERM s.r.o.",
+      "tabulka_objednatel": "ČEZ, SYSTHERM s.r.o.",
+      "sektor": "energetika",
+      "sluzby": [
+        "opticke-trasy",
+        "mereni-a-dokumentace"
+      ],
+      "doba_realizace": "05/2026",
+      "rok": "2026",
+      "rozsah": "24 vláken, 300 m, 48 svarů, rozvaděč 45U",
+      "rozsah_detail": [
+        "24 vl. SM 9/125 G.657A1, mikrokabel zafouknutý",
+        "mikrotrubička 14/10, 300 m na žebřících a ve žlabech",
+        "48 svarů, 2 optické vany 24× SC, rozvaděč 45U",
+        "OTDR obousměrně 1310/1550 nm, měřeno 27. 5. 2026"
+      ],
+      "detail": true,
+      "odstavce": {
+        "zadani": "Pro SYSTHERM jsme při výstavbě nové kotelny v Teplárně TAS Dětmarovice dodali komunikační optický kabel mezi objektem SO04 a správní budovou (SO09) podle projektové dokumentace. Dodávka zahrnovala materiál, montáž a závěrečné měření.",
+        "omezeni": "Mikrotrubičky jsme ukládali do předem připravených tras na kabelových žebřících a ve žlabech, kde bylo nutné zajistit manipulační prostor. Práce ve výšce probíhaly ze samohybné plošiny do 10 m. Ukončení navazovalo na datové rozvaděče z ostatních částí projektu.",
+        "dodali": "Nainstalovali jsme 300 m mikrotrubičky 14/10, po tlakové zkoušce zafoukli 24vláknový mikrokabel G.657A1 a vlákna ukončili do dvou optických van 24× SC, celkem 48 svarů. Dodali jsme také svařovaný rozvaděč 45U, SFP moduly a napájecí lištu.",
+        "predano": "Předali jsme krycí list a protokoly OTDR všech 24 vláken, měřených 27. 5. 2026 obousměrně na 1310 a 1550 nm. Trasa byla bez závad a způsobilá k provozu."
+      },
+      "fotky": [
+        {
+          "soubor": "detmarovice-chranicky-na-zebricich",
+          "sirka": 1200,
+          "vyska": 1600,
+          "alt": "Kabelové žebříky s oranžovými chráničkami na ocelové konstrukci",
+          "popisek": "Chráničky na kabelových žebřících"
+        },
+        {
+          "soubor": "detmarovice-zafukovani-kabelu",
+          "sirka": 1200,
+          "vyska": 1600,
+          "alt": "Zafukovací stroj a buben s optickým kabelem",
+          "popisek": "Zafukování optického kabelu"
+        }
+      ],
+      "souvisejici": [
+        "detmarovice-so06-so09",
+        "detmarovice-kotelna-so06-docasny-velin"
+      ],
+      "description": "Optická trasa 24 vl. G.657A1 mezi SO04 a správní budovou Teplárny TAS Dětmarovice pro SYSTHERM: 300 m mikrotrubičky, 48 svarů, rozvaděč 45U.",
+      "kratky_nazev": "Optická trasa SO04 – SO09, Dětmarovice",
+      "trasa": {
+        "z": "Nová kotelna",
+        "do": "Správní budova",
+        "m": 300,
+        "vlaken": 24
+      }
+    },
+    {
+      "slug": "detmarovice-so06-so09",
+      "nazev": "Optická trasa SO06 – SO09, Teplárna TAS Dětmarovice",
+      "mesto": "Dětmarovice",
+      "objednatel": "ČEZ",
+      "zhotovitel": "DELAUDA, s.r.o.",
+      "tabulka_objednatel": "ČEZ, DELAUDA, s.r.o.",
+      "sektor": "energetika",
+      "sluzby": [
+        "opticke-trasy",
+        "mereni-a-dokumentace"
+      ],
+      "doba_realizace": "16. 6. – 3. 7. 2026",
+      "rok": "2026",
+      "rozsah": "24 vláken, 250 m, 48 svarů",
+      "rozsah_detail": [
+        "24 vl. SM 9/125 G.657A1, mikrokabel zafouknutý",
+        "mikrotrubička 14/10, 250 m, tlaková zkouška",
+        "48 svarů, 2 optické vany 24× SC",
+        "OTDR obousměrně 1310/1550 nm, měřeno 19. 6. 2026"
+      ],
+      "detail": true,
+      "odstavce": {
+        "zadani": "Pro společnost DELAUDA jsme v Teplárně TAS Dětmarovice vybudovali optickou trasu z objektu biomasové kotelny SO06 do objektu AB (SO09). Jde o obdobné propojení jako trasa ze SO04, kterou jsme v areálu dokončili v květnu 2026.",
+        "omezeni": "Celá trasa musela vést v chráničce. Její závěrečná část prochází kabelovým kanálem pod budovou SO09.",
+        "dodali": "Položili jsme mikrotrubičku 14/10 v délce 250 m, ověřili ji tlakovou zkouškou a zafoukli 24vláknový mikrokabel G.657A1. Na obou koncích jsme vlákna svařili do optických van 24× SC, celkem 48 svarů, a dodali SFP moduly pro připojení technologie.",
+        "predano": "Předali jsme krycí list a protokoly OTDR všech 24 vláken, měřených z obou stran na 1310 a 1550 nm podle ČSN EN IEC 61280-4-1. Útlumy vláken, svarů i konektorů vyhověly limitům normy a projektové dokumentaci."
+      },
+      "fotky": [
+        {
+          "soubor": "detmarovice-zafukovani-kabelu",
+          "sirka": 1200,
+          "vyska": 1600,
+          "alt": "Zafukovací stroj a buben s optickým kabelem",
+          "popisek": "Zafukování optického kabelu"
+        }
+      ],
+      "souvisejici": [
+        "detmarovice-kotelna-so06-docasny-velin",
+        "detmarovice-so04-so09"
+      ],
+      "description": "Optická trasa 24 vl. G.657A1 z biomasové kotelny SO06 do objektu SO09, Teplárna TAS Dětmarovice, pro DELAUDA: 250 m chráničky, 48 svarů, OTDR.",
+      "kratky_nazev": "Optická trasa SO06 – SO09, Dětmarovice",
+      "trasa": {
+        "z": "Objekt SO06",
+        "do": "Objekt SO09",
+        "m": 250,
+        "vlaken": 24
+      }
+    },
     {
       "slug": "detmarovice-kotelna-so06-docasny-velin",
       "nazev": "Optická trasa kotelna SO06 – dočasný velín, Teplárna TAS Dětmarovice",
@@ -15,32 +122,183 @@
       ],
       "doba_realizace": "5.–7. 8. 2026",
       "rok": "2026",
-      "rozsah": "4 vl. G.657A1 · 300 m chráničky · OTDR",
+      "rozsah": "4 vlákna, 300 m",
       "rozsah_detail": [
         "4 vl. SM 9/125 G.657A1, mikrokabel zafouknutý",
         "mikrotrubička HDPE 14/10, cca 300 m, tlaková zkouška 8 bar",
         "8 svarů, 2 optické vany 24× SC",
         "OTDR obousměrně 1310/1550 nm, měřeno 6. 8. 2026"
       ],
-      "na_uvodu": true,
       "detail": true,
       "odstavce": {
         "zadani": "Pro ČEZ ESL jsme v areálu Teplárny TAS Dětmarovice propojili kotelnu SO06 s dočasným velínem optickou trasou. Objednatel požadoval kabel se čtyřmi vlákny a jeho kompletní ukončení na obou koncích.",
-        "omezeni": "Trasa vede po stávajících technologických mostech NM1, NM3, SM1 a NM5, kolem budovy PK27, čerpací stanice a skládky biomasy. Montáž proto probíhala ve výšce z pojízdné plošiny a z lešení do 12 m. Na budově SO06 bylo nutné provést prostup fasádou. Provedení je trvalé, v chráničce s kotvením.",
+        "omezeni": "Trasa vede po stávajících konstrukcích areálu kolem čerpací stanice a skládky biomasy. Montáž proto probíhala ve výšce z pojízdné plošiny a z lešení do 12 m. Na budově SO06 bylo nutné provést prostup fasádou. Provedení je trvalé, v chráničce s kotvením.",
         "dodali": "Uložili jsme mikrotrubičku HDPE 14/10 v délce přibližně 300 m, ověřili její průchodnost a těsnost tlakovou zkouškou při 8 bar po dobu 10 minut a zafoukli 4vláknový mikrokabel G.657A1. Vlákna jsme na obou koncích svařili do optických van 24× SC a dodali SFP moduly pro připojení technologie.",
         "predano": "Objednatel převzal protokol o zkoušce průchodnosti a těsnosti chráničky, krycí list a protokoly OTDR všech vláken, měřených obousměrně na 1310 a 1550 nm. Práce proběhly 5.–7. 8. 2026."
       },
-      "fotky": [],
+      "fotky": [
+        {
+          "soubor": "detmarovice-chranicky-na-zebricich",
+          "sirka": 1200,
+          "vyska": 1600,
+          "alt": "Kabelové žebříky s oranžovými chráničkami na ocelové konstrukci",
+          "popisek": "Chráničky na kabelových žebřících"
+        }
+      ],
       "souvisejici": [
         "detmarovice-so06-so09",
         "detmarovice-so04-so09"
       ],
       "description": "Optická trasa 4 vl. G.657A1 z kotelny SO06 na dočasný velín Teplárny TAS Dětmarovice pro ČEZ ESL: 300 m chráničky, práce ve výškách, měření OTDR.",
-      "kratky_nazev": "Trasa kotelna SO06 – velín, Dětmarovice"
+      "kratky_nazev": "Trasa kotelna SO06 – velín, Dětmarovice",
+      "trasa": {
+        "z": "Kotelna SO06",
+        "do": "Dočasný velín",
+        "m": 300,
+        "vlaken": 4
+      }
+    },
+    {
+      "slug": "maticni-gymnazium-ostrava",
+      "nazev": "Aktivní prvky sítě, Matiční gymnázium Ostrava",
+      "mesto": "Ostrava",
+      "objednatel": "Matiční gymnázium, Ostrava, p. o.",
+      "zhotovitel": "",
+      "tabulka_objednatel": "Matiční gymnázium, Ostrava, p. o.",
+      "sektor": "školství",
+      "sluzby": [
+        "aktivni-prvky"
+      ],
+      "doba_realizace": "10/2026",
+      "rok": "2026",
+      "rozsah": "50 přístupových bodů, 8 přepínačů, firewall",
+      "rozsah_detail": [
+        "50 přístupových bodů HPE Aruba, Wi‑Fi 6, centrální správa",
+        "8 přepínačů HPE Aruba CX po 48 portech, páteř 10 Gb/s",
+        "firewall s licencemi na 5 let, úložiště, záložní zdroj",
+        "montáž, konfigurace a uvedení do provozu"
+      ],
+      "detail": true,
+      "odstavce": {
+        "zadani": "Matiční gymnázium obnovovalo aktivní prvky školní sítě: Wi‑Fi, přepínače, firewall a úložiště. Zakázku jsme získali jako veřejnou zakázku malého rozsahu přímo od školy.",
+        "omezeni": "",
+        "dodali": "Dodali jsme přístupové body a přepínače HPE Aruba, firewall nové generace, úložiště a záložní zdroj a osadili nový rozvaděč. Síť je rozdělená do oddělených sítí VLAN, přístupové body mají centrální správu. Přihlašování je napojené na školní doménu a škola je připojená do sítě eduroam.",
+        "predano": "Součástí předání byl adresní plán, dokumentace nastavení a zaškolení správce sítě."
+      },
+      "fotky": [],
+      "souvisejici": [
+        "sus-ostrava-sitova-infrastruktura",
+        "ibc-ostrava-slaboproude-kabelaze"
+      ],
+      "description": "Aktivní prvky pro Matiční gymnázium Ostrava: 50 přístupových bodů a 8 přepínačů HPE Aruba, firewall, úložiště, eduroam, konfigurace a zaškolení.",
+      "dodavka": [
+        [
+          "50 přístupových bodů HPE Aruba",
+          "Wi‑Fi 6 s centrální správou"
+        ],
+        [
+          "8 přepínačů HPE Aruba CX",
+          "po 48 portech, oddělené sítě VLAN, páteř 10 Gb/s"
+        ],
+        [
+          "Firewall nové generace",
+          "pravidla, logování, licence na 5 let"
+        ],
+        [
+          "Eduroam a přihlašování",
+          "RADIUS napojený na školní doménu"
+        ],
+        [
+          "Úložiště a virtualizace",
+          "4 disky po 8 TB, rozšíření serveru"
+        ],
+        [
+          "Rozvaděč a záložní zdroj",
+          "nový rozvaděč 42U"
+        ],
+        [
+          "Dokumentace a zaškolení",
+          "adresní plán, předání správci sítě"
+        ]
+      ],
+      "kratky_nazev": "Síť Matičního gymnázia v Ostravě"
+    },
+    {
+      "slug": "sus-ostrava-sitova-infrastruktura",
+      "nazev": "Síťová infrastruktura, Střední umělecká škola Ostrava",
+      "mesto": "Ostrava",
+      "objednatel": "Moravskoslezský kraj",
+      "zhotovitel": "VAE Energo, s.r.o.",
+      "tabulka_objednatel": "Moravskoslezský kraj, VAE Energo, s.r.o.",
+      "sektor": "školství",
+      "sluzby": [
+        "strukturovana-kabelaz",
+        "aktivni-prvky",
+        "mereni-a-dokumentace"
+      ],
+      "doba_realizace": "13. 6. – 9. 9. 2025",
+      "rok": "2025",
+      "rozsah": "20 km kabelu Cat6A, 7 patch panelů, 20 přístupových bodů",
+      "rozsah_detail": [
+        "20 km kabelu Cat6A, třída EA, 7 patch panelů",
+        "přibližně 20 přístupových bodů Wi‑Fi",
+        "rozvaděče, aktivní prvky, záložní zdroje",
+        "objekty Poděbradova a Matiční"
+      ],
+      "detail": true,
+      "odstavce": {
+        "zadani": "Pro VAE Energo jsme provedli rekonstrukci síťové infrastruktury Střední umělecké školy. Investorem byl Moravskoslezský kraj.",
+        "omezeni": "Práce probíhaly ve dvou budovách, v Poděbradově a Matiční ulici, od června do září 2025. Převážná část připadla na letní prázdniny.",
+        "dodali": "Natáhli jsme 20 kilometrů kabelu Cat6A, zapojili 7 patch panelů a osadili přibližně 20 přístupových bodů Wi‑Fi. Dodali jsme také rozvaděče, aktivní prvky a záložní zdroje.",
+        "predano": "Kabeláž je změřená a certifikovaná. Prostupy mezi požárními úseky mají ucpávky a omítky jsme po montáži opravili."
+      },
+      "fotky": [],
+      "souvisejici": [
+        "maticni-gymnazium-ostrava",
+        "ibc-ostrava-slaboproude-kabelaze"
+      ],
+      "description": "Rekonstrukce sítě Střední umělecké školy v Ostravě: 20 km kabelu Cat6A ve dvou budovách, rozvaděče, Wi‑Fi, certifikační měření a požární ucpávky.",
+      "kratky_nazev": "Síť Střední umělecké školy Ostrava"
+    },
+    {
+      "slug": "nemocnice-fifejdy-arealove-rozvody-mar",
+      "nazev": "Páteřní rozvody MaR, Městská nemocnice Ostrava",
+      "mesto": "Ostrava",
+      "objednatel": "Městská nemocnice Ostrava",
+      "zhotovitel": "VAE a.s.",
+      "tabulka_objednatel": "Městská nemocnice Ostrava, VAE a.s.",
+      "sektor": "zdravotnictví",
+      "sluzby": [
+        "opticke-trasy",
+        "aktivni-prvky"
+      ],
+      "doba_realizace": "05/2022 – 02/2023, aktivní prvky 05/2023 – 09/2024",
+      "rok": "2022–2024",
+      "rozsah": "13 předávacích stanic, trasy do 5 km",
+      "rozsah_detail": [
+        "páteřní rozvody pro měření a regulaci v areálu Fifejdy",
+        "propojení 13 objektových předávacích stanic",
+        "délka tras do 5 km",
+        "instalace aktivních prvků a nastavení sítě"
+      ],
+      "detail": true,
+      "odstavce": {
+        "zadani": "V areálu nemocnice na Fifejdách jsme pro VAE vybudovali páteřní rozvody pro měření a regulaci. Propojují 13 objektových předávacích stanic.",
+        "omezeni": "",
+        "dodali": "Páteřní rozvody v délce do 5 kilometrů jsme dokončili v únoru 2023. Od května 2023 do září 2024 jsme osadili aktivní prvky a nastavili síť.",
+        "predano": ""
+      },
+      "fotky": [],
+      "souvisejici": [
+        "sus-ostrava-sitova-infrastruktura",
+        "detmarovice-so06-so09"
+      ],
+      "description": "Páteřní rozvody pro měření a regulaci v areálu Městské nemocnice Ostrava na Fifejdách: 13 předávacích stanic, trasy do 5 km, aktivní prvky sítě.",
+      "kratky_nazev": "Městská nemocnice Ostrava, Fifejdy"
     },
     {
       "slug": "ibc-ostrava-slaboproude-kabelaze",
-      "nazev": "Slaboproudé kabeláže, rozšíření prostor IBC Ostrava",
+      "nazev": "Elektroinstalace a datové rozvody, IBC Ostrava",
       "mesto": "Ostrava",
       "objednatel": "Moravskoslezský kraj",
       "zhotovitel": "",
@@ -52,49 +310,46 @@
       ],
       "doba_realizace": "01–02/2026",
       "rok": "2026",
-      "rozsah": "120 portů Cat6 · 6 600 m B2ca-s1,d1,a1",
+      "rozsah": "120 datových portů, 6 600 m kabelu, silnoproud, DALI",
       "rozsah_detail": [
         "60 dvojitých datových zásuvek Cat6 (120 portů)",
-        "6 600 m UTP Cat6 LSOHFR B2ca-s1,d1,a1",
-        "měření datových kabelů s protokoly, revize, DSPS",
-        "zhotovitel stavby: stavební úpravy, VZT a NN v rámci dodávky"
+        "6 600 m kabelu Cat6 B2ca-s1,d1,a1",
+        "silnoproudé rozvody a řízení osvětlení DALI",
+        "měření s protokoly, revize, dokumentace skutečného provedení"
       ],
-      "na_uvodu": true,
-      "detail": false,
+      "detail": true,
       "odstavce": {
-        "zadani": "",
+        "zadani": "Moravskoslezský kraj rozšiřoval kancelářské prostory v budově IBC v Ostravě. Zakázku jsme dodávali přímo kraji, v lednu a únoru 2026.",
         "omezeni": "",
-        "dodali": "",
-        "predano": ""
+        "dodali": "Položili jsme 6 600 metrů datového kabelu Cat6 v třídě reakce na oheň B2ca-s1,d1,a1 a zapojili 60 dvojitých zásuvek, tedy 120 portů. Součástí byly silnoproudé rozvody a osvětlení s řízením DALI. Dodávka zahrnovala i související stavební úpravy a vzduchotechniku.",
+        "predano": "Předali jsme protokoly o měření datových kabelů, revizní zprávu a dokumentaci skutečného provedení."
       },
-      "fotky": [],
+      "fotky": [
+        {
+          "soubor": "ibc-ostrava-datovy-rozvadec",
+          "sirka": 1200,
+          "vyska": 1600,
+          "alt": "Otevřený datový rozvaděč se svazky kabelů",
+          "popisek": "Datový rozvaděč"
+        },
+        {
+          "soubor": "ibc-ostrava-svitidla",
+          "sirka": 1200,
+          "vyska": 1600,
+          "alt": "Řada svítidel v podhledu",
+          "popisek": "Osvětlení v podhledu"
+        }
+      ],
       "souvisejici": [
         "sus-ostrava-sitova-infrastruktura",
-        "krp-msk-uo-karvina-dps"
+        "vez-nove-radnice-ostrava"
       ],
-      "description": ""
+      "description": "Datové rozvody a elektroinstalace v IBC Ostrava pro Moravskoslezský kraj: 120 portů Cat6, 6 600 m kabelu B2ca, silnoproud a řízení osvětlení DALI.",
+      "kratky_nazev": "IBC Ostrava, rozvody a osvětlení"
     },
     {
-      "slug": "maticni-gymnazium-ostrava",
-      "nazev": "Dodávka a zprovoznění aktivních prvků, Matiční gymnázium Ostrava",
-      "mesto": "Ostrava",
-      "objednatel": "Matiční gymnázium, Ostrava, p. o.",
+      "slug": "hyundai-glovis-nosovice",
       "zhotovitel": "",
-      "tabulka_objednatel": "Matiční gymnázium, Ostrava, p. o.",
-      "sektor": "školství",
-      "sluzby": [
-        "aktivni-prvky"
-      ],
-      "doba_realizace": "10/2026",
-      "rok": "2026",
-      "rozsah": "50 AP Wi‑Fi · 7 switchů 48 p. · NGFW",
-      "rozsah_detail": [
-        "50 přístupových bodů Wi‑Fi a Wi‑Fi kontrolér",
-        "2× switch 48 portů PoE+ 740 W, 5× switch 48 portů, uplinky 4×10G",
-        "perimetrický firewall NGFW s licencemi na 5 let",
-        "zapojení a zprovoznění, veřejná zakázka malého rozsahu"
-      ],
-      "na_uvodu": true,
       "detail": false,
       "odstavce": {
         "zadani": "",
@@ -103,69 +358,61 @@
         "predano": ""
       },
       "fotky": [],
-      "souvisejici": [
-        "sus-ostrava-sitova-infrastruktura",
-        "cs-cont-zlate-hory-wifi"
-      ],
-      "description": ""
-    },
-    {
-      "slug": "sus-ostrava-sitova-infrastruktura",
-      "nazev": "Rekonstrukce síťové infrastruktury, SUŠ Ostrava",
-      "mesto": "Ostrava",
-      "objednatel": "Moravskoslezský kraj",
-      "zhotovitel": "VAE Energo, s.r.o.",
-      "tabulka_objednatel": "Moravskoslezský kraj / VAE Energo, s.r.o.",
-      "sektor": "školství",
-      "sluzby": [
-        "strukturovana-kabelaz",
-        "aktivni-prvky",
-        "mereni-a-dokumentace"
-      ],
-      "doba_realizace": "13. 6. – 9. 9. 2025",
-      "rok": "2025",
-      "rozsah": "Cat6A U/FTP, 2 objekty · aktivní prvky, Wi‑Fi, UPS",
-      "rozsah_detail": [
-        "strukturovaná kabeláž Cat6A U/FTP, třída EA, objekty Poděbradova a Matiční",
-        "aktivní prvky, přístupové body Wi‑Fi, UPS",
-        "stavební přípomoce: SDK podhledy a kryty stoupaček"
-      ],
-      "na_uvodu": true,
-      "detail": false,
-      "odstavce": {
-        "zadani": "",
-        "omezeni": "",
-        "dodali": "",
-        "predano": ""
-      },
-      "fotky": [],
-      "souvisejici": [
-        "maticni-gymnazium-ostrava",
-        "ibc-ostrava-slaboproude-kabelaze"
-      ],
-      "description": ""
-    },
-    {
-      "slug": "nemocnice-fifejdy-arealove-rozvody-mar",
-      "nazev": "Páteřní rozvody MaR, Městská nemocnice Ostrava Fifejdy",
-      "mesto": "Ostrava",
-      "objednatel": "Městská nemocnice Ostrava",
-      "zhotovitel": "VAE a.s.",
-      "tabulka_objednatel": "Městská nemocnice Ostrava / VAE a.s.",
-      "sektor": "zdravotnictví",
+      "souvisejici": [],
+      "description": "",
+      "nazev": "Optické trasy a servis v areálu, Hyundai Glovis Nošovice",
+      "mesto": "Nošovice",
+      "objednatel": "Hyundai Glovis",
+      "tabulka_objednatel": "Hyundai Glovis",
+      "sektor": "průmysl",
       "sluzby": [
         "opticke-trasy",
-        "aktivni-prvky"
+        "mereni-a-dokumentace"
       ],
-      "doba_realizace": "05/2022 – 02/2023, aktivní prvky 05/2023 – 09/2024",
-      "rok": "2022–2024",
-      "rozsah": "páteřní rozvody MaR · aktivní prvky",
+      "doba_realizace": "2018–2025",
+      "rok": "2018–2025",
+      "rozsah": "optické trasy, zafukování, diagnostika, práce v odstávkách",
       "rozsah_detail": [
-        "příprava stavby a instalace páteřních rozvodů pro areálové rozvody MaR",
-        "instalace aktivních prvků a parametrizace sítě",
-        "[délka páteře, počet propojených objektů]"
+        "optické trasy v areálu, zafukování, servis a diagnostika"
+      ]
+    },
+    {
+      "zhotovitel": "",
+      "detail": true,
+      "odstavce": {
+        "zadani": "Pro SUBSTAV Invest provádíme elektroinstalaci a slaboproud v prostorách věže Nové radnice v Ostravě. Práce začaly na konci roku 2026 a pokračují.",
+        "omezeni": "",
+        "dodali": "Součástí jsou zásuvkové a světelné okruhy, LED a nouzové osvětlení, rozvodnice, strukturovaná kabeláž, Wi‑Fi a kamerový systém.",
+        "predano": "Požární signalizaci napojujeme na stávající systém budovy."
+      },
+      "fotky": [],
+      "souvisejici": [
+        "ibc-ostrava-slaboproude-kabelaze",
+        "sus-ostrava-sitova-infrastruktura"
       ],
-      "na_uvodu": true,
+      "description": "Elektroinstalace a slaboproud ve věži Nové radnice v Ostravě: okruhy, LED a nouzové osvětlení, kabeláž, Wi‑Fi, kamery a požární signalizace. Probíhá.",
+      "slug": "vez-nove-radnice-ostrava",
+      "nazev": "Elektroinstalace a slaboproud, věž Nové radnice v Ostravě",
+      "kratky_nazev": "Věž Nové radnice v Ostravě",
+      "mesto": "Ostrava",
+      "objednatel": "SUBSTAV Invest",
+      "tabulka_objednatel": "SUBSTAV Invest",
+      "sektor": "veřejné budovy",
+      "sluzby": [
+        "strukturovana-kabelaz"
+      ],
+      "doba_realizace": "od konce roku 2026, probíhá",
+      "rok": "probíhá",
+      "rozsah": "silnoproud, kabeláž, Wi‑Fi, kamery, EPS",
+      "rozsah_detail": [
+        "zásuvkové a světelné okruhy, rozvodnice",
+        "LED a nouzové osvětlení",
+        "strukturovaná kabeláž a Wi‑Fi",
+        "kamerový systém a požární signalizace"
+      ]
+    },
+    {
+      "zhotovitel": "",
       "detail": false,
       "odstavce": {
         "zadani": "",
@@ -174,16 +421,57 @@
         "predano": ""
       },
       "fotky": [],
-      "souvisejici": [
-        "sus-ostrava-sitova-infrastruktura",
-        "detmarovice-so06-so09"
+      "souvisejici": [],
+      "description": "",
+      "slug": "zs-havirov-sumbark",
+      "nazev": "Optické rozvody, základní škola Havířov-Šumbark",
+      "mesto": "Havířov",
+      "objednatel": "",
+      "tabulka_objednatel": "",
+      "sektor": "školství",
+      "sluzby": [
+        "opticke-trasy",
+        "mereni-a-dokumentace"
       ],
-      "description": ""
+      "doba_realizace": "2025",
+      "rok": "2025",
+      "rozsah": "312 vláken, 17 optických van",
+      "rozsah_detail": [
+        "312 vláken v 17 optických vanách, změřeno z obou stran"
+      ]
+    },
+    {
+      "zhotovitel": "",
+      "detail": false,
+      "odstavce": {
+        "zadani": "",
+        "omezeni": "",
+        "dodali": "",
+        "predano": ""
+      },
+      "fotky": [],
+      "souvisejici": [],
+      "description": "",
+      "slug": "therm-ostrava",
+      "nazev": "Optická trasa do skladu, Therm Ostrava",
+      "mesto": "Ostrava",
+      "objednatel": "Therm",
+      "tabulka_objednatel": "Therm",
+      "sektor": "průmysl",
+      "sluzby": [
+        "opticke-trasy",
+        "mereni-a-dokumentace"
+      ],
+      "doba_realizace": "2026",
+      "rok": "2026",
+      "rozsah": "150 m, měření s protokolem",
+      "rozsah_detail": [
+        "optická trasa 150 m, měření s protokolem"
+      ]
     },
     {
       "slug": "krp-msk-uo-karvina-dps",
       "zhotovitel": "",
-      "na_uvodu": true,
       "detail": false,
       "odstavce": {
         "zadani": "",
@@ -193,7 +481,7 @@
       },
       "fotky": [],
       "description": "",
-      "nazev": "DPS stavební připravenosti, ÚO Policie ČR Karviná",
+      "nazev": "Projekt stavební připravenosti, Policie ČR Karviná",
       "mesto": "Karviná",
       "objednatel": "Krajské ředitelství policie Moravskoslezského kraje",
       "tabulka_objednatel": "KŘP Moravskoslezského kraje",
@@ -203,7 +491,7 @@
       ],
       "doba_realizace": "09/2024",
       "rok": "2024",
-      "rozsah": "DPS · UKS, EKV, CCTV, Wi‑Fi",
+      "rozsah": "projekt: kabeláž, kontrola vstupu, kamery, Wi‑Fi",
       "rozsah_detail": [
         "DPS stavební připravenosti, objekt Havířská 1511 (1 PP + 5 NP) a garáže",
         "slaboproud: UKS, EKV, CCTV, Wi‑Fi, technické místnosti",
@@ -216,83 +504,39 @@
       ]
     },
     {
-      "slug": "detmarovice-so06-so09",
-      "nazev": "Optická trasa SO06 – SO09, Teplárna TAS Dětmarovice",
-      "mesto": "Dětmarovice",
-      "objednatel": "ČEZ",
-      "zhotovitel": "DELAUDA, s.r.o.",
-      "tabulka_objednatel": "ČEZ / DELAUDA, s.r.o.",
-      "sektor": "energetika",
+      "slug": "pcr-oo-frydlant-nad-ostravici",
+      "nazev": "Rekonstrukce rozvodů, obvodní oddělení Policie ČR Frýdlant nad Ostravicí",
+      "mesto": "Frýdlant nad Ostravicí",
+      "objednatel": "Policie ČR (OIKT)",
+      "zhotovitel": "",
+      "tabulka_objednatel": "Policie ČR (OIKT)",
+      "sektor": "bezpečnostní složky",
       "sluzby": [
-        "opticke-trasy",
-        "mereni-a-dokumentace"
+        "strukturovana-kabelaz"
       ],
-      "doba_realizace": "16. 6. – 3. 7. 2026",
-      "rok": "2026",
-      "rozsah": "24 vl. G.657A1 · 250 m chráničky · 48 svarů",
+      "doba_realizace": "06/2021 – 09/2021",
+      "rok": "2021",
+      "rozsah": "silnoproud a slaboproud, kanceláře, dohledová místnost",
       "rozsah_detail": [
-        "24 vl. SM 9/125 G.657A1, mikrokabel zafouknutý",
-        "mikrotrubička 14/10, 250 m, tlaková zkouška",
-        "48 svarů, 2 optické vany 24× SC",
-        "OTDR obousměrně 1310/1550 nm, měřeno 19. 6. 2026"
+        "rozvody NN a SLP kanceláří a dohledové místnosti"
       ],
-      "na_uvodu": false,
-      "detail": true,
+      "detail": false,
       "odstavce": {
-        "zadani": "Pro společnost DELAUDA jsme v Teplárně TAS Dětmarovice vybudovali optickou trasu z objektu biomasové kotelny SO06 do objektu AB (SO09). Jde o obdobné propojení jako trasa ze SO04, kterou jsme v areálu dokončili v květnu 2026.",
-        "omezeni": "Celá trasa musela vést v chráničce. Z kotelny se trasa dostává na technologický most NM1 a na konci pokračuje připravenou chráničkou kabelovým kanálem pod budovou SO09.",
-        "dodali": "Položili jsme mikrotrubičku 14/10 v délce 250 m, ověřili ji tlakovou zkouškou a zafoukli 24vláknový mikrokabel G.657A1. Na obou koncích jsme vlákna svařili do optických van 24× SC, celkem 48 svarů, a dodali SFP moduly pro připojení technologie.",
-        "predano": "Předali jsme krycí list a protokoly OTDR všech 24 vláken, měřených z obou stran na 1310 a 1550 nm podle ČSN EN IEC 61280-4-1. Útlumy vláken, svarů i konektorů vyhověly limitům normy a projektové dokumentaci."
+        "zadani": "",
+        "omezeni": "",
+        "dodali": "",
+        "predano": ""
       },
       "fotky": [],
       "souvisejici": [
-        "detmarovice-kotelna-so06-docasny-velin",
-        "detmarovice-so04-so09"
+        "krp-msk-uo-karvina-dps",
+        "ibc-ostrava-slaboproude-kabelaze"
       ],
-      "description": "Optická trasa 24 vl. G.657A1 z biomasové kotelny SO06 do objektu SO09, Teplárna TAS Dětmarovice, pro DELAUDA: 250 m chráničky, 48 svarů, OTDR.",
-      "kratky_nazev": "Optická trasa SO06 – SO09, Dětmarovice"
-    },
-    {
-      "slug": "detmarovice-so04-so09",
-      "nazev": "Optická trasa SO04 – SO09, Teplárna TAS Dětmarovice",
-      "mesto": "Dětmarovice",
-      "objednatel": "ČEZ",
-      "zhotovitel": "SYSTHERM s.r.o.",
-      "tabulka_objednatel": "ČEZ / SYSTHERM s.r.o.",
-      "sektor": "energetika",
-      "sluzby": [
-        "opticke-trasy",
-        "mereni-a-dokumentace"
-      ],
-      "doba_realizace": "05/2026",
-      "rok": "2026",
-      "rozsah": "24 vl. G.657A1 · 300 m · 48 svarů · DR 45U",
-      "rozsah_detail": [
-        "24 vl. SM 9/125 G.657A1, mikrokabel zafouknutý",
-        "mikrotrubička 14/10, 300 m na žebřících a ve žlabech",
-        "48 svarů, 2 optické vany 24× SC, rozvaděč 45U",
-        "OTDR obousměrně 1310/1550 nm, měřeno 27. 5. 2026"
-      ],
-      "na_uvodu": false,
-      "detail": true,
-      "odstavce": {
-        "zadani": "Pro SYSTHERM jsme při výstavbě nové kotelny v Teplárně TAS Dětmarovice dodali komunikační optický kabel mezi objektem SO04 a správní budovou (SO09) podle projektové dokumentace. Dodávka zahrnovala materiál, montáž a závěrečné měření.",
-        "omezeni": "Mikrotrubičky jsme ukládali do předem připravených tras na kabelových žebřících a ve žlabech, kde bylo nutné zajistit manipulační prostor. Práce ve výšce probíhaly ze samohybné plošiny do 10 m. Ukončení navazovalo na datové rozvaděče z ostatních částí projektu.",
-        "dodali": "Nainstalovali jsme 300 m mikrotrubičky 14/10, po tlakové zkoušce zafoukli 24vláknový mikrokabel G.657A1 a vlákna ukončili do dvou optických van 24× SC, celkem 48 svarů. Dodali jsme také svařovaný rozvaděč 45U, SFP moduly a napájecí lištu.",
-        "predano": "Předali jsme krycí list a protokoly OTDR všech 24 vláken, měřených 27. 5. 2026 obousměrně na 1310 a 1550 nm. Trasa byla bez závad a způsobilá k provozu."
-      },
-      "fotky": [],
-      "souvisejici": [
-        "detmarovice-so06-so09",
-        "detmarovice-kotelna-so06-docasny-velin"
-      ],
-      "description": "Optická trasa 24 vl. G.657A1 mezi SO04 a správní budovou Teplárny TAS Dětmarovice pro SYSTHERM: 300 m mikrotrubičky, 48 svarů, rozvaděč 45U.",
-      "kratky_nazev": "Optická trasa SO04 – SO09, Dětmarovice"
+      "description": ""
     },
     {
       "slug": "cs-cont-zlate-hory-wifi",
       "zhotovitel": "",
-      "na_uvodu": false,
       "detail": false,
       "odstavce": {
         "zadani": "",
@@ -312,7 +556,7 @@
       ],
       "doba_realizace": "07/2022",
       "rok": "2022",
-      "rozsah": "11 AP Wi‑Fi · skutečný stav",
+      "rozsah": "11 přístupových bodů Wi‑Fi",
       "rozsah_detail": [
         "instalace 11 přístupových bodů Wi‑Fi",
         "výkres skutečného stavu",
@@ -322,39 +566,6 @@
         "maticni-gymnazium-ostrava",
         "sus-ostrava-sitova-infrastruktura"
       ]
-    },
-    {
-      "slug": "pcr-oo-frydlant-nad-ostravici",
-      "nazev": "Rekonstrukce rozvodů NN a SLP, OO PČR Frýdlant nad Ostravicí",
-      "mesto": "Frýdlant nad Ostravicí",
-      "objednatel": "Policie ČR (OIKT)",
-      "zhotovitel": "",
-      "tabulka_objednatel": "Policie ČR (OIKT)",
-      "sektor": "bezpečnostní složky",
-      "sluzby": [
-        "strukturovana-kabelaz"
-      ],
-      "doba_realizace": "06/2021 – 09/2021",
-      "rok": "2021",
-      "rozsah": "rozvody NN a SLP · kanceláře, dohledová místnost",
-      "rozsah_detail": [
-        "rozvody NN a SLP kanceláří a dohledové místnosti",
-        "[počet linek, rozvaděčů]"
-      ],
-      "na_uvodu": false,
-      "detail": false,
-      "odstavce": {
-        "zadani": "",
-        "omezeni": "",
-        "dodali": "",
-        "predano": ""
-      },
-      "fotky": [],
-      "souvisejici": [
-        "krp-msk-uo-karvina-dps",
-        "ibc-ostrava-slaboproude-kabelaze"
-      ],
-      "description": ""
     }
   ]
 }

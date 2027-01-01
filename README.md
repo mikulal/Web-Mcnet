@@ -1,6 +1,6 @@
 # Web MCnet – www.mcnet.cz
 
-Statický web MCnet, s.r.o. Zadání: [CLAUDE.md](CLAUDE.md), schválený návrh úvodu: [design/Main.dc.html](design/Main.dc.html).
+Statický web MCnet, s.r.o. Zadání: [CLAUDE.md](CLAUDE.md).
 
 ## Struktura
 
@@ -24,7 +24,7 @@ PLACEHOLDERY.md        co čeká na doplnění (generuje build)
 
 Soubory v `public/` (HTML) needitovat ručně, build je přepíše. CSS, JS, fonty, `_redirects`, `_headers` a `robots.txt` v `public/` se needitují buildem.
 
-Tokeny v obsahu: `{{firma.klic}}`, `{{adresa}}`, `{{tel}}`, `{{email}}`, `{{email_btn}}`, `{{tel_btn}}`, `{{ref_table:home|all}}`, `{{ref_list:slug,slug}}`, `{{ref_sluzba:sluzba}}`, `{{doklady}}`, `{{foto:popisek|trida}}`.
+Tokeny v obsahu: `{{firma.klic}}`, `{{adresa}}`, `{{tel}}`, `{{email}}`, `{{email_btn}}`, `{{tel_btn}}`, `{{ref_table:all}}`, `{{ref_list:slug,slug}}`, `{{ref_sluzba:sluzba}}`, `{{doklady}}`, `{{img:nazev|trida|eager|popisek}}`, `{{kresba:svg}}`, `{{trasa:slug}}`, `{{dodavka:slug}}`.
 
 ## Nasazení (Cloudflare Pages)
 
