@@ -67,21 +67,33 @@ figcaption{padding-top:10px;font-size:16px;line-height:1.45;color:var(--muted)}
 .vl{animation:kresli 2s cubic-bezier(.4,0,.2,1)}.kn{animation:ukaz .3s 1.7s backwards}
 @media (prefers-reduced-motion:reduce){.vl,.kn{animation:none}}
 
-/* Ukázka zakázky podle toho, kdo se ptá */
-.podobne{padding-top:104px;padding-bottom:104px}
-.ukazky{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:0 64px;margin-top:36px}
-.ukazky-obsah{grid-column:2}
-.volby{display:flex;flex-direction:column;align-items:flex-start;gap:4px}.volby[hidden]{display:none}
-.volby button{min-height:52px;padding:6px 0;border:0;background:none;color:var(--link);font:400 22px/1.3 var(--sans);text-align:left;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em;cursor:pointer}
-.volby button:hover{color:var(--navy);text-decoration-thickness:2px}
-.volby button[aria-selected=true]{color:var(--navy);font-weight:700;text-decoration:none}
-.ukazka{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px 40px;align-items:start}.ukazka[hidden]{display:none}.ukazka+.ukazka{margin-top:48px}
-.js .ukazka+.ukazka{margin-top:0}
-.ukazka h3{font-size:26px;margin-bottom:12px}
-.ukazka .schema{margin:0;min-height:420px}
-.ukazka .trasa-udaj{font-size:20px;margin:8px 0 24px}.ukazka .trasa-udaj:last-child{margin-bottom:0}.ukazka .trasa-konce{margin-bottom:8px;font-size:16px}
-.ukazka .dodavka li{display:flex;align-items:center;gap:20px;min-height:72px;padding:8px 0}
-.podobne-vse{margin:32px 0 0}
+/* Ukázka zakázky podle toho, kdo se ptá: celá plocha, vlákno vede pod textem do kresby */
+.podobne{background:#16395a;color:#fff;overflow:hidden}
+.podobne>.wrap{padding-top:88px}
+.podobne h2,.podobne h3{color:#fff}
+.podobne h2{margin-bottom:28px}
+.volby{display:flex;gap:0 36px;overflow-x:auto;scrollbar-width:none;margin:0 -32px;padding:0 32px}.volby::-webkit-scrollbar{display:none}.volby[hidden]{display:none}
+.volby button{flex:none;min-height:56px;padding:0;border:0;border-bottom:3px solid transparent;background:none;color:#b9cada;font:700 22px/1 var(--sans);letter-spacing:-.01em;cursor:pointer}
+.volby button:hover{color:#fff}
+.volby button[aria-selected=true]{color:#fff;border-color:var(--v)}
+.volby button:focus-visible{outline-offset:-4px;box-shadow:none}
+.ukazky-obsah{display:grid}
+.ukazka{position:relative;min-height:520px;padding:56px 0 104px}
+.js .ukazka{grid-area:1/1;visibility:hidden}.js .ukazka.je{visibility:visible}
+.ukazka-text{position:relative;z-index:1;max-width:min(520px,46vw)}
+.ukazka h3{font-size:clamp(32px,3.6vw,48px);line-height:1.08;letter-spacing:-.025em;margin-bottom:18px}
+.ukazka p{font-size:20px;line-height:1.5;margin-bottom:22px}
+.ukazka ul{list-style:none;margin:0 0 30px;font-weight:700;line-height:1.7}
+.ukazka .kresba{left:auto;right:0;bottom:26px;width:min(620px,50%);height:auto}
+.ukazka .kresba path[stroke="#7f9db8"]{stroke:#9db8cf}.ukazka .kresba path[stroke="#3d6180"]{stroke:#54789a}
+.ukazka.je .kresba>path[stroke-width="3"]:not([stroke="#fff"]):not([stroke="#c6d2dd"]){stroke-dasharray:4200;animation:natahni 1s cubic-bezier(.3,0,.2,1)}
+@keyframes natahni{from{stroke-dashoffset:1300}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.ukazka.je .kresba>path{animation:none!important}}
+.zakazky{list-style:none;margin:28px -20px 0}
+.zakazky li{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr) 110px;gap:4px 32px;align-items:baseline;padding:18px 20px;border-radius:3px}
+.zakazky li:has(a):hover{background:var(--plech)}
+.zakazky h3{font-size:22px}.zakazky h3 a{text-decoration:none}.zakazky h3 a::after{content:"";position:absolute;inset:0}
+.zakazky p{margin:0}.zakazky span{color:var(--muted);text-align:right}
 .mapa-pas{background:var(--navy);color:#fff;overflow:hidden}
 .mapa-pas .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px;align-items:center;padding-top:72px;padding-bottom:40px}
 .mapa-pas h2,.mapa-pas a{color:#fff}
@@ -112,11 +124,6 @@ figcaption{padding-top:10px;font-size:16px;line-height:1.45;color:var(--muted)}
 .rozcestnik .kon{position:absolute;left:0;top:13px;overflow:visible}
 .rozcestnik h2{font-size:clamp(25px,2.5vw,32px);line-height:46px;letter-spacing:-.015em}
 .rozcestnik p{margin:4px 0 0;max-width:38em}
-.ref-skupina{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px 32px;padding-top:64px}
-.ref-skupina h2{font-size:28px;line-height:1.2}
-.ref-skupina ul{list-style:none;display:flex;flex-direction:column;gap:26px}
-.ref-skupina p{margin:2px 0 0}
-.ref-skupina h3 a{color:var(--link);text-decoration-color:currentColor}
 .texty{margin:0;display:flex;flex-direction:column;gap:32px}
 .texty dt{font-size:25px;line-height:1.3;font-weight:700;letter-spacing:-.015em;color:var(--link)}
 .texty dd{margin:4px 0 0}
@@ -208,8 +215,13 @@ figcaption{padding-top:10px;font-size:16px;line-height:1.45;color:var(--muted)}
   .wrap{padding-left:20px;padding-right:20px}
   .site-bar{min-height:66px}
   .vyvody .kon{left:-20px}.vyvody li{padding-left:72px}
-  .ukazky,.ukazka,.mapa-pas .wrap,.ref-skupina,.trasy section,.dvojfoto,.kontakt,.clanek,.poptavka,.foot-dole{grid-template-columns:minmax(0,1fr)}
-  .podobne{padding-top:56px;padding-bottom:64px}.ukazky{gap:20px;margin-top:20px}.ukazky-obsah{grid-column:auto}.ukazka .schema{min-height:0}.volby{gap:0}.volby button{min-height:46px;font-size:20px}
+  .mapa-pas .wrap,  .mapa-pas .wrap,.trasy section,.dvojfoto,.kontakt,.clanek,.poptavka,.foot-dole{grid-template-columns:minmax(0,1fr)}
+  .podobne>.wrap{padding-top:52px}.podobne h2{margin-bottom:14px}
+  .volby{gap:0 24px;margin:0 -20px;padding:0 20px}.volby button{font-size:19px;min-height:52px}
+  .ukazka{min-height:0;padding:32px 0 40px;display:flex;flex-direction:column;justify-content:space-between}
+  .ukazka-text{max-width:none}.ukazka p{font-size:18px}
+  .ukazka .kresba{order:2;position:static;width:100%;margin:36px 0 0}
+  .zakazky li{grid-template-columns:minmax(0,1fr) auto;padding:14px 20px}.zakazky h3{grid-column:1/-1;font-size:20px}
   .mapa-pas .wrap{padding-top:56px;padding-bottom:24px}
   .mp{width:100vw!important;max-width:none;margin-left:-20px}
   .page-head .wrap,.s-kresbou .wrap{min-height:0;padding-top:16px;padding-bottom:28px}
@@ -220,8 +232,7 @@ figcaption{padding-top:10px;font-size:16px;line-height:1.45;color:var(--muted)}
   .telo,.sec{padding-top:48px;padding-bottom:64px}
   .rozcestnik li{padding-left:72px;padding-bottom:34px}.rozcestnik .kon{left:-12px}
   .rozcestnik h2{line-height:1.25;padding-top:8px}
-  .ref-skupina{padding-top:48px}
-  .trasy .schema{grid-column:auto;grid-row:auto}
+    .trasy .schema{grid-column:auto;grid-row:auto}
   .schema{padding:24px 20px}.dodavka svg{margin-left:-20px;width:60px}
   .dvojfoto img{height:240px}
   .kv div{grid-template-columns:130px minmax(0,1fr)}

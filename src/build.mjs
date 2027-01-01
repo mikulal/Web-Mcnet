@@ -103,18 +103,17 @@ function svazekUvod() {
   });
   return `<svg class="svazek" aria-hidden="true" width="210" height="2300" viewBox="0 0 210 2300">${arealBudovy}${d.join('')}${arealBody}</svg>`;
 }
-// Úvod: jedna zakázka podle toho, kdo se ptá. Bez skriptu jsou vidět všechny pod sebou, přepíná public/js/menu.js.
+// Ukázka zakázky podle toho, kdo se ptá. Bez skriptu jsou všechny pod sebou, přepíná public/js/menu.js.
+const UKAZKY = [
+  ['Průmysl', 'Teplárna Dětmarovice', '/reference/teplarna-detmarovice', 'Tři optické trasy pro tři objednatele. Část práce šla z plošiny a z lešení ve výšce do 12 metrů.', ['850 metrů tras', '52 vláken, 104 svarů', 'hotovo v roce 2026'], 'prumyslove-arealy', '#ff5a52'],
+  ['Školy', 'Matiční gymnázium Ostrava', '/reference/maticni-gymnazium-ostrava', 'Nová školní síť včetně nastavení, přihlašování přes eduroam a zaškolení správce.', ['50 přístupových bodů Wi‑Fi 6', '8 přepínačů HPE Aruba CX', 'hotovo v roce 2026'], 'skoly', '#ffd21f'],
+  ['Nemocnice', 'Městská nemocnice Ostrava, Fifejdy', '/reference/nemocnice-fifejdy-arealove-rozvody-mar', 'Páteřní rozvody pro měření a regulaci v celém areálu, potom aktivní prvky a nastavení sítě.', ['13 předávacích stanic', 'trasy do 5 kilometrů', '2022 až 2024'], 'zdravotnictvi', '#2cc5c9'],
+  ['Úřady', 'IBC Ostrava pro Moravskoslezský kraj', '/reference/ibc-ostrava-slaboproude-kabelaze', 'Nové kanceláře kraje. Data, silnoproud i osvětlení jsme dodali přímo objednateli.', ['120 datových portů', '6 600 metrů kabelu', 'leden a únor 2026'], 'obce-a-urady', '#ff8a1f'],
+  ['Zhotovitelé', 'Střední umělecká škola Ostrava', '/reference/sus-ostrava-sitova-infrastruktura', 'Subdodávka pro VAE Energo ve dvou budovách, z větší části o letních prázdninách.', ['20 kilometrů kabelu Cat6A', 'kolem 20 přístupových bodů', 'červen až září 2025'], 'stavba', '#3ec766'],
+];
 function ukazky() {
-  const T = (x) => `<div class="schema">${x.map((u) => parts.trasa(refBySlug[u].trasa)).join('')}</div>`, D = (x) => `<div class="schema">${parts.dodavka(x)}</div>`;
-  const list = [
-    ['Průmyslový areál', 'Teplárna Dětmarovice, 2026', '/reference/teplarna-detmarovice', 'Tři optické trasy pro tři objednatele, dohromady 850 metrů a 104 svarů. Část práce šla z plošiny a z lešení ve výšce do 12 metrů.', T(['detmarovice-so04-so09', 'detmarovice-so06-so09', 'detmarovice-kotelna-so06-docasny-velin'])],
-    ['Školu', 'Matiční gymnázium Ostrava, 2026', '/reference/maticni-gymnazium-ostrava', 'Škola měnila Wi‑Fi, přepínače, firewall i úložiště. Dodali jsme je, nastavili a zaškolili správce.', D(refBySlug['maticni-gymnazium-ostrava'].dodavka.slice(0, 5))],
-    ['Nemocnici', 'Městská nemocnice Ostrava, Fifejdy, 2022 až 2024', '/reference/nemocnice-fifejdy-arealove-rozvody-mar', 'Páteřní rozvody pro měření a regulaci v celém areálu nemocnice. Nejdřív trasy, potom aktivní prvky a nastavení sítě.', D([['13 předávacích stanic', 'propojených jednou sítí'], ['Trasy do 5 kilometrů', 'dokončené v únoru 2023'], ['Aktivní prvky', 'osazené a nastavené do září 2024']])],
-    ['Úřad', 'IBC Ostrava pro Moravskoslezský kraj, 2026', '/reference/ibc-ostrava-slaboproude-kabelaze', 'Kraj rozšiřoval kanceláře. Data, silnoproud i osvětlení jsme dodali přímo jemu, během ledna a února.', D([['120 datových portů', '60 dvojitých zásuvek Cat6'], ['6 600 metrů kabelu', 'třída reakce na oheň B2ca-s1,d1,a1'], ['Silnoproud a osvětlení', 'řízení DALI'], ['Podklady k předání', 'měřicí protokoly, revize, skutečné provedení']])],
-    ['Stavbu jako zhotovitel', 'Střední umělecká škola Ostrava, 2025', '/reference/sus-ostrava-sitova-infrastruktura', 'Subdodávka pro VAE Energo ve dvou budovách. Většina práce se musela stihnout o letních prázdninách.', D([['20 kilometrů kabelu Cat6A', '7 patch panelů'], ['Kolem 20 přístupových bodů', 'Wi‑Fi v obou budovách'], ['Rozvaděče a záložní zdroje', 'včetně aktivních prvků'], ['Certifikační měření', 'ucpávky prostupů, opravy omítek']])],
-  ];
-  return `<div class="ukazky"><div class="volby" role="tablist" aria-label="Co řešíte" hidden>${list.map(([t], i) => `<button type="button" role="tab" id="uk-t${i}" aria-controls="uk-${i}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ''}>${esc(t)}</button>`).join('')}</div>
-      <div class="ukazky-obsah">${list.map(([, n, u, p, g], i) => `<div class="ukazka" id="uk-${i}" role="tabpanel" aria-labelledby="uk-t${i}"><div><h3>${esc(n)}</h3><p>${esc(p)}</p><p><a href="${u}">Celá reference</a></p></div>${g}</div>`).join('')}</div></div>`;
+  return `<div class="ukazky"><div class="volby" role="tablist" aria-label="Pro koho" hidden>${UKAZKY.map(([t, , , , , , c], i) => `<button type="button" role="tab" id="uk-t${i}" aria-controls="uk-${i}" aria-selected="${!i}" style="--v:${c}"${i ? ' tabindex="-1"' : ''}>${esc(t)}</button>`).join('')}</div>
+      <div class="ukazky-obsah">${UKAZKY.map(([, n, u, p, f, k, c], i) => `<div class="ukazka" id="uk-${i}" role="tabpanel" aria-labelledby="uk-t${i}">${kresba(k, c)}<div class="ukazka-text"><h3>${esc(n)}</h3><p>${esc(p)}</p><ul>${f.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><a class="btn" href="${u}">Jak to probíhalo</a></div></div>`).join('')}</div></div>`;
 }
 // Totéž na mobil: jen areál, vlákna odcházejí vlevo
 function arealMobil() {
@@ -161,12 +160,9 @@ const parts = {
       : `<a class="${cls}" href="${telHref()}">${esc(firma.telefon)}</a>`;
   },
   refTable() {
-    const sk = [['Průmysl a energetika', ['energetika', 'průmysl']], ['Školy a zdravotnictví', ['školství', 'zdravotnictví']], ['Úřady a veřejné budovy', null]];
-    const znam = sk.flatMap(([, x]) => x || []);
-    return sk.map(([nazev, x]) => {
-      const list = refs.filter((r) => (x ? x.includes(r.sektor) : !znam.includes(r.sektor)));
-      return `<section class="ref-skupina"><h2>${nazev}</h2><ul>${list.map((r) => `<li><h3>${r.detail ? `<a href="${refUrl(r)}">${esc(r.nazev)}</a>` : esc(r.nazev)}</h3><p>${esc(r.rozsah[0].toUpperCase() + r.rozsah.slice(1))}.</p><p class="pozn">${esc([r.tabulka_objednatel, r.rok].filter(Boolean).join(', '))}</p></li>`).join('')}</ul></section>`;
-    }).join('\n');
+    const det = { nazev: 'Teplárna Dětmarovice, tři optické trasy', url: '/reference/teplarna-detmarovice', rozsah: '850 m, 52 vláken, 104 svarů', rok: '2026' };
+    const list = [det, ...refs.filter((r) => !r.slug.startsWith('detmarovice-')).map((r) => ({ nazev: r.nazev, url: r.detail && refUrl(r), rozsah: r.rozsah, rok: r.rok }))];
+    return `<ul class="zakazky">${list.map((r) => `<li><h3>${r.url ? `<a href="${r.url}">${esc(r.nazev)}</a>` : esc(r.nazev)}</h3><p>${esc(r.rozsah)}</p><span>${esc(r.rok)}</span></li>`).join('')}</ul>`;
   },
   refList(slugs) {
     const items = slugs.map((s) => {

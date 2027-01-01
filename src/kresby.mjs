@@ -52,5 +52,9 @@ const K = {
     + `<g fill="none" stroke="#7f9db8" stroke-width="1.5"><circle cx="146" cy="56" r="5"/><circle cx="414" cy="56" r="5"/><circle cx="146" cy="264" r="5"/><circle cx="414" cy="264" r="5"/></g>`
     + cara('M-3000 322H94A16 16 0 0 0 110 306V96A16 16 0 0 1 126 80H306A80 80 0 0 1 306 240H254A74 74 0 0 1 180 166A26 26 0 0 1 206 140H246', c) + zn(250, 140),
 };
+// Rozestavěná budova s jeřábem, jen pro ukázku zakázky u zhotovitelů
+K.stavba = (c) => obrys('M120 280V110H380V280M120 166H380M120 222H380M206 110V280M294 110V280') + slabe('M120 110V84M206 110V84M294 110V84M380 110V84M120 166L206 222M206 166L120 222') + obrys('M438 280V20H456V280M438 44H200M456 44H520V62H492V44M438 44L447 4L456 44M447 4L250 44M447 4L512 44M252 44V76M244 76H260')
+  + slabe('M438 72L456 98L438 124L456 150L438 176L456 202L438 228L456 254M424 280H470') + zem
+  + cara('M-3000 322H234A16 16 0 0 0 250 306V166M250 222H163M250 222H337M250 166H337', c) + zn(163, 222) + zn(337, 222) + zn(337, 166) + zn(250, 166);
 export const maKresbu = (n) => !!K[n];
 export const kresba = (n, c) => `<svg class="kresba" aria-hidden="true" width="560" height="360" viewBox="0 0 560 360">${K[n](c)}</svg>`;

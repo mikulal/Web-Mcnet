@@ -106,6 +106,7 @@ Odborné stránky bez data, 500–900 slov, strukturované H2/H3, bez marketingu
 - Úvod, služby a obory nese grafika, fotky jsou jen menší na stránkách konkrétních referencí (Luboš 1. 1. 2027: na reálné fotky moc nevěří, víc na něj působí grafika). Budovy a přístroje se kreslí jen obrysem jako na výkresu (Luboš 1. 1. 2027 vybral variantu B, plné ploché domy byly „extrémní AI vzhled“).
 - Úvod: svazek vede z úvodní plochy dolů a každé z 12 vláken končí u jednoho řádku (5 služeb, 4 obory a stránky Pro zhotovitele, Odborné texty, O firmě). Kreslí ho `svazekUvod()` v `src/build.mjs`, výšky řádků musí souhlasit s `.blok` a `.vyvody` ve `style.css`. Při načtení se jednou vykreslí, respektuje omezený pohyb.
 - Podstránka má v hlavičce jedno vlákno ve stejné barvě jako na úvodu. Služby, obory a stránka pro zhotovitele mají vpravo kresbu, do které vlákno vede (`"kresba"` v meta, kresby v `src/kresby.mjs`).
+- Ukázka referencí (úvod i `/reference/`): celá modrá plocha, záložky podle zákazníka, obrys budovy s vláknem. Seznam modrých podtržených odkazů s krabičkou Luboš 1. 1. 2027 odmítl („jako z roku 2005“).
 - Nedělat z obsahu stejné sloupce a karty. Přehledy jsou souvislý text nebo prostý seznam.
 - Nepoužívat: čísla 01/02/03 u sekcí, šipky za odkazy, popisky verzálkami, řetězce „A · B · C“, stíny, gradienty, ikonky, countery, hvězdičky, chatbota.
 - Zdroj fotek: vyčištěné verze z `mcnet-profil/zdroj/foto-upravene` mají přednost před `foto-original`.
