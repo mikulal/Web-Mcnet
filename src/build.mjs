@@ -117,7 +117,7 @@ function ukazky() {
 }
 // Totéž na mobil: jen areál, vlákna odcházejí vlevo
 function arealMobil() {
-  return `<svg class="areal" aria-hidden="true" viewBox="630 100 700 470">${arealBudovy}${arealKonce.map(([x, y], i) => vlakno(`M${x} ${y}V${448 + i * 9}A14 14 0 0 1 ${x - 14} ${462 + i * 9}H0`, VLAKNA[i], 2.5)).join('')}${arealBody}</svg>`;
+  return `<svg class="areal" aria-hidden="true" viewBox="630 104 700 456">${arealBudovy}${arealKonce.map(([x, y], i) => vlakno(`M${x} ${y}V${448 + i * 9}A14 14 0 0 1 ${x - 14} ${462 + i * 9}H0`, VLAKNA[i], 2.5)).join('')}${arealBody}</svg>`;
 }
 const radek = ([u, t, p], tag) => `<li>${konektor(BARVA[u])}<${tag}><a href="${u}">${esc(t)}</a></${tag}><p>${esc(p)}</p></li>`;
 
@@ -362,7 +362,7 @@ function paticka(kontakt) {
       </address>
     </section>` : ''}
     <div class="foot-dole">
-      <p class="foot-firma"><strong>${esc(firma.nazev)}</strong><br>${esc(firma.sidlo.ulice)}<br>${esc(firma.sidlo.psc)} ${esc(firma.sidlo.obec)}<br>IČO ${esc(firma.ico)}<br>DIČ ${esc(firma.dic)}</p>
+      <p class="foot-firma"><span class="f1"><strong>${esc(firma.nazev)}</strong><br>${esc(firma.sidlo.ulice)}<br>${esc(firma.sidlo.psc)} ${esc(firma.sidlo.obec)}</span><span>IČO ${esc(firma.ico)}<br>DIČ ${esc(firma.dic)}</span></p>
       <nav class="foot-nav" aria-label="Patička">
         ${FOOT.map(([h, links]) => `<p><b>${esc(h)}</b> ${links.map(([t, u]) => `<a href="${u}">${esc(t)}</a>`).join(' ')}</p>`).join('\n        ')}
         <p class="foot-note">Jednotlivé sváry, měření a opravy do jednoho dne dělá naše značka <a href="https://fajbr.cz">Fajbr</a>.</p>
@@ -425,7 +425,7 @@ ${aside.trim()}
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(m.title)}</title>
 <meta name="description" content="${esc(m.description)}">
 <link rel="canonical" href="${canonical}">
@@ -456,7 +456,8 @@ ${m.noindex ? '<meta name="robots" content="noindex">\n' : ''}${og.map(([k, v]) 
   ${head}
   ${body}
 </main>
-${paticka(m.contact !== false)}
+${paticka(m.contact !== false)}${page.url === '/kontakt' ? '' : `
+<div class="lista"><a href="${telHref()}">Zavolat</a><a href="${esc(mailHref('Poptávka'))}">Napsat</a></div>`}
 <script src="${P}js/menu.js?v=${VER_JS}" defer></script>${firma.statistiky ? `
 <script defer src="/u/script.js" data-website-id="${firma.statistiky.umami_id}" data-host-url="/u" data-domains="${firma.statistiky.domeny}"></script>` : ''}
 </body>
