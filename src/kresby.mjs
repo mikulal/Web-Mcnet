@@ -9,15 +9,21 @@ const pila = (x, y, n, w, h, dno, f = A) => `<path d="M${x} ${dno}V${y}${Array.f
 const OBRYS = { '#ffffff': '#8ba1b5', '#11161c': '#7790a6' };
 export const vlakno = (d, c, w, cls = '') => `${OBRYS[c] ? `<path${cls} d="${d}" fill="none" stroke="${OBRYS[c]}" stroke-width="${w + 1.4}"/>` : ''}<path${cls} d="${d}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
 
-// Areál na úvodu: zem je na y = 440, vlákna vedou pod ním
-export const arealBudovy = box(652, 262, 104, 178) + okna(664, 276, 4, 6, 23, 26, 12, 14)
-  + pila(776, 334, 4, 54, 34, 440) + box(800, 388, 40, 52, B) + box(860, 388, 40, 52, B) + box(920, 388, 40, 52, B)
-  + `<path d="M1012 440l5-318h18l5 318Z" fill="${B}"/>` + box(1034, 226, 92, 214) + box(1046, 244, 68, 26, B)
-  + box(1146, 300, 190, 140) + okna(1158, 316, 7, 3, 26, 38, 16, 18) + box(1206, 262, 54, 38)
-  + box(1356, 372, 260, 68) + box(1640, 300, 120, 140) + okna(1654, 316, 4, 4, 26, 30, 14, 16) + box(620, 440, 2200, 2, B);
-// konec každého z 12 vláken v areálu
-export const arealKonce = [[676, 296], [722, 374], [803, 322], [857, 322], [911, 322], [965, 322], [1060, 257], [1080, 330], [1100, 257], [1166, 363], [1200, 325], [1232, 282]];
-export const arealBody = arealKonce.map(([x, y]) => bod(x, y)).join('');
+// Areál na úvodu jako pohled z výkresu: jen obrysy, bez ploch a bez rastru oken. Zem je na y = 440.
+const obrys = (d, w = 1.5, c = '#7f9db8') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="miter"/>`;
+const slabe = (d) => obrys(d, 1, '#3d6180');
+export const arealBudovy = obrys('M652 440V250H756V440M646 250H762M690 250V236H718V250')
+  + slabe('M652 288H756M652 326H756M652 364H756M652 402H756M678 440V414H700V440')
+  + obrys('M776 440V334L830 300V334L884 300V334L938 300V334L992 300V440M798 440V384H846V440M916 440V384H964V440')
+  + slabe('M776 348H992M798 398H846M798 412H846M798 426H846M916 398H964M916 412H964M916 426H964')
+  + obrys('M1012 440L1017 112H1031L1036 440M1016 138H1032M1015.500 164H1032.500')
+  + obrys('M1046 440V214H1126V440M1046 236H1126') + slabe('M1046 300H1126M1046 364H1126M1066 236V440M1106 236V440')
+  + obrys('M1146 440V300H1336V440M1202 300V256H1262V300M1224 440V404H1250V440') + slabe('M1146 346H1336M1146 392H1336M1210 268H1254V290H1210Z')
+  + obrys('M1356 440V372H1616V440M1640 440V300H1760V440') + slabe('M1408 372V440M1460 372V440M1512 372V440M1564 372V440M1640 346H1760M1640 392H1760')
+  + obrys('M620 440H2800');
+// konec každého z 12 vláken: na obrysu stavby, ne v ploše
+export const arealKonce = [[704, 364], [728, 402], [803, 348], [857, 348], [911, 348], [965, 348], [1066, 236], [1086, 300], [1106, 236], [1166, 392], [1200, 346], [1232, 300]];
+export const arealBody = arealKonce.map(([x, y], i) => `<path d="M${x - 5} ${y}H${x + 5}" stroke="#fff" stroke-width="3"/>`).join('');
 
 // Hlavičky podstránek: výřez 560 × 360, vlákno přichází zleva na y = 322
 const K = {
