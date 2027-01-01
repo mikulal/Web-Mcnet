@@ -31,16 +31,16 @@
       },
       "fotky": [
         {
-          "soubor": "detmarovice-chranicky-na-zebricich",
-          "sirka": 1200,
-          "vyska": 1600,
+          "soubor": "detmarovice-trasa-na-konstrukci",
+          "sirka": 1300,
+          "vyska": 1526,
           "alt": "Kabelové žebříky s oranžovými chráničkami na ocelové konstrukci",
           "popisek": "Chráničky na kabelových žebřících"
         },
         {
-          "soubor": "detmarovice-zafukovani-kabelu",
-          "sirka": 1200,
-          "vyska": 1600,
+          "soubor": "detmarovice-zafukovaci-stroj",
+          "sirka": 1300,
+          "vyska": 1438,
           "alt": "Zafukovací stroj a buben s optickým kabelem",
           "popisek": "Zafukování optického kabelu"
         }
@@ -88,9 +88,9 @@
       },
       "fotky": [
         {
-          "soubor": "detmarovice-zafukovani-kabelu",
-          "sirka": 1200,
-          "vyska": 1600,
+          "soubor": "detmarovice-zafukovaci-stroj",
+          "sirka": 1300,
+          "vyska": 1438,
           "alt": "Zafukovací stroj a buben s optickým kabelem",
           "popisek": "Zafukování optického kabelu"
         }
@@ -138,9 +138,9 @@
       },
       "fotky": [
         {
-          "soubor": "detmarovice-chranicky-na-zebricich",
-          "sirka": 1200,
-          "vyska": 1600,
+          "soubor": "detmarovice-trasa-na-konstrukci",
+          "sirka": 1300,
+          "vyska": 1526,
           "alt": "Kabelové žebříky s oranžovými chráničkami na ocelové konstrukci",
           "popisek": "Chráničky na kabelových žebřících"
         }
@@ -326,16 +326,16 @@
       },
       "fotky": [
         {
-          "soubor": "ibc-ostrava-datovy-rozvadec",
-          "sirka": 1200,
-          "vyska": 1600,
+          "soubor": "ibc-ostrava-svazky-kabelu",
+          "sirka": 1000,
+          "vyska": 1414,
           "alt": "Otevřený datový rozvaděč se svazky kabelů",
           "popisek": "Datový rozvaděč"
         },
         {
           "soubor": "ibc-ostrava-svitidla",
           "sirka": 1200,
-          "vyska": 1600,
+          "vyska": 1152,
           "alt": "Řada svítidel v podhledu",
           "popisek": "Osvětlení v podhledu"
         }
@@ -346,35 +346,6 @@
       ],
       "description": "Datové rozvody a elektroinstalace v IBC Ostrava pro Moravskoslezský kraj: 120 portů Cat6, 6 600 m kabelu B2ca, silnoproud a řízení osvětlení DALI.",
       "kratky_nazev": "IBC Ostrava, rozvody a osvětlení"
-    },
-    {
-      "slug": "hyundai-glovis-nosovice",
-      "zhotovitel": "",
-      "detail": false,
-      "odstavce": {
-        "zadani": "",
-        "omezeni": "",
-        "dodali": "",
-        "predano": ""
-      },
-      "fotky": [],
-      "souvisejici": [],
-      "description": "",
-      "nazev": "Optické trasy a servis v areálu, Hyundai Glovis Nošovice",
-      "mesto": "Nošovice",
-      "objednatel": "Hyundai Glovis",
-      "tabulka_objednatel": "Hyundai Glovis",
-      "sektor": "průmysl",
-      "sluzby": [
-        "opticke-trasy",
-        "mereni-a-dokumentace"
-      ],
-      "doba_realizace": "2018–2025",
-      "rok": "2018–2025",
-      "rozsah": "optické trasy, zafukování, diagnostika, práce v odstávkách",
-      "rozsah_detail": [
-        "optické trasy v areálu, zafukování, servis a diagnostika"
-      ]
     },
     {
       "zhotovitel": "",
@@ -550,7 +521,7 @@
       "mesto": "Zlaté Hory",
       "objednatel": "ICZ a.s.",
       "tabulka_objednatel": "ICZ a.s.",
-      "sektor": "[sektor]",
+      "sektor": "průmysl",
       "sluzby": [
         "aktivni-prvky"
       ],

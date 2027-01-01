@@ -10,7 +10,7 @@ Generováno skriptem `node src/build.mjs`. Po doplnění údajů v `data/*.json`
 
 ## Reference (data/reference.json)
 
-Detailní stránky se generují až s `"detail": true`. Zatím: 8 z 14.
+Detailní stránky se generují až s `"detail": true`. Zatím: 8 z 13.
 
 ### Optická trasa SO04 – SO09, Teplárna TAS Dětmarovice
 - vše vyplněno
@@ -33,9 +33,6 @@ Detailní stránky se generují až s `"detail": true`. Zatím: 8 z 14.
 ### Elektroinstalace a datové rozvody, IBC Ostrava
 - vše vyplněno
 
-### Optické trasy a servis v areálu, Hyundai Glovis Nošovice
-- vše vyplněno
-
 ### Elektroinstalace a slaboproud, věž Nové radnice v Ostravě
 - vše vyplněno
 
@@ -52,7 +49,7 @@ Detailní stránky se generují až s `"detail": true`. Zatím: 8 z 14.
 - vše vyplněno
 
 ### Instalace přístupových bodů Wi‑Fi, CS-Cont Zlaté Hory
-- `sektor`: [sektor]
+- vše vyplněno
 
 ## Mimo data – k doplnění nebo rozhodnutí
 

@@ -5,160 +5,72 @@
   "ogTitle": "MCnet: propojujeme haly, budovy a areály"
 }
 -->
-<section class="hero">
-    {{kresba:svazek-uvod}}
-    <div class="wrap">
-      <div class="hero-text">
-        <h1 class="h1">Propojujeme haly, budovy a areály</h1>
+<div class="uvod">
+    <section class="hero">
+      <picture><source srcset="/img/detmarovice-trasa-na-konstrukci.webp" type="image/webp"><img src="/img/detmarovice-trasa-na-konstrukci.jpg" width="1300" height="1526" alt="Kabelové žebříky s chráničkami na ocelové konstrukci, Teplárna Dětmarovice" fetchpriority="high"></picture>
+      {{kresba:pruh}}
+      <div class="wrap">
+        <h1>Propojujeme haly, budovy a areály</h1>
         <p class="lead">Optické trasy, datové rozvody a elektroinstalace pro průmysl, školy a nemocnice. Od projektu po měřicí protokol.</p>
-        <div class="btns">
-          <a class="btn" href="/kontakt">Poslat poptávku</a>
-          <a class="btn btn-ghost" href="/reference/">Reference</a>
-        </div>
+        <p><a class="btn" href="/kontakt">Poslat poptávku</a></p>
       </div>
-    </div>
-    {{kresba:svazek-uvod-mobil}}
-  </section>
+    </section>
 
-  <section class="sec" aria-labelledby="svc-h">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 class="h2" id="svc-h">Služby</h2>
-        <p class="sub">Dodáváme jednotlivé části sítě i celek od projektu po předání. Součástí může být i silnoproud, který síť potřebuje ke svému provozu.</p>
-      </div>
-      <div class="row svc-hlavni">
-        <div class="c-6 svc">
-          {{img:opticka-vana-24-vlaken}}
-          <h3><a href="/sluzby/opticke-trasy">Optické trasy a páteře</a></h3>
-          <p>Propojení budov v areálu v chráničkách, kabelových žlabech a kanálech. Zafukování, sváry a ukončení v rozvaděčích.</p>
-        </div>
-        <div class="c-6 svc">
-          {{img:ibc-ostrava-datovy-rozvadec}}
-          <h3><a href="/sluzby/strukturovana-kabelaz">Strukturovaná kabeláž</a></h3>
-          <p>Datové rozvody kanceláří, škol a provozů včetně rozvaděčů, patch panelů a certifikačního měření.</p>
-        </div>
-      </div>
-      <div class="row">
-        <div class="c-4 svc">
-          <h3><a href="/sluzby/aktivni-prvky">Aktivní prvky a Wi‑Fi</a></h3>
-          <p>Návrh, dodávka a konfigurace přepínačů, přístupových bodů a firewallů. Předání správci sítě.</p>
-        </div>
-        <div class="c-4 svc">
-          <h3><a href="/sluzby/projekce-slaboproudu">Projekce slaboproudu</a></h3>
-          <p>Studie a dokumentace pro provádění stavby s výkazem výměr, který jde použít při výběru zhotovitele.</p>
-        </div>
-        <div class="c-4 svc">
-          <h3><a href="/sluzby/mereni-a-dokumentace">Měření a dokumentace</a></h3>
-          <p>Měření optických i metalických rozvodů, protokoly a dokumentace skutečného provedení.</p>
-        </div>
-      </div>
+    <div class="wrap uvod-telo">
+      {{svazek}}
+      <section class="blok blok-sluzby" aria-labelledby="svc-h">
+        <h2 id="svc-h"><a href="/sluzby/">Co stavíme</a></h2>
+        {{vyvody:sluzby}}
+        <p class="dovetek">Přívody, zásuvky a napájení rozvaděčů k síti dodáme také. Máme oprávnění TIČR.</p>
+      </section>
+
+      <section class="blok blok-obory" aria-labelledby="obory-h">
+        <h2 id="obory-h"><a href="/pro-zadavatele/">Kde pracujeme</a></h2>
+        {{vyvody:obory}}
+      </section>
+
+      <section class="blok blok-trasy" aria-labelledby="det-h">
+        <h2 id="det-h"><a href="/reference/teplarna-detmarovice">Teplárna Dětmarovice</a></h2>
+        <p class="lead">V roce 2026 jsme v areálu postavili tři optické trasy pro tři různé objednatele. Dohromady 850 metrů a 104 svarů.</p>
+        {{vyvody:trasy}}
+        {{img:detmarovice-zafukovaci-stroj|||Stroj, kterým jsme kabel do chrániček zafukovali}}
+      </section>
+    </div>
+  </div>
+
+  <section class="dalsi" aria-labelledby="ref-h">
+    {{img:ibc-ostrava-svazky-kabelu}}
+    <div class="dalsi-text">
+      <h2 id="ref-h">Z dalších zakázek</h2>
+      <ul>
+        <li><a href="/reference/maticni-gymnazium-ostrava">Matiční gymnázium Ostrava</a> má od nás novou Wi‑Fi a přepínače: 50 přístupových bodů a 8 přepínačů HPE Aruba, včetně nastavení a zaškolení správce.</li>
+        <li><a href="/reference/sus-ostrava-sitova-infrastruktura">Střední umělecká škola Ostrava</a> dostala během léta 2025 nové rozvody ve dvou budovách. Padlo na ně 20 kilometrů kabelu.</li>
+        <li><a href="/reference/nemocnice-fifejdy-arealove-rozvody-mar">Městská nemocnice Ostrava</a> má na Fifejdách propojených 13 předávacích stanic.</li>
+        <li><a href="/reference/ibc-ostrava-slaboproude-kabelaze">IBC Ostrava</a> jsme vybavili datovými rozvody, silnoproudem a řízeným osvětlením.</li>
+      </ul>
+      <p><a href="/reference/">Všechny reference</a></p>
     </div>
   </section>
 
-  <section class="sec sec-seda" aria-labelledby="obory-h">
-    <div class="wrap">
-      <div class="row">
-        <div class="c-4 stack">
-          <h2 class="h2" id="obory-h">Obory</h2>
-          <p class="sub">Každý provoz má vlastní požadavky na požární bezpečnost, přístup a dobu, kdy se smí pracovat.</p>
-        </div>
-        <div class="c-8 obory">
-          <div>
-            <h3><a href="/pro-zadavatele/prumyslove-arealy">Průmyslové areály</a></h3>
-            <p>Propojení hal a objektů, práce za provozu výroby a v odstávkách.</p>
-          </div>
-          <div>
-            <h3><a href="/pro-zadavatele/skoly">Školy</a></h3>
-            <p>Kabeláž, Wi‑Fi do tříd a aktivní prvky, montáž mimo výuku.</p>
-          </div>
-          <div>
-            <h3><a href="/pro-zadavatele/zdravotnictvi">Zdravotnictví</a></h3>
-            <p>Rozvody v nemocnicích, požární úseky a práce za provozu oddělení.</p>
-          </div>
-          <div>
-            <h3><a href="/pro-zadavatele/obce-a-urady">Obce, úřady a bezpečnostní složky</a></h3>
-            <p>Propojení objektů obce a stavby v bezpečnostním režimu.</p>
-          </div>
-        </div>
-      </div>
+  <section class="wrap stavby" aria-labelledby="zh-h">
+    <div>
+      <h2 id="zh-h">Stavíte a máte v zakázce optiku?</h2>
+      <p>Naceníme ji položku po položce podle vašeho výkazu výměr a domluvíme se přímo se stavbyvedoucím. Přebíráme i trasy, které už někdo položil: uděláme sváry, změříme je a připravíme podklady k předání.</p>
+      <p><a href="/pro-zhotovitele">Jak spolupráce se zhotoviteli probíhá</a></p>
+    </div>
+    <div>
+      <h3>Než začnete soutěžit nebo přebírat</h3>
+      <p>Sepsali jsme, <a href="/know-how/vykaz-vymer-opticka-trasa">co patří do výkazu výměr pro optickou trasu</a>, <a href="/know-how/protokoly-a-predani">jak poznat neúplný měřicí protokol</a>, <a href="/know-how/optika-ve-verejne-zakazce">jak uvést poddodavatele optiky ve veřejné zakázce</a> a <a href="/know-how/kabely-b2ca">co znamená požární třída kabelů B2ca</a>.</p>
     </div>
   </section>
 
-  <section class="sec" aria-labelledby="ref-h">
+  <section class="mapa-pas" aria-labelledby="mapa-h">
     <div class="wrap">
-      <div class="sec-head">
-        <h2 class="h2" id="ref-h">Vybrané reference</h2>
-        <p class="sub"><a href="/reference/">Všechny reference</a></p>
+      <div>
+        <h2 id="mapa-h">Jsme z <span class="nw">Frýdku-Místku</span> a z Ostravy</h2>
+        <p>Nejčastěji pracujeme v Moravskoslezském a Olomouckém kraji, podle zakázky v celé republice.</p>
+        <p><a href="/o-firme">O firmě</a></p>
       </div>
-      <div class="row ref-hlavni">
-        <div class="c-7">{{img:detmarovice-chranicky-na-zebricich}}</div>
-        <div class="c-5 stack">
-          <h3 class="h2"><a href="/reference/teplarna-detmarovice">Teplárna Dětmarovice</a></h3>
-          <p>V roce 2026 jsme v areálu teplárny dokončili tři optické trasy pro společnosti SYSTHERM, DELAUDA a ČEZ ESL.</p>
-          <dl class="udaje">
-            <div><dt>Délka tras</dt><dd>850 m</dd></div>
-            <div><dt>Počet vláken</dt><dd>52</dd></div>
-            <div><dt>Počet svarů</dt><dd>104</dd></div>
-          </dl>
-        </div>
-      </div>
-      <div class="row">
-        <div class="c-4 svc">
-          <h3><a href="/reference/maticni-gymnazium-ostrava">Matiční gymnázium Ostrava</a></h3>
-          <p>Nové aktivní prvky školní sítě: 50 přístupových bodů a 8 přepínačů HPE Aruba, firewall a úložiště, včetně konfigurace.</p>
-        </div>
-        <div class="c-4 svc">
-          <h3><a href="/reference/sus-ostrava-sitova-infrastruktura">Střední umělecká škola Ostrava</a></h3>
-          <p>Rekonstrukce sítě ve dvou budovách. 20 km kabelu Cat6A, 7 patch panelů a přibližně 20 přístupových bodů.</p>
-        </div>
-        <div class="c-4 svc">
-          <h3><a href="/reference/nemocnice-fifejdy-arealove-rozvody-mar">Městská nemocnice Ostrava</a></h3>
-          <p>Páteřní rozvody pro měření a regulaci v areálu Fifejdy. Propojují 13 objektových předávacích stanic.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec sec-seda" aria-labelledby="zh-h">
-    <div class="wrap">
-      <div class="row">
-        <div class="c-5 stack">
-          <h2 class="h2" id="zh-h">Pro zhotovitele staveb</h2>
-          <p class="sub">Stavebním a elektromontážním firmám dodáváme optickou a datovou část zakázky. Nabídku zpracujeme podle vašeho výkazu výměr a postup prací sladíme se stavbyvedoucím.</p>
-          <p class="sub">Přebíráme i trasy, které už někdo položil. Uděláme sváry, ukončení, měření a předávací dokumentaci.</p>
-          <div class="btns"><a class="btn" href="/pro-zhotovitele">Jak spolupráce probíhá</a></div>
-        </div>
-        <div class="c-7 prose">
-          <h3>Co dostanete při předání</h3>
-          <ul>
-            <li>Měřicí protokoly všech vláken a datových linek</li>
-            <li>Dokumentaci skutečného provedení tras a rozvaděčů</li>
-            <li>Tabulky vláken a portů, schémata rozvaděčů</li>
-            <li>Prohlášení o vlastnostech použitých kabelů</li>
-            <li>Soupis provedených prací ve struktuře vašeho výkazu výměr</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" aria-labelledby="firma-h">
-    <div class="wrap">
-      <div class="row">
-        <div class="c-6 stack">
-          <h2 class="h2" id="firma-h">Základny v Ostravě a ve Frýdku-Místku</h2>
-          <p class="sub">Působíme hlavně v Moravskoslezském a Olomouckém kraji, podle zakázky v celé České republice. Máme oprávnění TIČR a pojištění odpovědnosti do 20 mil. Kč.</p>
-          <p class="sub"><a href="/o-firme">Více o firmě</a></p>
-        </div>
-        <div class="c-6 stack">
-          <h2 class="h2">Odborné texty</h2>
-          <ul class="links">
-            <li><a href="/know-how/vykaz-vymer-opticka-trasa">Co má obsahovat výkaz výměr pro optickou trasu</a></li>
-            <li><a href="/know-how/protokoly-a-predani">Měřicí protokoly a dokumentace skutečného provedení</a></li>
-            <li><a href="/know-how/optika-ve-verejne-zakazce">Optika jako subdodávka ve veřejné zakázce</a></li>
-            <li><a href="/know-how/kabely-b2ca">Kabely B2ca a požární bezpečnost datových rozvodů</a></li>
-          </ul>
-        </div>
-      </div>
+      {{kresba:mapa}}
     </div>
   </section>

@@ -82,8 +82,7 @@ Reference k zpracování (data doplní Luboš, do té doby `[PLACEHOLDER]`, nikd
 - Instalace 11 AP Wi‑Fi, CS-Cont Zlaté Hory (objednatel ICZ a.s., 2022)
 - Upřesněno 1. 1. 2027: Dětmarovice jsou hlavní reference, všechny tři trasy na `/reference/teplarna-detmarovice`. Mosty (NM1 apod.) nikde neuvádět. Gymnázium má 8 přepínačů, ne 7. Přístupové body a přepínače jsou HPE Aruba, ostatní prvky jiné značky.
 - Nepsat „žádný další subdodavatel“ ani „vše vlastními lidmi“.
-- Hyundai Glovis Nošovice: rozsah a roky musí Luboš potvrdit před spuštěním.
-- Fotky: zatím 4 vlastní fotky převzaté z webu Fajbr (public/img), seznam v FOTKY v src/build.mjs.
+- Hyundai Glovis Nošovice neuvádět: starší zakázky, servis přes prostředníka TRIMR (Luboš 1. 1. 2027). Zařadit jen po jeho potvrzení rozsahu.
 - Další dle seznamu od Luboše
 
 ### Pro zhotovitele `/pro-zhotovitele`
@@ -104,8 +103,11 @@ Odborné stránky bez data, 500–900 slov, strukturované H2/H3, bez marketingu
 - Barvy: tmavě modrá `#0d2b45`, bílá, světle šedá `#f1f4f7`, text `#16222d`, vedlejší `#4a5764`. Žádná krémová ani cihlová.
 - Písmo Instrument Sans 400 a 700, self-hosted v `public/fonts/`. Žádné strojopisné písmo.
 - Hlavní prvek je svazek 12 vláken v barvách značení (`src/svg/svazek-*.svg`, `pruh.svg`). Tyto barvy patří jen kresbě vláken, ne textu, tlačítkům ani plochám.
-- Svazek na úvodu se při načtení jednou vykreslí, respektuje omezený pohyb. Jiné animace nejsou.
+- Úvod: svazek vede z úvodní plochy dolů a každé z 12 vláken končí u jednoho řádku (5 služeb, 4 obory, 3 trasy v Dětmarovicích). Kreslí ho `svazekUvod()` v `src/build.mjs`, výšky řádků musí souhlasit s `.blok` a `.vyvody` ve `style.css`. Při načtení se jednou vykreslí, respektuje omezený pohyb.
+- Podstránka má v hlavičce jen jedno vlákno, ve stejné barvě jako na úvodu, a vpravo fotku (`"foto"` v meta).
+- Nedělat z obsahu stejné sloupce a karty. Přehledy jsou souvislý text nebo prostý seznam.
 - Nepoužívat: čísla 01/02/03 u sekcí, šipky za odkazy, popisky verzálkami, řetězce „A · B · C“, stíny, gradienty, ikonky, countery, hvězdičky, chatbota.
+- Fotky sjednocuje modrý dvoutón a těsný výřez: `python3 tools/fotky.py <složka s originály>`. Syrové fotky z telefonu na web nedávat (Luboš 1. 1. 2027: „vůbec nezapadají“).
 - Fotky výhradně vlastní, JPEG + WebP, max. 1600 px, bez EXIF, s rozměry a popisným `alt`. Seznam je ve `FOTKY` v `src/build.mjs`. Pokud místo fotky neznáme, nepíšeme ho.
 
 ## 6. SEO a technika

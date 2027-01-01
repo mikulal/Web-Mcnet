@@ -47,17 +47,15 @@ function urlOf(rel) {
 const depthPrefix = (rel) => '../'.repeat(rel.split(/[\\/]/).length - 1);
 
 // ---------- fotky (vlastní fotky ze zakázek, public/img/<název>.jpg + .webp) ----------
+// Vznikají z originálů skriptem tools/fotky.py (výřez a modrý dvoutón).
 const FOTKY = {
-  'opticka-vana-kazeta-svaru': { w: 840, h: 560, alt: 'Otevřená optická vana s kazetou svarů a mnohovidovými vlákny' },
-  'svarecka-u-rozvadece': { w: 840, h: 560, alt: 'Svářečka optických vláken na stole u venkovního rozvaděče' },
-  'datovy-rozvadec-patch-panely': { w: 840, h: 560, alt: 'Datový rozvaděč s patch panely a vyvázanými kabely' },
-  'opticka-vana-pigtaily': { w: 840, h: 560, alt: 'Optická vana s kazetou svarů a dvanácti pigtaily SC' },
-  'opticka-vana-24-vlaken': { w: 1200, h: 1600, alt: 'Otevřená optická vana s 24 zelenými konektory a kazetou svarů' },
-  'datovy-rozvadec-s-optickou-vanou': { w: 1200, h: 1600, alt: 'Datový rozvaděč s optickou vanou a napájecím panelem' },
-  'detmarovice-chranicky-na-zebricich': { w: 1200, h: 1600, alt: 'Kabelové žebříky s oranžovými chráničkami na ocelové konstrukci, Teplárna Dětmarovice' },
-  'detmarovice-zafukovani-kabelu': { w: 1200, h: 1600, alt: 'Zafukovací stroj a buben s optickým kabelem, Teplárna Dětmarovice' },
-  'ibc-ostrava-datovy-rozvadec': { w: 1200, h: 1600, alt: 'Otevřený datový rozvaděč se svazky kabelů, IBC Ostrava' },
-  'ibc-ostrava-svitidla': { w: 1200, h: 1600, alt: 'Řada svítidel v podhledu, IBC Ostrava' },
+  'detmarovice-trasa-na-konstrukci': { w: 1300, h: 1526, alt: 'Kabelové žebříky s chráničkami na ocelové konstrukci, Teplárna Dětmarovice' },
+  'detmarovice-zafukovaci-stroj': { w: 1300, h: 1438, alt: 'Stroj na zafukování optického kabelu, Teplárna Dětmarovice' },
+  'detmarovice-buben-s-kabelem': { w: 1200, h: 1078, alt: 'Buben s optickým kabelem a zafukovací stroj, Teplárna Dětmarovice' },
+  'ibc-ostrava-svazky-kabelu': { w: 1000, h: 1414, alt: 'Svazky datových kabelů v otevřeném rozvaděči, IBC Ostrava' },
+  'ibc-ostrava-svitidla': { w: 1200, h: 1152, alt: 'Řada svítidel v podhledu, IBC Ostrava' },
+  'opticka-vana-konektory': { w: 1100, h: 1507, alt: 'Otevřená optická vana s konektory a kazetou svarů' },
+  'rozvadec-opticky-panel': { w: 1100, h: 1165, alt: 'Rozvaděč s optickým panelem a napájecí lištou' },
 };
 
 // ---------- dílčí bloky ----------
@@ -69,7 +67,53 @@ const svg = (n) => {
 // Barvy vláken podle značení. Jen pro kresbu vláken, nikdy pro text a plochy.
 const VLAKNA = ['#2f7fd6', '#ff8a1f', '#2fa84f', '#8a5a34', '#8b98a5', '#ffffff', '#e0322f', '#11161c', '#ffd21f', '#8a4fc0', '#ff8fb4', '#2cc5c9'];
 
+// Každé vlákno svazku vede na úvodní stránce k jedné službě, oboru nebo trase
+// a stejnou barvu má i hlavička té stránky. Pořadí shora dolů, v svazku zprava doleva.
+const SLUZBY = [
+  ['/sluzby/opticke-trasy', 'Optické trasy', 'Propojíme budovy v areálu: chráničky, zafouknutí kabelu, sváry a ukončení v rozvaděčích.', 'Jednovidová vlákna G.652D a G.657, mnohovidová OM3 až OM5, mikrotrubičky.'],
+  ['/sluzby/strukturovana-kabelaz', 'Strukturovaná kabeláž', 'Datové rozvody v kancelářích, školách a provozech, včetně rozvaděčů a změření každé linky.', 'Cat6 a Cat6A podle ČSN EN 50173 a 50174, kabely ve třídě B2ca.'],
+  ['/sluzby/aktivni-prvky', 'Aktivní prvky a Wi‑Fi', 'Přepínače, přístupové body a firewally nastavíme a předáme vašemu správci.', 'HPE Aruba, Cisco, Dell, Ubiquiti a MikroTik.'],
+  ['/sluzby/mereni-a-dokumentace', 'Měření a dokumentace', 'Změříme i trasu, kterou stavěl někdo jiný, a doložíme ji protokolem.', 'OTDR na 1310 a 1550 nm, přímá metoda, certifikace metalických linek.'],
+  ['/sluzby/projekce-slaboproudu', 'Projekce slaboproudu', 'Studie a dokumentace pro provádění stavby s výkazem výměr.', 'Datové rozvody, kontrola vstupu, kamery a Wi‑Fi podle vyhlášky 131/2024 Sb.'],
+];
+const OBORY = [
+  ['/pro-zadavatele/prumyslove-arealy', 'Průmyslové areály', 'Práci plánujeme do odstávek a mimo směny.', 'Pracovali jsme v Teplárně Dětmarovice a ve firmě Therm v Ostravě.'],
+  ['/pro-zadavatele/skoly', 'Školy', 'Hlavní část stihneme o prázdninách.', 'Pracovali jsme pro Matiční gymnázium a Střední uměleckou školu v Ostravě.'],
+  ['/pro-zadavatele/zdravotnictvi', 'Nemocnice', 'Počítáme s požárními úseky a s provozem oddělení.', 'Pracovali jsme v Městské nemocnici Ostrava na Fifejdách.'],
+  ['/pro-zadavatele/obce-a-urady', 'Obce a úřady', 'Známe stavby v bezpečnostním režimu.', 'Pracovali jsme pro Moravskoslezský kraj a Policii ČR.'],
+];
+const TRASY = [
+  ['/reference/detmarovice-so04-so09', 'SYSTHERM', 'Z nové kotelny do správní budovy, 300 metrů, 24 vláken.'],
+  ['/reference/detmarovice-so06-so09', 'DELAUDA', 'Mezi objekty SO06 a SO09, 250 metrů, 24 vláken.'],
+  ['/reference/detmarovice-kotelna-so06-docasny-velin', 'ČEZ ESL', 'Z kotelny do dočasného velínu, 300 metrů, 4 vlákna.'],
+];
+const BARVA = Object.fromEntries([...SLUZBY, ...OBORY, ...TRASY].map(([u], i) => [u, VLAKNA[11 - i]]));
+const barvaStranky = (page) => BARVA[page.url] || VLAKNA[page.url.startsWith('/reference/') ? 1 : page.url.startsWith('/know-how/') ? 3 : 0];
+const konektor = (c) => `<svg class="kon" aria-hidden="true" width="64" height="20" viewBox="0 0 64 20"><path d="M0 10H24" stroke="${c}" stroke-width="6"/><rect x="18" y="5" width="12" height="10" fill="${c}"/><rect x="28" y="1" width="36" height="18" rx="1.5" fill="${c}"/></svg>`;
+
+// Svazek úvodní stránky. Rozměry odpovídají výškám bloků .uvod v style.css.
+function svazekUvod() {
+  const HERO = 640, radky = [
+    ...SLUZBY.map((_, i) => HERO + 190 + i * 92), ...OBORY.map((_, i) => HERO + 830 + i * 72), ...TRASY.map((_, i) => HERO + 1440 + i * 84),
+  ];
+  const cx = 172, cy = HERO - 10, q = 18;
+  const d = radky.map((y, n) => {
+    const i = 11 - n, x = i * 12 + 3, r = cx - x, yy = y + 17;
+    return `<path class="vl" pathLength="1" d="M3600 ${cy - r}H${cx}A${r} ${r} 0 0 0 ${x} ${cy}V${yy - q}A${q} ${q} 0 0 0 ${x + q} ${yy}H168" fill="none" stroke="${VLAKNA[i]}" stroke-width="6.5"/><g class="kn" fill="${VLAKNA[i]}"><rect x="160" y="${yy - 5}" width="12" height="10"/><rect x="170" y="${yy - 9}" width="36" height="18" rx="1.5"/></g>`;
+  });
+  return `<svg class="svazek" aria-hidden="true" width="210" height="2300" viewBox="0 0 210 2300">${d.join('')}</svg>`;
+}
+const radek = ([u, t, p], tag) => `<li>${konektor(BARVA[u])}<${tag}><a href="${u}">${esc(t)}</a></${tag}><p>${esc(p)}</p></li>`;
+
 const parts = {
+  vyvody(co) {
+    const list = { sluzby: SLUZBY, obory: OBORY, trasy: TRASY }[co];
+    return `<ul class="vyvody vyvody-${co}">${list.map((x) => radek(x, 'h3')).join('')}</ul>`;
+  },
+  rozcestnik(co) {
+    const list = { sluzby: SLUZBY, obory: OBORY }[co];
+    return `<ul class="rozcestnik">${list.map(([u, t, p, q]) => `<li>${konektor(BARVA[u])}<div><h2><a href="${u}">${esc(t)}</a></h2><p>${esc(p)} ${esc(q)}</p></div></li>`).join('')}</ul>`;
+  },
   // Schéma trasy: každý pruh je jedno vlákno, šířka odpovídá délce (300 m = plná šířka)
   trasa(t) {
     const h = t.vlaken * 6;
@@ -100,21 +144,12 @@ const parts = {
       : `<a class="${cls}" href="${telHref()}">${esc(firma.telefon)}</a>`;
   },
   refTable() {
-    const rows = refs.map((r) => {
-      const name = r.detail ? `<a href="${refUrl(r)}">${esc(r.nazev)}</a>` : esc(r.nazev);
-      return `<tr>
-          <td class="what" data-label="Stavba">${name}</td>
-          <td data-label="Objednatel"${r.tabulka_objednatel ? '' : ' class="prazdne"'}>${esc(r.tabulka_objednatel)}</td>
-          <td data-label="Rozsah">${esc(r.rozsah)}</td>
-          <td class="rok" data-label="Rok">${esc(r.rok)}</td>
-        </tr>`;
-    });
-    return `<table class="ref-table">
-      <thead><tr><th scope="col">Stavba</th><th scope="col">Objednatel, zhotovitel</th><th scope="col">Rozsah</th><th scope="col">Rok</th></tr></thead>
-      <tbody>
-        ${rows.join('\n        ')}
-      </tbody>
-    </table>`;
+    const sk = [['Průmysl a energetika', ['energetika', 'průmysl']], ['Školy a zdravotnictví', ['školství', 'zdravotnictví']], ['Úřady a veřejné budovy', null]];
+    const znam = sk.flatMap(([, x]) => x || []);
+    return sk.map(([nazev, x]) => {
+      const list = refs.filter((r) => (x ? x.includes(r.sektor) : !znam.includes(r.sektor)));
+      return `<section class="ref-skupina"><h2>${nazev}</h2><ul>${list.map((r) => `<li><h3>${r.detail ? `<a href="${refUrl(r)}">${esc(r.nazev)}</a>` : esc(r.nazev)}</h3><p>${esc(r.rozsah[0].toUpperCase() + r.rozsah.slice(1))}.</p><p class="pozn">${esc([r.tabulka_objednatel, r.rok].filter(Boolean).join(', '))}</p></li>`).join('')}</ul></section>`;
+    }).join('\n');
   },
   refList(slugs) {
     const items = slugs.map((s) => {
@@ -174,6 +209,9 @@ function render(tpl) {
       case 'osoby': return firma.kontakty.map((k) => `<div><dt>${esc(k.role[0].toUpperCase() + k.role.slice(1))}</dt><dd>${esc(k.jmeno)}${k.email ? `<br><a href="mailto:${esc(k.email)}">${esc(k.email)}</a>` : ''}</dd></div>`).join('\n            ');
 case 'svg': { const [n, cls] = arg.split('|'); return `<figure class="diagram ${cls || ''}">${svg(n)}</figure>`; }
       case 'kresba': return svg(arg);
+      case 'svazek': return svazekUvod();
+      case 'vyvody': return parts.vyvody(arg);
+      case 'rozcestnik': return parts.rozcestnik(arg);
       case 'trasa': { const r = refBySlug[arg]; if (!r?.trasa) { warn(`Chybí trasa: ${arg}`); return ''; } return parts.trasa(r.trasa); }
       case 'dodavka': return parts.dodavka(refBySlug[arg].dodavka);
       case 'img': { const [n, cls, e, pop] = arg.split('|'); return parts.img(n, cls || '', e === 'eager', pop || ''); }
@@ -293,27 +331,30 @@ function isCurrent(navUrl, pageUrl) {
   return navUrl.endsWith('/') && navUrl !== '/' ? pageUrl.startsWith(navUrl) : pageUrl === navUrl;
 }
 
-function contactBlock() {
+function paticka(kontakt) {
   const k = firma.kontakty[0];
-  return `<section class="contact" id="kontakt" aria-labelledby="kontakt-h">
-  ${svg('pruh')}
-  <div class="wrap">
-    <div class="row">
-      <div class="c-7 stack">
-        <h2 class="h2" id="kontakt-h">Poptávky</h2>
-        <p class="sub">Nabídku podle výkazu výměr zpracujeme do ${esc(firma.naceneni_pracovnich_dnu)} pracovních dnů. Na ostatní poptávky odpovíme do 2 pracovních dnů.</p>
-        <div class="btns">
-          ${parts.emailBtn('btn', 'Poptávka')}
-          ${parts.telBtn()}
-        </div>
+  return `<footer class="site-foot">
+  <div class="wrap">${kontakt ? `
+    <section class="poptavka" id="kontakt" aria-labelledby="kontakt-h">
+      <div>
+        <h2 id="kontakt-h">Pošlete nám, co potřebujete propojit</h2>
+        <p>Stačí pár vět a místo stavby. Odpovíme do 2 pracovních dnů. Když přiložíte výkaz výměr, máte nabídku do ${esc(firma.naceneni_pracovnich_dnu)} pracovních dnů.</p>
       </div>
-      <div class="c-5 card">
-        <div><b>${esc(k.jmeno)}</b><br>${parts.tel()}<br><a href="mailto:${esc(k.email)}">${esc(k.email)}</a></div>
-        <div><b>${esc(firma.nazev)}</b><br>${esc(firma.sidlo.ulice)}<br>${esc(firma.sidlo.psc)} ${esc(firma.sidlo.obec)}<br>IČO ${esc(firma.ico)}, DIČ ${esc(firma.dic)}</div>
-      </div>
+      <address>
+        ${esc(k.jmeno)}<br>
+        ${parts.tel('velky')}<br>
+        ${parts.email('Poptávka')}
+      </address>
+    </section>` : ''}
+    <div class="foot-dole">
+      <p class="foot-firma"><strong>${esc(firma.nazev)}</strong><br>${esc(firma.sidlo.ulice)}<br>${esc(firma.sidlo.psc)} ${esc(firma.sidlo.obec)}<br>IČO ${esc(firma.ico)}<br>DIČ ${esc(firma.dic)}</p>
+      <nav class="foot-nav" aria-label="Patička">
+        ${FOOT.map(([h, links]) => `<p><b>${esc(h)}</b> ${links.map(([t, u]) => `<a href="${u}">${esc(t)}</a>`).join(' ')}</p>`).join('\n        ')}
+        <p class="foot-note">Jednotlivé sváry, měření a opravy do jednoho dne dělá naše značka <a href="https://fajbr.cz">Fajbr</a>.</p>
+      </nav>
     </div>
   </div>
-</section>`;
+</footer>`;
 }
 
 // Pevná mezera za jednopísmennou předložkou a mezi číslem a jednotkou, jen v textu (ne v atributech a skriptech)
@@ -331,14 +372,16 @@ function layout(page) {
     [['Úvod', '/'], ...(m.crumbs || [])].map(([t, u]) => `<li><a href="${u}">${esc(t)}</a></li>`).join('')
   }<li aria-current="page">${esc(m.crumb || m.h1)}</li></ol></nav>`;
 
-  const head = m.h1 ? `<section class="page-head">
-    ${svg('svazek-hlava')}
-    <div class="wrap stack">
+  const barva = barvaStranky(page);
+  const foto = m.foto && FOTKY[m.foto];
+  const head = m.h1 ? `<section class="page-head${foto ? ' s-fotkou' : ''}">
+    ${foto ? `<picture><source srcset="/img/${m.foto}.webp" type="image/webp"><img src="/img/${m.foto}.jpg" width="${foto.w}" height="${foto.h}" alt="${esc(foto.alt)}"${m.foto_poloha ? ` style="object-position:${m.foto_poloha}"` : ''}></picture>` : ''}
+    <div class="wrap">
       ${crumbs}
-      <h1 class="h1">${esc(m.h1)}</h1>
+      <h1>${esc(m.h1)}</h1>
       ${m.lead ? `<p class="lead">${m.lead}</p>` : ''}
+      <svg class="vlakno" aria-hidden="true" width="104" height="24" viewBox="0 0 104 24"><path d="M-3000 12H64" stroke="${barva}" stroke-width="8"/><rect x="56" y="6" width="14" height="12" fill="${barva}"/><rect x="68" y="1" width="36" height="22" rx="2" fill="${barva}"/></svg>
     </div>
-    ${svg('pruh')}
   </section>` : '';
 
   let body = render(page.body);
@@ -346,11 +389,11 @@ function layout(page) {
     const [main, aside = ''] = body.split('<!--aside-->');
     body = `<section class="sec">
     <div class="wrap">
-      <div class="row">
-        <div class="c-8 prose">
+      <div class="clanek">
+        <div class="prose">
 ${main.trim()}
         </div>
-        <aside class="c-4 aside">
+        <aside class="aside">
 ${aside.trim()}
         </aside>
       </div>
@@ -363,11 +406,6 @@ ${aside.trim()}
     ['og:title', m.ogTitle || m.title.replace(/\s*\|\s*MCnet$/, '')], ['og:description', m.description], ['og:url', canonical],
   ];
   if (m.ogImage || firma.og_image) og.push(['og:image', SITE + (m.ogImage || firma.og_image)]);
-
-  const foot = FOOT.map(([h, links]) => `<div class="c-3">
-          <h2>${esc(h)}</h2>
-          <ul>${links.map(([t, u]) => `<li><a href="${u}">${esc(t)}</a></li>`).join('')}</ul>
-        </div>`).join('\n        ');
 
   return nbsp(`<!doctype html>
 <html lang="cs">
@@ -404,19 +442,7 @@ ${m.noindex ? '<meta name="robots" content="noindex">\n' : ''}${og.map(([k, v]) 
   ${head}
   ${body}
 </main>
-${m.contact === false ? '' : contactBlock()}
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="row foot-links">
-        ${foot}
-    </div>
-    <p class="foot-note">Jednotlivé sváry, měření a opravy do jednoho dne zajišťuje naše servisní značka <a href="https://fajbr.cz">Fajbr</a>.</p>
-    <div class="foot-bar">
-      <span>© ${new Date().getFullYear()} ${esc(firma.nazev)}, IČO ${esc(firma.ico)}</span>
-      <span>Optické a datové sítě, Frýdek-Místek a Ostrava</span>
-    </div>
-  </div>
-</footer>
+${paticka(m.contact !== false)}
 <script src="${P}js/menu.js?v=${VER_JS}" defer></script>${firma.statistiky ? `
 <script defer src="/u/script.js" data-website-id="${firma.statistiky.umami_id}" data-host-url="/u" data-domains="${firma.statistiky.domeny}"></script>` : ''}
 </body>
@@ -448,8 +474,8 @@ for (const r of refs.filter((x) => x.detail)) {
     ...(r.dodavka ? [] : [['Rozsah', r.rozsah_detail]]),
   ].map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${[].concat(v).map(esc).join('<br>')}</dd></div>`).join('');
   const odst = ['zadani', 'omezeni', 'dodali', 'predano'].map((k) => r.odstavce[k]).filter(Boolean).map((p) => `<p>${esc(p)}</p>`).join('\n');
-  const fotky = r.fotky.length
-    ? r.fotky.map((f) => `<figure><picture><source srcset="/img/${esc(f.soubor)}.webp" type="image/webp"><img src="/img/${esc(f.soubor)}.jpg" width="${f.sirka}" height="${f.vyska}" alt="${esc(f.alt)}" loading="lazy"></picture><figcaption>${esc(f.popisek)}</figcaption></figure>`).join('')
+  const fotky = r.fotky.length > 1
+    ? r.fotky.slice(1).map((f) => `<figure><picture><source srcset="/img/${esc(f.soubor)}.webp" type="image/webp"><img src="/img/${esc(f.soubor)}.jpg" width="${f.sirka}" height="${f.vyska}" alt="${esc(f.alt)}" loading="lazy"></picture><figcaption>${esc(f.popisek)}</figcaption></figure>`).join('')
     : '';
   const body = refTpl.body
     .replace('%KV%', kv).replace('%ODSTAVCE%', odst)
@@ -458,7 +484,7 @@ for (const r of refs.filter((x) => x.detail)) {
   pages.push({
     rel: path.join('reference', `${r.slug}.html`), url: refUrl(r), body, absAssets: false,
     meta: { ...refTpl.meta, title: title.length <= 60 ? title : `${r.nazev} | MCnet`, ogTitle: title, h1: r.nazev,
-      description: r.description, crumbs: [['Reference', '/reference/']], reference: r, ogType: 'article',
+      description: r.description, crumbs: [['Reference', '/reference/']], crumb: r.kratky_nazev, foto: r.fotky[0]?.soubor, reference: r, ogType: 'article',
       ogImage: r.fotky[0] ? `/img/${r.fotky[0].soubor}.jpg` : null },
   });
 }
