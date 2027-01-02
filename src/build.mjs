@@ -78,15 +78,23 @@ const SLUZBY = [
   ['/sluzby/projekce-slaboproudu', 'Projekce slaboproudu', 'Studie a dokumentace pro provádění stavby s výkazem výměr.', 'Datové rozvody, kontrola vstupu, kamery a Wi‑Fi podle vyhlášky 131/2024 Sb.'],
 ];
 const OBORY = [
-  ['/pro-zadavatele/prumyslove-arealy', 'Průmyslové areály', 'Práci plánujeme do odstávek a mimo směny.', 'Pracovali jsme v Teplárně Dětmarovice a ve firmě Therm v Ostravě.'],
-  ['/pro-zadavatele/skoly', 'Školy', 'Hlavní část stihneme o prázdninách.', 'Pracovali jsme pro Matiční gymnázium a Střední uměleckou školu v Ostravě.'],
-  ['/pro-zadavatele/zdravotnictvi', 'Nemocnice', 'Počítáme s požárními úseky a s provozem oddělení.', 'Pracovali jsme v Městské nemocnici Ostrava na Fifejdách.'],
-  ['/pro-zadavatele/obce-a-urady', 'Obce a úřady', 'Známe stavby v bezpečnostním režimu.', 'Pracovali jsme pro Moravskoslezský kraj a Policii ČR.'],
+  ['/pro-zadavatele/prumyslove-arealy', 'Průmysl a sklady', 'Propojíme haly a napojíme stroje, pracujeme i o odstávkách.'],
+  ['/pro-zadavatele/skoly', 'Školy', 'Wi‑Fi a kabeláž, hlavní část stihneme o prázdninách.'],
+  ['/pro-zadavatele/zdravotnictvi', 'Nemocnice', 'Počítáme s požárními úseky a s provozem oddělení.'],
+  ['/pro-zadavatele/obce-a-urady', 'Obce, úřady a policie', 'Zvládáme veřejné zakázky i režim střežených budov.'],
+];
+// Přehled „Pro koho“: situace zákazníka, co uděláme, zakázky
+const PRO_KOHO = [
+  ['/pro-zadavatele/prumyslove-arealy', 'prumyslove-arealy', 'Průmysl a sklady', 'Nová hala nemá připojení, signál ve skladu vypadává nebo stará trasa mezi budovami už nestačí. Výrobu přitom zastavit nejde.', 'Objekty propojíme optikou, v halách uděláme datové rozvody a Wi‑Fi a k rozvaděčům přivedeme napájení. Práci naplánujeme s údržbou do odstávek a mimo směny.', ['teplarna', 'therm-ostrava', 'cs-cont-zlate-hory-wifi'], firma.dalsi_zakaznici_prumysl],
+  ['/pro-zadavatele/skoly', 'skoly', 'Školy', 'Ve třídách nestačí Wi‑Fi, kabeláž pamatuje první počítačovou učebnu a na práci jsou dva měsíce prázdnin.', 'Síť navrhneme po učebnách, natáhneme kabely, osadíme a nastavíme přístupové body. Správce školy u nás projde zaškolením.', ['maticni-gymnazium-ostrava', 'sus-ostrava-sitova-infrastruktura', 'zs-havirov-sumbark']],
+  ['/pro-zadavatele/zdravotnictvi', 'zdravotnictvi', 'Nemocnice', 'Oddělení se kvůli kabelům nevyklidí a každý prostup mezi požárními úseky musí být utěsněný a doložený.', 'Postupujeme po úsecích, které schválí provoz. Použijeme kabely v předepsané třídě reakce na oheň a prostupy předáme s fotodokumentací.', ['nemocnice-fifejdy-arealove-rozvody-mar']],
+  ['/pro-zadavatele/obce-a-urady', 'obce-a-urady', 'Obce, úřady a policie', 'Zakázka musí projít soutěží, rozpočet je daný a do budovy se někdy dostanete jen podle jmenného seznamu.', 'Připravíme projekt s výkazem výměr nebo se sami přihlásíme do soutěže. Stavbu vedeme od nabídky po dokumentaci skutečného provedení.', ['vez-nove-radnice-ostrava', 'ibc-ostrava-slaboproude-kabelaze', 'krp-msk-uo-karvina-dps', 'pcr-oo-frydlant-nad-ostravici']],
+  ['/pro-zhotovitele', 'stavba', 'Stavební a elektromontážní firmy', 'Vyhráli jste stavbu a v rozpočtu je optika nebo slaboproud, na které nemáte lidi ani přístroje.', 'Oceníme vaše položky, napojíme se na harmonogram a předáme vám protokoly, které potřebujete k předání celé stavby.', ['detmarovice-so04-so09', 'sus-ostrava-sitova-infrastruktura']],
 ];
 const DALSI = [
   ['/pro-zhotovitele', 'Pro zhotovitele', 'Máte v zakázce optiku? Naceníme ji položku po položce podle vašeho výkazu výměr.'],
   ['/know-how/', 'Odborné texty', 'Co patří do výkazu výměr, jak poznat neúplný měřicí protokol a co znamená třída B2ca.'],
-  ['/o-firme', 'O firmě', 'Základny máme v Ostravě a ve Frýdku-Místku, za zakázkou jezdíme po celé republice.'],
+  ['/o-firme', 'O firmě', 'Základny máme v Ostravě a ve Frýdku-Místku, sítě stavíme od roku 1998.'],
 ];
 const BARVA = Object.fromEntries([...SLUZBY, ...OBORY, ...DALSI].map(([u], i) => [u, VLAKNA[11 - i]]));
 const barvaStranky = (page) => BARVA[page.url] || VLAKNA[page.url.startsWith('/reference/') ? 1 : page.url.startsWith('/know-how/') ? 3 : 0];
@@ -121,6 +129,7 @@ function arealMobil() {
 }
 const radek = ([u, t, p], tag) => `<li>${konektor(BARVA[u])}<${tag}><a href="${u}">${esc(t)}</a></${tag}><p>${esc(p)}</p></li>`;
 
+const dalsiZakaznici = () => esc(firma.dalsi_zakaznici_prumysl).replace(/\*([^*]+)\*/g, '<strong>$1</strong>');
 const parts = {
   vyvody(co) {
     const list = { sluzby: SLUZBY, obory: OBORY, dalsi: DALSI }[co];
@@ -160,9 +169,21 @@ const parts = {
       : `<a class="${cls}" href="${telHref()}">${esc(firma.telefon)}</a>`;
   },
   refTable() {
-    const det = { nazev: 'Teplárna Dětmarovice, tři optické trasy', url: '/reference/teplarna-detmarovice', rozsah: '850 m, 52 vláken, 104 svarů', rok: '2026' };
-    const list = [det, ...refs.filter((r) => !r.slug.startsWith('detmarovice-')).map((r) => ({ nazev: r.nazev, url: r.detail && refUrl(r), rozsah: r.rozsah, rok: r.rok }))];
-    return `<ul class="zakazky">${list.map((r) => `<li><h3>${r.url ? `<a href="${r.url}">${esc(r.nazev)}</a>` : esc(r.nazev)}</h3><p>${esc(r.rozsah)}</p><span>${esc(r.rok)}</span></li>`).join('')}</ul>`;
+    return parts.vypis(['teplarna', ...refs.filter((r) => !r.slug.startsWith('detmarovice-')).map((r) => r.slug)]);
+  },
+  // Zakázky s rozsahem, každá se dá otevřít
+  vypis(slugs, tag = 'h3') {
+    return `<ul class="zakazky">${slugs.map((s) => {
+      const r = s === 'teplarna' ? { nazev: 'Teplárna Dětmarovice, tři optické trasy', slug: 'teplarna-detmarovice', rozsah: '850 m, 52 vláken, 104 svarů', rok: '2026', detail: true } : refBySlug[s];
+      if (!r) { warn(`Neznámá reference: ${s}`); return ''; }
+      return `<li><${tag}>${r.detail ? `<a href="${refUrl(r)}">${esc(r.nazev)}</a>` : esc(r.nazev)}</${tag}><p>${esc(r.rozsah)}</p><span>${esc(r.rok)}</span></li>`;
+    }).join('')}</ul>`;
+  },
+  proKoho() {
+    return PRO_KOHO.map(([u, k, t, potiz, reseni, zak, dalsi]) => `<section class="obor"><div class="wrap">
+      <div class="obor-kresba">${kresba(k, BARVA[u])}</div>
+      <div class="obor-text"><h2><a href="${u}">${esc(t)}</a></h2><p class="potiz">${esc(potiz)}</p><p>${esc(reseni)}</p>${parts.vypis(zak)}${dalsi ? `<p class="dalsi">${dalsiZakaznici()}</p>` : ''}<p><a href="${u}">${u === '/pro-zhotovitele' ? 'Jak probíhá subdodávka' : `Podrobně: ${esc(t[0].toLowerCase() + t.slice(1))}`}</a></p></div>
+    </div></section>`).join('\n');
   },
   refList(slugs) {
     const items = slugs.map((s) => {
@@ -219,13 +240,16 @@ function render(tpl) {
       case 'ref_sluzba': return parts.refsForService(arg);
       case 'doklady': return parts.doklady();
       case 'emaily': return firma.emaily.map((e) => `<div><dt>${esc(e.ucel)}</dt><dd><a href="mailto:${esc(e.adresa)}">${esc(e.adresa)}</a></dd></div>`).join('\n            ');
-      case 'osoby': return firma.kontakty.map((k) => `<div><dt>${esc(k.role[0].toUpperCase() + k.role.slice(1))}</dt><dd>${esc(k.jmeno)}${k.email ? `<br><a href="mailto:${esc(k.email)}">${esc(k.email)}</a>` : ''}</dd></div>`).join('\n            ');
+      case 'osoby': return firma.kontakty.map((k) => `<div class="clovek"><h3>${esc(k.jmeno)}</h3><p>${esc(k.role[0].toUpperCase() + k.role.slice(1))}</p>${k.telefon ? `<a href="tel:${k.telefon.replace(/[^\d+]/g, '')}">${esc(k.telefon)}</a>` : ''}<a href="mailto:${esc(k.email)}">${esc(k.email)}</a></div>`).join('');
 case 'svg': { const [n, cls] = arg.split('|'); return `<figure class="diagram ${cls || ''}">${svg(n)}</figure>`; }
       case 'kresba': return svg(arg);
       case 'areal': return arealMobil();
       case 'ukazky': return ukazky();
       case 'svazek': return svazekUvod();
       case 'vyvody': return parts.vyvody(arg);
+      case 'vypis': return parts.vypis(arg.split(','));
+      case 'dalsi_zakaznici': return dalsiZakaznici();
+      case 'pro_koho': return parts.proKoho();
       case 'rozcestnik': return parts.rozcestnik(arg);
       case 'trasa': { const r = refBySlug[arg]; if (!r?.trasa) { warn(`Chybí trasa: ${arg}`); return ''; } return parts.trasa(r.trasa); }
       case 'dodavka': return parts.dodavka(refBySlug[arg].dodavka);
@@ -259,6 +283,7 @@ function orgNode() {
     ],
     knowsAbout: ['optické sítě', 'strukturovaná kabeláž', 'OTDR měření', 'projekce slaboproudu', 'DPS'],
   };
+  if (firma.zalozeno) o.foundingDate = firma.zalozeno;
   if (!isPh(firma.telefon)) o.telephone = firma.telefon;
   if (!isPh(firma.email)) o.email = firma.email;
   if (!isPh(firma.linkedin)) o.sameAs = [firma.linkedin];
@@ -305,7 +330,7 @@ function jsonLd(page) {
 // ---------- šablona stránky ----------
 const NAV = [
   ['Služby', '/sluzby/'],
-  ['Obory', '/pro-zadavatele/'],
+  ['Pro koho', '/pro-zadavatele/'],
   ['Reference', '/reference/'],
   ['Pro zhotovitele', '/pro-zhotovitele'],
   ['O firmě', '/o-firme'],
@@ -320,11 +345,11 @@ const FOOT = [
     ['Projekce slaboproudu', '/sluzby/projekce-slaboproudu'],
     ['Aktivní prvky', '/sluzby/aktivni-prvky'],
   ]],
-  ['Obory', [
-    ['Průmyslové areály', '/pro-zadavatele/prumyslove-arealy'],
+  ['Pro koho', [
+    ['Průmysl a sklady', '/pro-zadavatele/prumyslove-arealy'],
     ['Školy', '/pro-zadavatele/skoly'],
-    ['Zdravotnictví', '/pro-zadavatele/zdravotnictvi'],
-    ['Obce, úřady, bezpečnostní složky', '/pro-zadavatele/obce-a-urady'],
+    ['Nemocnice', '/pro-zadavatele/zdravotnictvi'],
+    ['Obce, úřady a policie', '/pro-zadavatele/obce-a-urady'],
   ]],
   ['Odborné texty', [
     ['Výkaz výměr pro optickou trasu', '/know-how/vykaz-vymer-opticka-trasa'],
@@ -347,7 +372,6 @@ function isCurrent(navUrl, pageUrl) {
 }
 
 function paticka(kontakt) {
-  const k = firma.kontakty[0];
   return `<footer class="site-foot">
   <div class="wrap">${kontakt ? `
     <section class="poptavka" id="kontakt" aria-labelledby="kontakt-h">
@@ -356,7 +380,7 @@ function paticka(kontakt) {
         <p>Stačí pár vět a místo stavby. Odpovíme do 2 pracovních dnů. Když přiložíte výkaz výměr, máte nabídku do ${esc(firma.naceneni_pracovnich_dnu)} pracovních dnů.</p>
       </div>
       <address>
-        ${esc(k.jmeno)}<br>
+        ${esc(firma.nazev)}<br>
         ${parts.tel('velky')}<br>
         ${parts.email('Poptávka')}
       </address>
@@ -442,9 +466,7 @@ ${m.noindex ? '<meta name="robots" content="noindex">\n' : ''}${og.map(([k, v]) 
 <a class="skip" href="#obsah">Přejít k obsahu</a>
 <header class="site-head">
   <div class="wrap site-bar">
-    <a class="logo" href="/"${page.url === '/' ? ' aria-current="page"' : ''}>
-      MCnet
-    </a>
+    <a class="logo" href="/"${page.url === '/' ? ' aria-current="page"' : ''}>MCnet<span>, s.r.o.</span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="nav" id="nav" aria-label="Hlavní navigace">
         ${nav}
@@ -480,6 +502,7 @@ const pages = walk(SRC).filter((file) => DOKLADY || path.basename(file) !== 'dok
 });
 
 // Detailní stránky referencí
+const KRESBA_SEKTORU = { energetika: 'prumyslove-arealy', 'průmysl': 'prumyslove-arealy', 'školství': 'skoly', 'zdravotnictví': 'zdravotnictvi', 'veřejná správa': 'obce-a-urady', 'veřejné budovy': 'obce-a-urady', 'bezpečnostní složky': 'obce-a-urady' };
 const refTpl = parseSource(path.join(ROOT, 'src', 'templates', 'reference.html'));
 for (const r of refs.filter((x) => x.detail)) {
   const title = `${r.kratky_nazev || r.nazev} – reference MCnet`;
@@ -499,7 +522,7 @@ for (const r of refs.filter((x) => x.detail)) {
   pages.push({
     rel: path.join('reference', `${r.slug}.html`), url: refUrl(r), body, absAssets: false,
     meta: { ...refTpl.meta, title: title.length <= 60 ? title : `${r.nazev} | MCnet`, ogTitle: title, h1: r.nazev,
-      description: r.description, crumbs: [['Reference', '/reference/']], crumb: r.kratky_nazev, foto: r.fotky[0]?.soubor, reference: r, ogType: 'article',
+      description: r.description, crumbs: [['Reference', '/reference/']], crumb: r.kratky_nazev, kresba: KRESBA_SEKTORU[r.sektor], foto: r.fotky[0]?.soubor, reference: r, ogType: 'article',
       ogImage: r.fotky[0] ? `/img/${r.fotky[0].soubor}.jpg` : null },
   });
 }
@@ -513,7 +536,7 @@ for (const page of pages) {
   const html = layout(page);
   if (page.rel !== '404.html') {
     if (m.title.length > 60) warn(`${page.url}: title má ${m.title.length} znaků (max 60)`);
-    if (!/\| MCnet$/.test(m.title) && !m.reference) warn(`${page.url}: title nekončí „| MCnet“`);
+    if (!/\| MCnet(, s\.r\.o\.)?$/.test(m.title) && !m.reference) warn(`${page.url}: title nekončí „| MCnet“`);
     const dl = (m.description || '').length;
     if (dl < 140 || dl > 155) warn(`${page.url}: description má ${dl} znaků (140–155)`);
     if (titles.has(m.title)) warn(`${page.url}: duplicitní title s ${titles.get(m.title)}`);

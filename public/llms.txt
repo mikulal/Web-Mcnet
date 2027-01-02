@@ -7,40 +7,45 @@
 - Název: MCnet, s.r.o.
 - IČO: 25394720, DIČ: CZ25394720
 - Sídlo: J. Opletala 924, 738 01 Frýdek-Místek
-- Telefon: +420 777 701 721
-- E-mail: lubos.mikula@mcnet.cz
+- Telefon: +420 777 701 712
+- E-mail: info@mcnet.cz
 - Působnost: Moravskoslezský kraj, Olomoucký kraj, dle zakázky celá ČR
 - Web: https://www.mcnet.cz/
 
 ## Stránky
 
 - [Úvod](https://www.mcnet.cz/): Optické trasy, datové rozvody a elektroinstalace k síti pro průmyslové areály, školy a nemocnice v Moravskoslezském kraji. Projekt, montáž i měření.
-- [Kontakt – MCnet, s.r.o., Frýdek-Místek](https://www.mcnet.cz/kontakt): Kontakt na MCnet, s.r.o.: e-mail pro zaslání výkazu výměr, telefon, sídlo ve Frýdku-Místku, IČO, DIČ a datová schránka. Odpovídáme do dvou pracovních dnů.
-- [O firmě MCnet, s.r.o.](https://www.mcnet.cz/o-firme): MCnet, s.r.o. staví optické trasy a datové sítě v Moravskoslezském a Olomouckém kraji. Základny v Ostravě a ve Frýdku-Místku, oprávnění, pojištění.
+- [Kontakt: MCnet, s.r.o., Frýdek-Místek](https://www.mcnet.cz/kontakt): Kontakt na MCnet, s.r.o.: telefon, e-mail info@mcnet.cz, sídlo ve Frýdku-Místku, IČO, DIČ a datová schránka. Na poptávky odpovídáme do dvou pracovních dnů.
+- [O firmě: sítě stavíme od roku 1998](https://www.mcnet.cz/o-firme): MCnet, s.r.o. z Frýdku-Místku staví sítě od roku 1998. Provozovali jsme vlastní metropolitní síť, dnes děláme optické trasy, slaboproud a projekci.
 - [Služby: optika, kabeláž, měření, projekce](https://www.mcnet.cz/sluzby/): Optické trasy, strukturovaná kabeláž, aktivní prvky a Wi‑Fi, projekce slaboproudu, měření a dokumentace. Jednotlivě i jako celek od projektu po předání.
 - [Odborné texty o optice a kabeláži](https://www.mcnet.cz/know-how/): Texty pro rozpočtáře, stavbyvedoucí a nákupčí: výkaz výměr pro optickou trasu, měřicí protokoly, optika ve veřejné zakázce a požární třídy kabelů.
 - [Reference: optické trasy a datové sítě](https://www.mcnet.cz/reference/): Realizace MCnet: optické trasy v Teplárně Dětmarovice, sítě pro školy v Ostravě, rozvody v městské nemocnici a další zakázky s rozsahem a rokem.
-- [Obory: průmysl, školy, nemocnice, úřady](https://www.mcnet.cz/pro-zadavatele/): Datové a optické sítě pro průmyslové areály, školy, nemocnice, obce a bezpečnostní složky. Požadavky jednotlivých provozů, normy a naše reference.
+- [Pro koho pracujeme: průmysl, školy, nemocnice](https://www.mcnet.cz/pro-zadavatele/): Optické a datové sítě pro průmysl a sklady, školy, nemocnice, obce, úřady i stavební firmy. S čím se na nás obracejí, co pro ně děláme a naše zakázky.
 - [Pro zhotovitele – optika jako subdodávka](https://www.mcnet.cz/pro-zhotovitele): Jak probíhá subdodávka optiky a kabeláže: nacenění z výkazu výměr, koordinace se stavbyvedoucím, realizace, měření a předání s protokoly a DSP.
 - [Kabely B2ca a požární bezpečnost datových rozvodů](https://www.mcnet.cz/know-how/kabely-b2ca): Jak číst třídu reakce na oheň B2ca-s1,d1,a1 podle ČSN EN 13501-6, kdo ji určuje, jak se dokládá prohlášením o vlastnostech a proč LSOH nestačí.
-- [Datové sítě pro školy – kabeláž a Wi‑Fi](https://www.mcnet.cz/pro-zadavatele/skoly): Strukturovaná kabeláž, optická páteř, Wi‑Fi do tříd a aktivní prvky pro základní a střední školy. Montáž v etapách mimo výuku, DPS a dokumentace pro VZ.
+- [Datové sítě a Wi‑Fi pro školy](https://www.mcnet.cz/pro-zadavatele/skoly): Wi‑Fi do tříd, kabeláž, optická páteř a aktivní prvky pro základní a střední školy. Hlavní práce o prázdninách, zaškolení správce a naše zakázky.
 - [Aktivní prvky – switche, Wi‑Fi, firewally](https://www.mcnet.cz/sluzby/aktivni-prvky): Návrh, dodávka a konfigurace switchů, Wi‑Fi a firewallů HPE Aruba, Cisco, Dell, Ubiquiti a MikroTik. Zapojení, zprovoznění a předání správci sítě.
 - [Optické trasy a páteře – subdodávka](https://www.mcnet.cz/sluzby/opticke-trasy): Zafukování optických kabelů, sváry, ukončení ve vanách a rozvaděčích, OTDR měření. Areálové a páteřní optické trasy jako subdodávka pro stavby v MSK.
 - [Ochrana osobních údajů](https://www.mcnet.cz/ochrana-osobnich-udaju): Jak MCnet, s.r.o. zpracovává osobní údaje z e-mailové a telefonické komunikace k poptávkám a zakázkám. Web nepoužívá cookies ani sledovací nástroje.
-- [Datové sítě pro obce, úřady a policii](https://www.mcnet.cz/pro-zadavatele/obce-a-urady): Optické propoje objektů obce, kabeláž úřadů a DPS pro bezpečnostní složky. Práce v bezpečnostním režimu policie a vězeňské služby, doklady pro VZ.
+- [Optická trasa do skladu, Therm – reference MCnet](https://www.mcnet.cz/reference/therm-ostrava): Optické připojení skladu firmy Therm v Ostravě z roku 2026: 150 metrů venkovního kabelu s 8 vlákny, ukončení v optických vanách a protokol OTDR.
+- [Sítě pro obce, úřady a policii](https://www.mcnet.cz/pro-zadavatele/obce-a-urady): Kabeláž úřadů, optické propoje obecních budov a projekty pro policii. Veřejné zakázky od nabídky po předání, práce v režimu střežených objektů.
 - [OTDR měření a dokumentace skutečného provedení](https://www.mcnet.cz/sluzby/mereni-a-dokumentace): OTDR a přímá metoda měření útlumu, certifikace metalické kabeláže, měřicí protokoly a dokumentace skutečného provedení připravené k předání stavby.
 - [Projekce slaboproudu – studie a DPS](https://www.mcnet.cz/sluzby/projekce-slaboproudu): Studie a DPS slaboproudých rozvodů podle vyhl. 131/2024 Sb.: strukturovaná kabeláž, EKV, CCTV, Wi‑Fi a technické místnosti, výkaz výměr pro soutěž.
 - [Měřicí protokoly a dokumentace předání optiky](https://www.mcnet.cz/know-how/protokoly-a-predani): Co mají obsahovat OTDR protokoly, měření přímou metodou, certifikace metaliky a dokumentace skutečného provedení, aby předání prošlo kontrolou TDI.
-- [Kabeláž ve zdravotnictví – B2ca, požární úseky](https://www.mcnet.cz/pro-zadavatele/zdravotnictvi): Datové a optické rozvody v nemocnicích a zařízeních sociální péče: ČSN 73 0835, kabely B2ca, prostupy požárními úseky, montáž za plného provozu oddělení.
+- [Datové a optické sítě pro nemocnice](https://www.mcnet.cz/pro-zadavatele/zdravotnictvi): Datové a optické rozvody v nemocnicích a zařízeních sociální péče. Montáž za provozu oddělení, kabely B2ca a doložené požární prostupy, ČSN 73 0835.
+- [Základní škola Havířov-Šumbark – reference MCnet](https://www.mcnet.cz/reference/zs-havirov-sumbark): Optické rozvody v základní škole Havířov-Šumbark z roku 2025: 312 vláken ukončených v 17 optických vanách, každé vlákno změřené z obou stran.
 - [Strukturovaná kabeláž Cat6 / Cat6A](https://www.mcnet.cz/sluzby/strukturovana-kabelaz): Metalická strukturovaná kabeláž Cat6 a Cat6A pro školy, úřady a provozy: rozvaděče, patch panely, certifikační měření, kabely B2ca podle PBŘ stavby.
 - [Teplárna Dětmarovice, tři optické trasy](https://www.mcnet.cz/reference/teplarna-detmarovice): Tři optické trasy v areálu Teplárny Dětmarovice z roku 2026 pro SYSTHERM, DELAUDA a ČEZ ESL: celkem 850 metrů, 52 vláken, 104 svarů, měření OTDR.
 - [Optická trasa SO04 – SO09, Dětmarovice – reference MCnet](https://www.mcnet.cz/reference/detmarovice-so04-so09): Optická trasa 24 vl. G.657A1 mezi SO04 a správní budovou Teplárny TAS Dětmarovice pro SYSTHERM: 300 m mikrotrubičky, 48 svarů, rozvaděč 45U.
 - [Optická trasa SO06 – SO09, Dětmarovice – reference MCnet](https://www.mcnet.cz/reference/detmarovice-so06-so09): Optická trasa 24 vl. G.657A1 z biomasové kotelny SO06 do objektu SO09, Teplárna TAS Dětmarovice, pro DELAUDA: 250 m chráničky, 48 svarů, OTDR.
-- [Areálové optické sítě pro průmysl](https://www.mcnet.cz/pro-zadavatele/prumyslove-arealy): Optické páteře a propoje objektů v průmyslových a komerčních areálech: HDPE chráničky, zafukování, venkovní kabely, práce za provozu výroby, OTDR měření.
+- [Sítě pro průmysl, sklady a energetiku](https://www.mcnet.cz/pro-zadavatele/prumyslove-arealy): Optické trasy mezi halami, datové rozvody a Wi‑Fi ve výrobě a skladech. Práce za provozu a v odstávkách, měření OTDR, zakázky v Teplárně Dětmarovice.
+- [Projekt pro Policii ČR, Karviná – reference MCnet](https://www.mcnet.cz/reference/krp-msk-uo-karvina-dps): Projekt stavební připravenosti pro Policii ČR v Karviné z roku 2024: kabeláž, kontrola vstupu, kamery, Wi‑Fi a koordinace s ostatními profesemi.
+- [Wi‑Fi pro CS-Cont, Zlaté Hory – reference MCnet](https://www.mcnet.cz/reference/cs-cont-zlate-hory-wifi): Instalace 11 přístupových bodů Wi‑Fi ve firmě CS-Cont ve Zlatých Horách pro ICZ a.s., předáno s výkresem skutečného stavu v červenci roku 2022.
 - [Optika jako subdodávka ve veřejné zakázce](https://www.mcnet.cz/know-how/optika-ve-verejne-zakazce): Poddodavatel optiky v nabídce do VZ: kvalifikace prostřednictvím jiné osoby podle § 83 ZZVZ, reference dle § 79, doklady, ocenění výkazu a předání.
 - [Výkaz výměr pro optickou trasu – co obsahuje](https://www.mcnet.cz/know-how/vykaz-vymer-opticka-trasa): Které položky má mít výkaz výměr pro optickou trasu: chráničky, kabel, rezervy, spojky, svary, ukončení, měření a dokumentace. S příkladem výpočtu svarů.
 - [Věž Nové radnice v Ostravě – reference MCnet](https://www.mcnet.cz/reference/vez-nove-radnice-ostrava): Elektroinstalace a slaboproud ve věži Nové radnice v Ostravě: okruhy, LED a nouzové osvětlení, kabeláž, Wi‑Fi, kamery a požární signalizace. Probíhá.
 - [Síť Matičního gymnázia v Ostravě – reference MCnet](https://www.mcnet.cz/reference/maticni-gymnazium-ostrava): Aktivní prvky pro Matiční gymnázium Ostrava: 50 přístupových bodů a 8 přepínačů HPE Aruba, firewall, úložiště, eduroam, konfigurace a zaškolení.
+- [Policie ČR, Frýdlant nad Ostravicí – reference MCnet](https://www.mcnet.cz/reference/pcr-oo-frydlant-nad-ostravici): Rekonstrukce silnoproudých a slaboproudých rozvodů na obvodním oddělení Policie ČR ve Frýdlantu nad Ostravicí, kanceláře a dohledová místnost, 2021.
 - [IBC Ostrava, rozvody a osvětlení – reference MCnet](https://www.mcnet.cz/reference/ibc-ostrava-slaboproude-kabelaze): Datové rozvody a elektroinstalace v IBC Ostrava pro Moravskoslezský kraj: 120 portů Cat6, 6 600 m kabelu B2ca, silnoproud a řízení osvětlení DALI.
 - [Síť Střední umělecké školy Ostrava – reference MCnet](https://www.mcnet.cz/reference/sus-ostrava-sitova-infrastruktura): Rekonstrukce sítě Střední umělecké školy v Ostravě: 20 km kabelu Cat6A ve dvou budovách, rozvaděče, Wi‑Fi, certifikační měření a požární ucpávky.
 - [Trasa kotelna SO06 – velín, Dětmarovice – reference MCnet](https://www.mcnet.cz/reference/detmarovice-kotelna-so06-docasny-velin): Optická trasa 4 vl. G.657A1 z kotelny SO06 na dočasný velín Teplárny TAS Dětmarovice pro ČEZ ESL: 300 m chráničky, práce ve výškách, měření OTDR.

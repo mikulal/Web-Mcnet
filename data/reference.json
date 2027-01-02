@@ -384,16 +384,19 @@
     },
     {
       "zhotovitel": "",
-      "detail": false,
+      "detail": true,
       "odstavce": {
-        "zadani": "",
+        "zadani": "Základní škola v Havířově-Šumbarku má nové optické rozvody. Prováděli jsme ukončení vláken a měření.",
         "omezeni": "",
-        "dodali": "",
-        "predano": ""
+        "dodali": "V 17 optických vanách je ukončeno celkem 312 vláken.",
+        "predano": "Každé vlákno jsme změřili z obou stran."
       },
       "fotky": [],
-      "souvisejici": [],
-      "description": "",
+      "souvisejici": [
+        "maticni-gymnazium-ostrava",
+        "sus-ostrava-sitova-infrastruktura"
+      ],
+      "description": "Optické rozvody v základní škole Havířov-Šumbark z roku 2025: 312 vláken ukončených v 17 optických vanách, každé vlákno změřené z obou stran.",
       "slug": "zs-havirov-sumbark",
       "nazev": "Optické rozvody, základní škola Havířov-Šumbark",
       "mesto": "Havířov",
@@ -409,20 +412,24 @@
       "rozsah": "312 vláken, 17 optických van",
       "rozsah_detail": [
         "312 vláken v 17 optických vanách, změřeno z obou stran"
-      ]
+      ],
+      "kratky_nazev": "Základní škola Havířov-Šumbark"
     },
     {
       "zhotovitel": "",
-      "detail": false,
+      "detail": true,
       "odstavce": {
-        "zadani": "",
+        "zadani": "Firma Therm v Ostravě potřebovala připojit sklad k firemní síti. Propojili jsme ho optickou trasou.",
         "omezeni": "",
-        "dodali": "",
-        "predano": ""
+        "dodali": "Natáhli jsme 150 metrů venkovního kabelu s 8 jednovidovými vlákny, část trasy v chráničce, a na koncích jsme vlákna ukončili v optických vanách.",
+        "predano": "Vlákna jsme změřili metodou OTDR a předali s protokolem."
       },
       "fotky": [],
-      "souvisejici": [],
-      "description": "",
+      "souvisejici": [
+        "detmarovice-so06-so09",
+        "cs-cont-zlate-hory-wifi"
+      ],
+      "description": "Optické připojení skladu firmy Therm v Ostravě z roku 2026: 150 metrů venkovního kabelu s 8 vlákny, ukončení v optických vanách a protokol OTDR.",
       "slug": "therm-ostrava",
       "nazev": "Optická trasa do skladu, Therm Ostrava",
       "mesto": "Ostrava",
@@ -435,23 +442,26 @@
       ],
       "doba_realizace": "2026",
       "rok": "2026",
-      "rozsah": "150 m, měření s protokolem",
+      "rozsah": "150 m, 8 vláken, protokol OTDR",
       "rozsah_detail": [
-        "optická trasa 150 m, měření s protokolem"
-      ]
+        "150 m venkovního kabelu, 8 vl. SM 9/125",
+        "ukončení v optických vanách",
+        "měření OTDR s protokolem"
+      ],
+      "kratky_nazev": "Optická trasa do skladu, Therm"
     },
     {
       "slug": "krp-msk-uo-karvina-dps",
       "zhotovitel": "",
-      "detail": false,
+      "detail": true,
       "odstavce": {
-        "zadani": "",
-        "omezeni": "",
-        "dodali": "",
-        "predano": ""
+        "zadani": "Pro Krajské ředitelství policie Moravskoslezského kraje jsme zpracovali projekt stavební připravenosti objektu na Havířské ulici v Karviné. Budova má jedno podzemní a pět nadzemních podlaží, k projektu patřily i garáže.",
+        "omezeni": "Slaboproud bylo nutné sladit s ostatními profesemi: se stavební částí, statikou, silnoproudem, vytápěním, zdravotechnikou a požárně bezpečnostním řešením.",
+        "dodali": "Projekt řeší strukturovanou kabeláž, kontrolu vstupu, kamery, Wi‑Fi a technické místnosti.",
+        "predano": "Dokumentaci pro provádění stavby jsme dokončili v září 2024. Ověřil ji autorizovaný projektant."
       },
       "fotky": [],
-      "description": "",
+      "description": "Projekt stavební připravenosti pro Policii ČR v Karviné z roku 2024: kabeláž, kontrola vstupu, kamery, Wi‑Fi a koordinace s ostatními profesemi.",
       "nazev": "Projekt stavební připravenosti, Policie ČR Karviná",
       "mesto": "Karviná",
       "objednatel": "Krajské ředitelství policie Moravskoslezského kraje",
@@ -471,8 +481,9 @@
       ],
       "souvisejici": [
         "pcr-oo-frydlant-nad-ostravici",
-        "pcr-oo-frydlant-nad-ostravici"
-      ]
+        "vez-nove-radnice-ostrava"
+      ],
+      "kratky_nazev": "Projekt pro Policii ČR, Karviná"
     },
     {
       "slug": "pcr-oo-frydlant-nad-ostravici",
@@ -491,11 +502,11 @@
       "rozsah_detail": [
         "rozvody NN a SLP kanceláří a dohledové místnosti"
       ],
-      "detail": false,
+      "detail": true,
       "odstavce": {
-        "zadani": "",
+        "zadani": "Na obvodním oddělení Policie ČR ve Frýdlantu nad Ostravicí jsme od června do září 2021 rekonstruovali rozvody silnoproudu a slaboproudu.",
         "omezeni": "",
-        "dodali": "",
+        "dodali": "Nové rozvody mají kanceláře i dohledová místnost.",
         "predano": ""
       },
       "fotky": [],
@@ -503,20 +514,21 @@
         "krp-msk-uo-karvina-dps",
         "ibc-ostrava-slaboproude-kabelaze"
       ],
-      "description": ""
+      "description": "Rekonstrukce silnoproudých a slaboproudých rozvodů na obvodním oddělení Policie ČR ve Frýdlantu nad Ostravicí, kanceláře a dohledová místnost, 2021.",
+      "kratky_nazev": "Policie ČR, Frýdlant nad Ostravicí"
     },
     {
       "slug": "cs-cont-zlate-hory-wifi",
       "zhotovitel": "",
-      "detail": false,
+      "detail": true,
       "odstavce": {
-        "zadani": "",
+        "zadani": "Pro společnost ICZ jsme ve firmě CS-Cont ve Zlatých Horách instalovali přístupové body Wi‑Fi.",
         "omezeni": "",
-        "dodali": "",
-        "predano": ""
+        "dodali": "Osadili jsme 11 přístupových bodů.",
+        "predano": "Součástí předání byl výkres skutečného stavu. Objednatel práci převzal v červenci 2022."
       },
       "fotky": [],
-      "description": "",
+      "description": "Instalace 11 přístupových bodů Wi‑Fi ve firmě CS-Cont ve Zlatých Horách pro ICZ a.s., předáno s výkresem skutečného stavu v červenci roku 2022.",
       "nazev": "Instalace přístupových bodů Wi‑Fi, CS-Cont Zlaté Hory",
       "mesto": "Zlaté Hory",
       "objednatel": "ICZ a.s.",
@@ -534,9 +546,10 @@
         "akceptováno 14. 7. 2022"
       ],
       "souvisejici": [
-        "maticni-gymnazium-ostrava",
-        "sus-ostrava-sitova-infrastruktura"
-      ]
+        "therm-ostrava",
+        "maticni-gymnazium-ostrava"
+      ],
+      "kratky_nazev": "Wi‑Fi pro CS-Cont, Zlaté Hory"
     }
   ]
 }

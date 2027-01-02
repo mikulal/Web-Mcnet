@@ -1,7 +1,7 @@
 <!--meta
 {
-  "title": "Kontakt – MCnet, s.r.o., Frýdek-Místek | MCnet",
-  "description": "Kontakt na MCnet, s.r.o.: e-mail pro zaslání výkazu výměr, telefon, sídlo ve Frýdku-Místku, IČO, DIČ a datová schránka. Odpovídáme do dvou pracovních dnů.",
+  "title": "Kontakt: MCnet, s.r.o., Frýdek-Místek | MCnet",
+  "description": "Kontakt na MCnet, s.r.o.: telefon, e-mail info@mcnet.cz, sídlo ve Frýdku-Místku, IČO, DIČ a datová schránka. Na poptávky odpovídáme do dvou pracovních dnů.",
   "h1": "Kontakt",
   "lead": "Nabídku podle výkazu výměr zpracujeme do 3 pracovních dnů. Na ostatní poptávky odpovíme do 2 pracovních dnů.",
   "contact": false
@@ -10,21 +10,20 @@
 <div class="wrap telo kontakt">
     <div>
       <address class="osoba">
-        Ing. Luboš Mikula, Ph.D.<br>
+        <strong>{{firma.nazev}}</strong>
         {{tel:velky}}<br>
         {{email}}
       </address>
-      <p>K nacenění pošlete výkaz výměr nebo projekt, termín, místo stavby a kontakt na stavbyvedoucího nebo správce objektu.</p>
-      <p>Pokud výkaz výměr nemáte, stačí popsat objekty, které chcete propojit, a přibližné vzdálenosti. Rozsah upřesníme při prohlídce na místě.</p>
+      <p>K nacenění pošlete výkaz výměr nebo projekt, termín, místo stavby a kontakt na stavbyvedoucího nebo správce objektu. Pokud výkaz nemáte, stačí popsat, co chcete propojit, a přibližné vzdálenosti. Zbytek upřesníme při prohlídce na místě.</p>
+      <h2>S kým budete mluvit</h2>
+      <address class="lide">{{osoby}}</address>
     </div>
     <dl class="kv">
-      <div><dt>Firma</dt><dd>{{firma.nazev}}<br>{{firma.sidlo.ulice}}<br>{{firma.sidlo.psc}} {{firma.sidlo.obec}}</dd></div>
+      <div><dt>Sídlo</dt><dd>{{firma.nazev}}<br>{{firma.sidlo.ulice}}<br>{{firma.sidlo.psc}} {{firma.sidlo.obec}}</dd></div>
       <div><dt>IČO</dt><dd>{{firma.ico}}</dd></div>
       <div><dt>DIČ</dt><dd>{{firma.dic}}</dd></div>
       <div><dt>Datová schránka</dt><dd>{{firma.datova_schranka}}</dd></div>
       <div><dt>Obchodní rejstřík</dt><dd>{{firma.zapis_or}}</dd></div>
-      <div><dt>Realizace staveb</dt><dd>Josef Mikula<br><a href="mailto:josef.mikula@mcnet.cz">josef.mikula@mcnet.cz</a></dd></div>
-      <div><dt>Obecné dotazy</dt><dd><a href="mailto:info@mcnet.cz">info@mcnet.cz</a></dd></div>
       <div><dt>Faktury</dt><dd><a href="mailto:faktury@mcnet.cz">faktury@mcnet.cz</a></dd></div>
       <div><dt>Účetnictví</dt><dd><a href="mailto:ucetni@mcnet.cz">ucetni@mcnet.cz</a></dd></div>
     </dl>

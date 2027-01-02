@@ -10,7 +10,7 @@ Generováno skriptem `node src/build.mjs`. Po doplnění údajů v `data/*.json`
 
 ## Reference (data/reference.json)
 
-Detailní stránky se generují až s `"detail": true`. Zatím: 8 z 13.
+Detailní stránky se generují až s `"detail": true`. Zatím: 13 z 13.
 
 ### Optická trasa SO04 – SO09, Teplárna TAS Dětmarovice
 - vše vyplněno

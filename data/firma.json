@@ -12,15 +12,11 @@
     "obec": "Frýdek-Místek",
     "stat": "CZ"
   },
-  "telefon": "+420 777 701 721",
-  "email": "lubos.mikula@mcnet.cz",
+  "telefon": "+420 777 701 712",
+  "email": "info@mcnet.cz",
   "emaily": [
     {
-      "ucel": "Poptávky a nacenění",
-      "adresa": "lubos.mikula@mcnet.cz"
-    },
-    {
-      "ucel": "Obecné dotazy",
+      "ucel": "Poptávky a obecné dotazy",
       "adresa": "info@mcnet.cz"
     },
     {
@@ -36,7 +32,7 @@
   "kontakty": [
     {
       "jmeno": "Ing. Luboš Mikula, Ph.D.",
-      "role": "poptávky, příprava staveb",
+      "role": "poptávky, projekty a příprava staveb",
       "email": "lubos.mikula@mcnet.cz",
       "telefon": "+420 777 701 721"
     },
@@ -83,5 +79,7 @@
     "umami_id": "86cb8b55-0bb8-4e1b-bb1c-af547e02abdf",
     "domeny": "www.mcnet.cz,mcnet.cz,redesign-2026.web-mcnet.pages.dev"
   },
-  "doklady_zobrazit": false
+  "doklady_zobrazit": false,
+  "zalozeno": "1998",
+  "dalsi_zakaznici_prumysl": "Pracovali jsme také pro *Hyundai Glovis* v Nošovicích, výrobce průmyslových baterií *Saft* v Raškovicích a pro energetickou firmu *MSEM*."
 }

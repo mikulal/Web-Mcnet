@@ -52,9 +52,11 @@ Všechny URL malými písmeny, bez diakritiky, bez koncovky .html (Cloudflare Pa
 /know-how/kabely-b2ca               Kabely B2ca a požární bezpečnost datových rozvodů
 ```
 
-Navigace (hlavička): Služby, Obory, Reference, Pro zhotovitele, O firmě, Kontakt, telefon. Patička navíc odborné texty a právní.
+Navigace (hlavička): Služby, Pro koho, Reference, Pro zhotovitele, O firmě, Kontakt, telefon. Patička navíc odborné texty a právní.
 
 ## 4. Obsah stránek
+
+**Luboš 2. 1. 2027 (má přednost):** hlavní kontakt je info@mcnet.cz a firemní telefon (777 701 712 podle Firmy.cz, čeká na potvrzení), jména Luboše a Josefa jen na `/kontakt`. V hlavičce oficiální název „MCnet, s.r.o.“. Obory se jmenují „Pro koho“ a začínají situací zákazníka, ne normou. Každá reference má vlastní stránku a dá se otevřít. Hyundai Glovis, Saft a MSEM uvádět jménem (`dalsi_zakaznici_prumysl` ve `firma.json`), vlastní stránku dostanou, až Luboš dodá rozsah. O firmě: od roku 1998, 28 let, vlastní metropolitní síť ve FM, optika a slaboproud, projekce, veřejné zakázky si sami soutěžíme, tým cca 5 lidí. Delší texty na počítači zarovnat do bloku, na telefonu vlevo.
 
 ### Úvod `/`
 Rozcestník: úvodní plocha se svazkem vláken a titulkem „Propojujeme haly, budovy a areály“ (vybral Luboš), služby, obory, pro zhotovitele, odborné texty a firma, ukázka zakázky s výběrem podle typu zákazníka (`ukazky()` v `src/build.mjs`), mapka, kontakt. Reference nesmí být hned nahoře (Luboš 1. 1. 2027). Každá část vede na vlastní stránku.
@@ -82,7 +84,7 @@ Reference k zpracování (data doplní Luboš, do té doby `[PLACEHOLDER]`, nikd
 - Instalace 11 AP Wi‑Fi, CS-Cont Zlaté Hory (objednatel ICZ a.s., 2022)
 - Upřesněno 1. 1. 2027: Dětmarovice jsou hlavní reference, všechny tři trasy na `/reference/teplarna-detmarovice`. Mosty (NM1 apod.) nikde neuvádět. Gymnázium má 8 přepínačů, ne 7. Přístupové body a přepínače jsou HPE Aruba, ostatní prvky jiné značky.
 - Nepsat „žádný další subdodavatel“ ani „vše vlastními lidmi“.
-- Hyundai Glovis Nošovice neuvádět: starší zakázky, servis přes prostředníka TRIMR (Luboš 1. 1. 2027). Zařadit jen po jeho potvrzení rozsahu.
+- Hyundai Glovis Nošovice, Saft a MSEM: jen jménem bez rozsahu (Luboš 2. 1. 2027).
 - Další dle seznamu od Luboše
 
 ### Pro zhotovitele `/pro-zhotovitele`
@@ -152,7 +154,7 @@ Název:           MCnet, s.r.o.
 IČO:             25394720
 DIČ:             CZ25394720
 Sídlo:           J. Opletala 924, 738 01 Frýdek-Místek (dle ARES)
-Telefon:         +420 777 701 721
+Telefon:         +420 777 701 712 (firemní, k potvrzení), Luboš +420 777 701 721
 Datová schránka: t4wksyx (ze smluv MGO a IBC)
 Zápis v OR:      Krajský soud v Ostravě, oddíl C, vložka 18136
 Kontakty:        Ing. Luboš Mikula, Ph.D. – poptávky, příprava staveb (není jednatel, neuvádět „jednatel“); Josef Mikula – realizace staveb
