@@ -492,7 +492,7 @@ ${m.noindex ? '<meta name="robots" content="noindex">\n' : ''}${og.map(([k, v]) 
   ${body}
 </main>
 ${paticka(m.contact !== false)}${page.url === '/kontakt' ? '' : `
-<div class="lista"><a href="${telHref()}">Zavolat</a> <a href="${esc(mailHref('Poptávka'))}">Napsat</a></div>`}
+<nav class="lista" aria-label="Rychlý kontakt"><a href="${telHref()}">Zavolat</a> <a href="${esc(mailHref('Poptávka'))}">Napsat</a></nav>`}
 <script src="${P}js/menu.js?v=${VER_JS}" defer></script>${firma.statistiky ? `
 <script defer src="/u/script.js" data-website-id="${firma.statistiky.umami_id}" data-host-url="/u" data-domains="${firma.statistiky.domeny}"></script>` : ''}
 </body>
