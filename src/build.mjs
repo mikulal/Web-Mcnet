@@ -168,14 +168,24 @@ const parts = {
       : `<a class="${cls}" href="${telHref()}">${esc(firma.telefon)}</a>`;
   },
   refTable() {
-    return parts.vypis(['teplarna', ...refs.filter((r) => !r.slug.startsWith('detmarovice-')).map((r) => r.slug)]);
+    // Skupiny podle zákazníka, celý seznam se má vejít na první obrazovku
+    const skup = [
+      ['Průmysl', 0, ['energetika', 'průmysl']], ['Úřady a policie', 3, ['veřejná správa', 'veřejné budovy', 'bezpečnostní složky']],
+      ['Školy', 1, ['školství']], ['Nemocnice', 2, ['zdravotnictví']],
+    ];
+    const zbytek = refs.filter((r) => !skup.some(([, , k]) => k.includes(r.sektor)));
+    if (zbytek.length) warn(`Reference bez skupiny v seznamu: ${zbytek.map((r) => r.slug).join(', ')}`);
+    return `<div class="seznam">${skup.map(([t, o, k]) => {
+      const slugy = refs.filter((r) => k.includes(r.sektor) && !r.slug.startsWith('detmarovice-')).map((r) => r.slug);
+      return `<section><h2>${konektor(BARVA[OBORY[o][0]])}${t}</h2>${parts.vypis(o ? slugy : ['teplarna', ...slugy])}</section>`;
+    }).join('')}</div>`;
   },
   // Zakázky s rozsahem, každá se dá otevřít
   vypis(slugs, tag = 'h3') {
     return `<ul class="zakazky">${slugs.map((s) => {
       const r = s === 'teplarna' ? { nazev: 'Teplárna Dětmarovice, tři optické trasy', slug: 'teplarna-detmarovice', rozsah: '850 m, 52 vláken, 104 svarů', rok: '2026', detail: true } : refBySlug[s];
       if (!r) { warn(`Neznámá reference: ${s}`); return ''; }
-      return `<li><${tag}>${r.detail ? `<a href="${refUrl(r)}">${esc(r.nazev)}</a>` : esc(r.nazev)}</${tag}><p>${esc(r.rozsah)}</p><span>${esc(r.rok)}</span></li>`;
+      return `<li><${tag}>${r.detail ? `<a href="${refUrl(r)}">${esc(r.kratky_nazev || r.nazev)}</a>` : esc(r.nazev)}</${tag}><p>${esc(r.rozsah)}</p><span>${esc(r.rok)}</span></li>`;
     }).join('')}</ul>`;
   },
   // Rozcestník v hlavičce: pět kreseb na jednom vláknu, každá vede k části níž
@@ -414,13 +424,13 @@ function layout(page) {
   }<li aria-current="page">${esc(m.crumb || m.h1)}</li></ol></nav>`;
 
   const barva = barvaStranky(page);
-  const head = m.h1 ? `<section class="page-head${maKresbu(m.kresba) ? ' s-kresbou' : m.vyber ? ' s-vyberem' : ''}">
+  const head = m.h1 ? `<section class="page-head${maKresbu(m.kresba) ? ' s-kresbou' : m.vyber ? ' s-vyberem' : m.nizka ? ' s-vyberem nizka' : ''}">
     ${maKresbu(m.kresba) ? kresba(m.kresba, barva) : ''}
     <div class="wrap">
       ${crumbs}
       <h1>${esc(m.h1)}</h1>
       ${m.lead ? `<p class="lead">${m.lead}</p>` : ''}
-      ${m.vyber ? parts.proKohoVyber() : maKresbu(m.kresba) ? '' : `<svg class="vlakno" aria-hidden="true" width="104" height="24" viewBox="0 0 104 24">${vlakno('M-3000 12H84', barva, 3)}<rect x="82" y="7" width="22" height="10" rx="1" fill="${barva}"/></svg>`}
+      ${m.vyber ? parts.proKohoVyber() : maKresbu(m.kresba) || m.nizka ? '' : `<svg class="vlakno" aria-hidden="true" width="104" height="24" viewBox="0 0 104 24">${vlakno('M-3000 12H84', barva, 3)}<rect x="82" y="7" width="22" height="10" rx="1" fill="${barva}"/></svg>`}
     </div>
   </section>` : '';
 
