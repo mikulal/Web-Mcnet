@@ -3,10 +3,17 @@
   "title": "Reference: optické trasy a datové sítě | MCnet",
   "description": "Realizace MCnet: optické trasy v Teplárně Dětmarovice, sítě pro školy v Ostravě, rozvody v městské nemocnici a další zakázky s rozsahem a rokem.",
   "h1": "Reference",
-  "nizka": true,
   "lead": "Zakázky, které jsme dodali přímo investorovi nebo jako dodavatel zhotovitele stavby. U každé uvádíme rozsah a rok."
 }
 -->
-<div class="wrap telo telo-seznam">
+<section class="podobne" aria-labelledby="vyb-h">
+    <div class="wrap">
+      <h2 id="vyb-h">Pět zakázek podle toho, kdo jste</h2>
+      {{ukazky}}
+    </div>
+    <a class="dolu" href="#vsechny"><span>Všechny zakázky</span><svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26"><path d="M13 3V22M4.500 13.500L13 22L21.500 13.500" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></a>
+  </section>
+  <div class="wrap telo">
+    <h2 id="vsechny">Všechny zakázky</h2>
     {{ref_table:all}}
   </div>

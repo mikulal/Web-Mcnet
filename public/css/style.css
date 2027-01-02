@@ -90,6 +90,12 @@ figcaption{padding-top:10px;font-size:16px;line-height:1.45;color:var(--muted)}
 .ukazka.je .kresba>path[stroke-width="3"]:not([stroke="#fff"]):not([stroke="#c6d2dd"]){stroke-dasharray:4200;animation:natahni 1s cubic-bezier(.3,0,.2,1)}
 @keyframes natahni{from{stroke-dashoffset:1300}to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){.ukazka.je .kresba>path{animation:none!important}}
+/* Šipka dolů: drží se u spodního okraje okna, dokud nedojede na konec modré plochy */
+.podobne:has(.dolu){overflow:clip}
+.dolu{position:sticky;bottom:0;z-index:3;display:flex;align-items:center;justify-content:center;gap:14px;min-height:60px;background:#fff;color:var(--navy);font-weight:700;font-size:19px;text-decoration:none;border-bottom:1px solid var(--line)}
+.dolu:hover{background:var(--plech)}.dolu:hover span{text-decoration:underline}
+#vsechny{scroll-margin-top:32px}
+@media (prefers-reduced-motion:no-preference){html:has(.dolu){scroll-behavior:smooth}}
 .zakazky{list-style:none;margin:28px -20px 0}
 .zakazky li{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr) 110px;gap:4px 32px;align-items:baseline;padding:18px 20px;border-radius:3px}
 .zakazky li:has(a):hover{background:var(--plech)}
@@ -193,22 +199,11 @@ figcaption{padding-top:10px;font-size:16px;line-height:1.45;color:var(--muted)}
 .obor .zakazky h3,.prose .zakazky h3{font-size:19px;margin:0;grid-column:1/-1;color:var(--link)}
 .obor .zakazky li:hover,.prose .zakazky li:hover{background:none}.obor .zakazky li:hover a,.prose .zakazky li:hover a{text-decoration:underline}
 .obor .zakazky p,.obor .zakazky span,.prose .zakazky p,.prose .zakazky span{font-size:16px;color:var(--muted);text-align:left}
-/* Seznam referencí: dva sloupce skupin, vše na první obrazovce */
-.nizka .wrap{padding-top:18px;padding-bottom:0}.page-head.nizka h1{margin-top:8px;font-size:clamp(32px,3.2vw,42px)}.nizka .lead{margin:6px 0 20px;font-size:18px}
-.telo-seznam{padding-top:26px;padding-bottom:64px}
-.seznam{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px clamp(40px,6vw,88px)}
-.seznam h2{display:flex;align-items:center;gap:14px;font-size:22px;line-height:1.3}.seznam .kon{flex:none;margin-left:-4px}
-.seznam .zakazky{margin:2px 0 0 74px}
-.seznam .zakazky li{grid-template-columns:minmax(0,1fr) auto;gap:0 20px;padding:5px 0}
-.seznam .zakazky li:hover{background:none}.seznam .zakazky li:hover a{text-decoration:underline}
-.seznam .zakazky h3{grid-column:1/-1;font-size:18px;line-height:1.3;color:var(--link)}
-.seznam .zakazky p,.seznam .zakazky span{font-size:15px;line-height:1.35;color:var(--muted)}
-.telo-seznam .rozcestnik{margin-bottom:20px}@media (min-width:821px){.telo-seznam .rozcestnik li{padding-bottom:12px}.telo-seznam .rozcestnik h2{font-size:24px;line-height:34px}.telo-seznam .rozcestnik .kon{top:7px}.telo-seznam .rozcestnik p{margin:0;max-width:none;font-size:17px;line-height:1.45}}
 .osoba strong{display:block;font-size:30px;line-height:1.3;color:var(--navy)}
 .telo.kontakt h2{margin-top:44px;font-size:28px}
 .lide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px;margin:18px 0 0}
 .clovek h3{font-size:21px}.clovek p{margin:2px 0 6px;color:var(--muted)}.clovek a{display:block;line-height:1.75}
-@media (min-width:821px){.prose>p{text-align:justify;hyphens:auto}.prose>p.end{text-align:left}}
+@media (min-width:821px){.prose>p,.odstavec,.telo>p{text-align:justify;hyphens:auto}.prose>p.end{text-align:left}}
 
 /* Patička s poptávkou */
 .site-foot{background:var(--navy);color:var(--na-modre)}
@@ -264,7 +259,6 @@ figcaption{padding-top:10px;font-size:16px;line-height:1.45;color:var(--muted)}
   .kresba{position:static;display:block;width:calc(100% - 40px);margin:0 20px 8px}
   .telo,.sec{padding-top:48px;padding-bottom:64px}
   .rozcestnik li{padding-left:72px;padding-bottom:34px}.rozcestnik .kon{left:-12px}
-  .seznam{grid-template-columns:minmax(0,1fr)}
   .vyber ul{gap:14px}.vyber a{font-size:16px}
   .obor .wrap{grid-template-columns:minmax(0,1fr)}
   .rozcestnik h2{line-height:1.25;padding-top:8px}
@@ -288,6 +282,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
   .lista{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:8;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:var(--navy);border-top:1px solid #34526d}
   .lista a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:3px;border:1px solid #fff;color:#fff;font-weight:700;font-size:17px;text-decoration:none}
   .lista a:first-child{background:#fff;color:var(--navy)}
+  .dolu{bottom:calc(65px + env(safe-area-inset-bottom));min-height:50px;font-size:17px}
   .site-bar{min-height:56px}.logo{font-size:28px}
   .nav a{min-height:46px}
   .hero h1{font-size:37px}.hero .wrap{padding-top:26px;padding-bottom:14px}.hero .lead{margin:12px 0 0}.hero .btn{display:none}
@@ -311,7 +306,6 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
   .prose h2{margin-top:30px}.prose>h2:first-child{margin-top:0}
   .prose li{margin-bottom:6px}
   .obor{padding:26px 0 18px}.obor .wrap{gap:0}.obor h2{font-size:24px}.obor .zakazky{margin:12px 0 0}.potiz{font-size:17px}
-  .page-head.nizka h1{font-size:30px}.nizka .lead{font-size:16px;margin-bottom:12px}.telo-seznam{padding-top:18px;padding-bottom:28px}.seznam{gap:16px}.seznam h2{font-size:20px}.seznam .kon{margin-left:-16px}.seznam .zakazky{margin-left:0}.seznam .zakazky li{min-height:44px}
   .s-vyberem .wrap{padding-bottom:12px}.s-vyberem .lead{margin-bottom:8px}.vyber ul{display:block}.vyber a{display:flex;align-items:center;gap:16px;min-height:58px;font-size:18px}.vyber .kresba{width:88px;flex:none;margin:0}.vyber path[stroke="#3d6180"]{display:none}
   .lide{grid-template-columns:minmax(0,1fr);gap:18px;margin:14px 0 0}.telo.kontakt h2{margin-top:28px;font-size:24px}.clovek a{display:flex;align-items:center;min-height:44px;width:max-content;max-width:100%}.osoba{margin-bottom:20px}.osoba strong{font-size:25px}
   .rozcestnik li{padding-left:58px;padding-bottom:18px}.rozcestnik .kon{left:-16px}.rozcestnik h2{font-size:21px}
