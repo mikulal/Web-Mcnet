@@ -85,11 +85,11 @@ const OBORY = [
 ];
 // Přehled „Pro koho“: situace zákazníka, co uděláme, zakázky
 const PRO_KOHO = [
-  ['/pro-zadavatele/prumyslove-arealy', 'prumyslove-arealy', 'Průmysl a sklady', 'Nová hala nemá připojení, signál ve skladu vypadává nebo stará trasa mezi budovami už nestačí. Výrobu přitom zastavit nejde.', 'Objekty propojíme optikou, v halách uděláme datové rozvody a Wi‑Fi a k rozvaděčům přivedeme napájení. Práci naplánujeme s údržbou do odstávek a mimo směny.', ['teplarna', 'therm-ostrava', 'cs-cont-zlate-hory-wifi'], firma.dalsi_zakaznici_prumysl],
-  ['/pro-zadavatele/skoly', 'skoly', 'Školy', 'Ve třídách nestačí Wi‑Fi, kabeláž pamatuje první počítačovou učebnu a na práci jsou dva měsíce prázdnin.', 'Síť navrhneme po učebnách, natáhneme kabely, osadíme a nastavíme přístupové body. Správce školy u nás projde zaškolením.', ['maticni-gymnazium-ostrava', 'sus-ostrava-sitova-infrastruktura', 'zs-havirov-sumbark']],
-  ['/pro-zadavatele/zdravotnictvi', 'zdravotnictvi', 'Nemocnice', 'Oddělení se kvůli kabelům nevyklidí a každý prostup mezi požárními úseky musí být utěsněný a doložený.', 'Postupujeme po úsecích, které schválí provoz. Použijeme kabely v předepsané třídě reakce na oheň a prostupy předáme s fotodokumentací.', ['nemocnice-fifejdy-arealove-rozvody-mar']],
-  ['/pro-zadavatele/obce-a-urady', 'obce-a-urady', 'Obce, úřady a policie', 'Zakázka musí projít soutěží, rozpočet je daný a do budovy se někdy dostanete jen podle jmenného seznamu.', 'Připravíme projekt s výkazem výměr nebo se sami přihlásíme do soutěže. Stavbu vedeme od nabídky po dokumentaci skutečného provedení.', ['vez-nove-radnice-ostrava', 'ibc-ostrava-slaboproude-kabelaze', 'krp-msk-uo-karvina-dps', 'pcr-oo-frydlant-nad-ostravici']],
-  ['/pro-zhotovitele', 'stavba', 'Stavební a elektromontážní firmy', 'Vyhráli jste stavbu a v rozpočtu je optika nebo slaboproud, na které nemáte lidi ani přístroje.', 'Oceníme vaše položky, napojíme se na harmonogram a předáme vám protokoly, které potřebujete k předání celé stavby.', ['detmarovice-so04-so09', 'sus-ostrava-sitova-infrastruktura']],
+  ['/pro-zadavatele/prumyslove-arealy', 'prumyslove-arealy', 'Průmysl a sklady', 'Připojení nové haly, Wi‑Fi ve skladu nebo náhrada staré trasy mezi budovami, a to bez zastavení výroby.', 'Objekty propojíme optikou, v halách uděláme datové rozvody a Wi‑Fi a k rozvaděčům přivedeme napájení. Práci naplánujeme s údržbou do odstávek a mimo směny.', ['teplarna', 'prumyslove-podniky-trasy', 'therm-ostrava', 'cs-cont-zlate-hory-wifi']],
+  ['/pro-zadavatele/skoly', 'skoly', 'Školy', 'Wi‑Fi s dostatečnou kapacitou pro celé třídy a nová kabeláž, kterou je potřeba stihnout o prázdninách.', 'Síť navrhneme po učebnách, natáhneme kabely, osadíme a nastavíme přístupové body. Správce sítě zaškolíme.', ['maticni-gymnazium-ostrava', 'sus-ostrava-sitova-infrastruktura', 'zs-havirov-sumbark']],
+  ['/pro-zadavatele/zdravotnictvi', 'zdravotnictvi', 'Nemocnice', 'Montáž za provozu oddělení a doložená požární bezpečnost kabelů i prostupů.', 'Postupujeme po úsecích, které schválí provoz. Použijeme kabely v předepsané třídě reakce na oheň a prostupy předáme s fotodokumentací.', ['nemocnice-fifejdy-arealove-rozvody-mar']],
+  ['/pro-zadavatele/obce-a-urady', 'obce-a-urady', 'Obce, úřady a policie', 'Veřejné zakázky s pevným rozpočtem, často v budovách s řízeným vstupem.', 'Připravíme projekt s výkazem výměr nebo se sami přihlásíme do soutěže. Stavbu vedeme od nabídky po dokumentaci skutečného provedení.', ['vez-nove-radnice-ostrava', 'ibc-ostrava-slaboproude-kabelaze', 'krp-msk-uo-karvina-dps', 'pcr-oo-frydlant-nad-ostravici']],
+  ['/pro-zhotovitele', 'stavba', 'Stavební a elektromontážní firmy', 'Dodávka optické nebo slaboproudé části stavby podle vašeho výkazu výměr.', 'Oceníme vaše položky, napojíme se na harmonogram a předáme vám protokoly, které potřebujete k předání celé stavby.', ['detmarovice-so04-so09', 'sus-ostrava-sitova-infrastruktura']],
 ];
 const DALSI = [
   ['/pro-zhotovitele', 'Pro zhotovitele', 'Máte v zakázce optiku? Naceníme ji položku po položce podle vašeho výkazu výměr.'],
@@ -129,7 +129,6 @@ function arealMobil() {
 }
 const radek = ([u, t, p], tag) => `<li>${konektor(BARVA[u])}<${tag}><a href="${u}">${esc(t)}</a></${tag}><p>${esc(p)}</p></li>`;
 
-const dalsiZakaznici = () => esc(firma.dalsi_zakaznici_prumysl).replace(/\*([^*]+)\*/g, '<strong>$1</strong>');
 const parts = {
   vyvody(co) {
     const list = { sluzby: SLUZBY, obory: OBORY, dalsi: DALSI }[co];
@@ -179,10 +178,14 @@ const parts = {
       return `<li><${tag}>${r.detail ? `<a href="${refUrl(r)}">${esc(r.nazev)}</a>` : esc(r.nazev)}</${tag}><p>${esc(r.rozsah)}</p><span>${esc(r.rok)}</span></li>`;
     }).join('')}</ul>`;
   },
+  // Rozcestník v hlavičce: pět kreseb na jednom vláknu, každá vede k části níž
+  proKohoVyber() {
+    return `<nav class="vyber" aria-label="Pro koho pracujeme"><ul>${PRO_KOHO.map(([u, k, t]) => `<li><a href="#${k}">${kresba(k, VLAKNA[0])}<span>${esc(t)}</span></a></li>`).join('')}</ul></nav>`;
+  },
   proKoho() {
-    return PRO_KOHO.map(([u, k, t, potiz, reseni, zak, dalsi]) => `<section class="obor"><div class="wrap">
-      <div class="obor-kresba">${kresba(k, BARVA[u])}</div>
-      <div class="obor-text"><h2><a href="${u}">${esc(t)}</a></h2><p class="potiz">${esc(potiz)}</p><p>${esc(reseni)}</p>${parts.vypis(zak)}${dalsi ? `<p class="dalsi">${dalsiZakaznici()}</p>` : ''}<p><a href="${u}">${u === '/pro-zhotovitele' ? 'Jak probíhá subdodávka' : `Podrobně: ${esc(t[0].toLowerCase() + t.slice(1))}`}</a></p></div>
+    return PRO_KOHO.map(([u, k, t, potiz, reseni, zak]) => `<section class="obor" id="${k}"><div class="wrap">
+      <div class="obor-text"><h2><a href="${u}">${esc(t)}</a></h2><p class="potiz">${esc(potiz)}</p><p>${esc(reseni)}</p><p><a href="${u}">${u === '/pro-zhotovitele' ? 'Jak probíhá subdodávka' : `Podrobně: ${esc(t[0].toLowerCase() + t.slice(1))}`}</a></p></div>
+      ${parts.vypis(zak)}
     </div></section>`).join('\n');
   },
   refList(slugs) {
@@ -248,7 +251,6 @@ case 'svg': { const [n, cls] = arg.split('|'); return `<figure class="diagram ${
       case 'svazek': return svazekUvod();
       case 'vyvody': return parts.vyvody(arg);
       case 'vypis': return parts.vypis(arg.split(','));
-      case 'dalsi_zakaznici': return dalsiZakaznici();
       case 'pro_koho': return parts.proKoho();
       case 'rozcestnik': return parts.rozcestnik(arg);
       case 'trasa': { const r = refBySlug[arg]; if (!r?.trasa) { warn(`Chybí trasa: ${arg}`); return ''; } return parts.trasa(r.trasa); }
@@ -412,13 +414,13 @@ function layout(page) {
   }<li aria-current="page">${esc(m.crumb || m.h1)}</li></ol></nav>`;
 
   const barva = barvaStranky(page);
-  const head = m.h1 ? `<section class="page-head${maKresbu(m.kresba) ? ' s-kresbou' : ''}">
+  const head = m.h1 ? `<section class="page-head${maKresbu(m.kresba) ? ' s-kresbou' : m.vyber ? ' s-vyberem' : ''}">
     ${maKresbu(m.kresba) ? kresba(m.kresba, barva) : ''}
     <div class="wrap">
       ${crumbs}
       <h1>${esc(m.h1)}</h1>
       ${m.lead ? `<p class="lead">${m.lead}</p>` : ''}
-      ${maKresbu(m.kresba) ? '' : `<svg class="vlakno" aria-hidden="true" width="104" height="24" viewBox="0 0 104 24">${vlakno('M-3000 12H84', barva, 3)}<rect x="82" y="7" width="22" height="10" rx="1" fill="${barva}"/></svg>`}
+      ${m.vyber ? parts.proKohoVyber() : maKresbu(m.kresba) ? '' : `<svg class="vlakno" aria-hidden="true" width="104" height="24" viewBox="0 0 104 24">${vlakno('M-3000 12H84', barva, 3)}<rect x="82" y="7" width="22" height="10" rx="1" fill="${barva}"/></svg>`}
     </div>
   </section>` : '';
 

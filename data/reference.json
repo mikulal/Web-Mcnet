@@ -416,6 +416,40 @@
       "kratky_nazev": "Základní škola Havířov-Šumbark"
     },
     {
+      "slug": "prumyslove-podniky-trasy",
+      "nazev": "Metalické a optické trasy, Hyundai Glovis, Saft a MSEM",
+      "kratky_nazev": "Hyundai Glovis, Saft a MSEM",
+      "mesto": "Nošovice",
+      "objednatel": "Hyundai Glovis, Saft, MSEM",
+      "zhotovitel": "",
+      "tabulka_objednatel": "Hyundai Glovis, Saft, MSEM",
+      "sektor": "průmysl",
+      "sluzby": [
+        "opticke-trasy",
+        "strukturovana-kabelaz"
+      ],
+      "doba_realizace": "průběžně podle potřeby",
+      "rok": "průběžně",
+      "rozsah": "menší zakázky podle potřeb provozu",
+      "rozsah_detail": [
+        "metalické datové trasy",
+        "optické trasy"
+      ],
+      "detail": true,
+      "odstavce": {
+        "zadani": "Pro průmyslové podniky v regionu jsme průběžně budovali metalické a optické trasy. Patří mezi ně Hyundai Glovis v Nošovicích, výrobce průmyslových baterií Saft v Raškovicích a energetická společnost MSEM.",
+        "omezeni": "",
+        "dodali": "Šlo o menší zakázky, které vznikaly podle aktuálních potřeb provozu, například při doplnění nebo rozšíření stávající sítě.",
+        "predano": ""
+      },
+      "fotky": [],
+      "souvisejici": [
+        "therm-ostrava",
+        "detmarovice-so06-so09"
+      ],
+      "description": "Metalické a optické trasy pro průmyslové podniky Hyundai Glovis v Nošovicích, Saft v Raškovicích a MSEM. Menší zakázky podle potřeb provozu."
+    },
+    {
       "zhotovitel": "",
       "detail": true,
       "odstavce": {

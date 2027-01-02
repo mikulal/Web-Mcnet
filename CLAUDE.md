@@ -56,7 +56,7 @@ Navigace (hlavička): Služby, Pro koho, Reference, Pro zhotovitele, O firmě, K
 
 ## 4. Obsah stránek
 
-**Luboš 2. 1. 2027 (má přednost):** hlavní kontakt je info@mcnet.cz a firemní telefon 777 701 712, jména Luboše a Josefa jen na `/kontakt`. V hlavičce oficiální název „MCnet, s.r.o.“. Obory se jmenují „Pro koho“ a začínají situací zákazníka, ne normou. Každá reference má vlastní stránku a dá se otevřít. Hyundai Glovis, Saft a MSEM uvádět jménem (`dalsi_zakaznici_prumysl` ve `firma.json`), vlastní stránku dostanou, až Luboš dodá rozsah. O firmě: od roku 1998, 28 let, vlastní metropolitní síť ve FM, optika a slaboproud, projekce, veřejné zakázky si sami soutěžíme, tým cca 5 lidí. Delší texty na počítači zarovnat do bloku, na telefonu vlevo.
+**Luboš 2. 1. 2027 (má přednost):** hlavní kontakt je info@mcnet.cz a firemní telefon 777 701 712, jména Luboše a Josefa jen na `/kontakt`. V hlavičce oficiální název „MCnet, s.r.o.“. Obory se jmenují „Pro koho“ a začínají situací zákazníka, ne normou. Každá reference má vlastní stránku a dá se otevřít. Přehled musí na první obrazovce ukázat všech pět skupin, části pod ním krátké. Hyundai Glovis, Saft a MSEM: průběžné menší zakázky, metalické a optické trasy, společná reference `prumyslove-podniky-trasy`. Texty vážným tónem, ne familiárně. Telefon na Josefa zatím neuvádět. O firmě: od roku 1998, 28 let, vlastní metropolitní síť ve FM, optika a slaboproud, projekce, veřejné zakázky si sami soutěžíme, tým cca 5 lidí. Delší texty na počítači zarovnat do bloku, na telefonu vlevo.
 
 ### Úvod `/`
 Rozcestník: úvodní plocha se svazkem vláken a titulkem „Propojujeme haly, budovy a areály“ (vybral Luboš), služby, obory, pro zhotovitele, odborné texty a firma, ukázka zakázky s výběrem podle typu zákazníka (`ukazky()` v `src/build.mjs`), mapka, kontakt. Reference nesmí být hned nahoře (Luboš 1. 1. 2027). Každá část vede na vlastní stránku.
@@ -84,7 +84,7 @@ Reference k zpracování (data doplní Luboš, do té doby `[PLACEHOLDER]`, nikd
 - Instalace 11 AP Wi‑Fi, CS-Cont Zlaté Hory (objednatel ICZ a.s., 2022)
 - Upřesněno 1. 1. 2027: Dětmarovice jsou hlavní reference, všechny tři trasy na `/reference/teplarna-detmarovice`. Mosty (NM1 apod.) nikde neuvádět. Gymnázium má 8 přepínačů, ne 7. Přístupové body a přepínače jsou HPE Aruba, ostatní prvky jiné značky.
 - Nepsat „žádný další subdodavatel“ ani „vše vlastními lidmi“.
-- Hyundai Glovis Nošovice, Saft a MSEM: jen jménem bez rozsahu (Luboš 2. 1. 2027).
+- Hyundai Glovis Nošovice, Saft a MSEM: společná reference, menší zakázky bez čísel (Luboš 2. 1. 2027).
 - Další dle seznamu od Luboše
 
 ### Pro zhotovitele `/pro-zhotovitele`

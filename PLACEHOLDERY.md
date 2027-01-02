@@ -10,7 +10,7 @@ Generováno skriptem `node src/build.mjs`. Po doplnění údajů v `data/*.json`
 
 ## Reference (data/reference.json)
 
-Detailní stránky se generují až s `"detail": true`. Zatím: 13 z 13.
+Detailní stránky se generují až s `"detail": true`. Zatím: 14 z 14.
 
 ### Optická trasa SO04 – SO09, Teplárna TAS Dětmarovice
 - vše vyplněno
@@ -37,6 +37,9 @@ Detailní stránky se generují až s `"detail": true`. Zatím: 13 z 13.
 - vše vyplněno
 
 ### Optické rozvody, základní škola Havířov-Šumbark
+- vše vyplněno
+
+### Metalické a optické trasy, Hyundai Glovis, Saft a MSEM
 - vše vyplněno
 
 ### Optická trasa do skladu, Therm Ostrava
