@@ -326,6 +326,17 @@ function jsonLd(page) {
       inLanguage: 'cs',
     });
   }
+  if (page.url.startsWith('/know-how/') && page.url !== '/know-how/') {
+    graph.push({
+      '@type': 'Article',
+      headline: page.meta.h1,
+      url: SITE + page.url,
+      description: page.meta.description,
+      author: { '@id': `${SITE}/#firma` },
+      publisher: { '@id': `${SITE}/#firma` },
+      inLanguage: 'cs',
+    });
+  }
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
 }
 
@@ -512,7 +523,8 @@ for (const r of refs.filter((x) => x.detail)) {
     ['Objednatel', r.objednatel], ...(r.zhotovitel ? [['Zhotovitel', r.zhotovitel]] : []),
     ['Obor', r.sektor], ['Doba realizace', r.doba_realizace],
     ...(r.dodavka ? [] : [['Rozsah', r.rozsah_detail]]),
-  ].filter(([, v]) => v && v.length).map(([k, v]) => `<div><dt>${esc(k)}</dt> <dd>${[].concat(v).map(esc).join('<br>')}</dd></div>`).join('');
+  ].filter(([, v]) => v && v.length).map(([k, v]) => `<div><dt>${esc(k)}</dt> <dd>${[].concat(v).map(esc).join('<br>')}</dd></div>`).join('')
+    + `<div><dt>Služby</dt> <dd>${SLUZBY.filter(([u]) => r.sluzby.includes(u.slice(8))).map(([u, t]) => `<a href="${u}">${esc(t)}</a>`).join('<br>')}</dd></div>`;
   const odst = ['zadani', 'omezeni', 'dodali', 'predano'].map((k) => r.odstavce[k]).filter(Boolean).map((p) => `<p>${esc(p)}</p>`).join('\n');
   const fotky = r.fotky.length > 1
     ? r.fotky.slice(1).map((f) => `<figure><picture><source srcset="/img/${esc(f.soubor)}.webp" type="image/webp"><img src="/img/${esc(f.soubor)}.jpg" width="${f.sirka}" height="${f.vyska}" alt="${esc(f.alt)}" loading="lazy"></picture><figcaption>${esc(f.popisek)}</figcaption></figure>`).join('')
