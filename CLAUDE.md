@@ -58,6 +58,8 @@ Navigace (hlavička): Služby, Pro koho, Reference, Pro zhotovitele, O firmě, K
 
 **Luboš 2. 1. 2027 (má přednost):** hlavní kontakt je info@mcnet.cz a firemní telefon 777 701 712, jména Luboše a Josefa jen na `/kontakt`. V hlavičce oficiální název „MCnet, s.r.o.“. Obory se jmenují „Pro koho“ a začínají situací zákazníka, ne normou. Každá reference má vlastní stránku a dá se otevřít. Přehled musí na první obrazovce ukázat všech pět skupin, části pod ním krátké. `/reference/`: nahoře velká ukázka se záložkami, u spodního okraje okna klikací šipka „Všechny zakázky“ na seznam pod ní (zmenšený seznam místo ukázky Luboš odmítl). Hyundai Glovis, Saft a MSEM: průběžné menší zakázky, metalické a optické trasy, společná reference `prumyslove-podniky-trasy`. Texty vážným tónem, ne familiárně. Telefon na Josefa zatím neuvádět. O firmě: od roku 1998, 28 let, vlastní metropolitní síť ve FM, optika a slaboproud, projekce, veřejné zakázky si sami soutěžíme, tým cca 5 lidí. Delší texty na počítači zarovnat do bloku, na telefonu vlevo.
 
+**Audit 2. 1. 2027:** certifikace metaliky se měří podle ČSN EN 61935-1 (ČSN EN 50346 neplatí od 2/2021), útlum jednovidu ČSN EN IEC 61280-4-2, mnohovidu 61280-4-1. Píšeme „svary“, ne „sváry“. Neslibovat výsledek kontroly TDI ani jednu třídu kabelu pro všechny stavby (určuje ji PBŘ). Objednatel ZŠ Havířov-Šumbark je TRIMR s.r.o.
+
 ### Úvod `/`
 Rozcestník: úvodní plocha se svazkem vláken a titulkem „Propojujeme haly, budovy a areály“ (vybral Luboš), služby, obory, pro zhotovitele, odborné texty a firma, ukázka zakázky s výběrem podle typu zákazníka (`ukazky()` v `src/build.mjs`), mapka, kontakt. Reference nesmí být hned nahoře (Luboš 1. 1. 2027). Každá část vede na vlastní stránku.
 

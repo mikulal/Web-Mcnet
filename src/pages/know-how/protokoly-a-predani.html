@@ -1,7 +1,7 @@
 <!--meta
 {
   "title": "Měřicí protokoly a dokumentace předání optiky | MCnet",
-  "description": "Co mají obsahovat OTDR protokoly, měření přímou metodou, certifikace metaliky a dokumentace skutečného provedení, aby předání prošlo kontrolou TDI.",
+  "description": "Co mají obsahovat OTDR protokoly, měření přímou metodou, certifikace metaliky a dokumentace skutečného provedení, aby předání nevázlo na dokladech.",
   "h1": "Měřicí protokoly a dokumentace skutečného provedení",
   "crumb": "Protokoly a předání",
   "lead": "Pro stavbyvedoucí a technický dozor, kteří přebírají optickou nebo metalickou síť. Co má být v protokolech, jak poznat neúplné měření a co patří do předávací dokumentace.",
@@ -28,7 +28,8 @@
 <p>Bez předřadného vlákna leží první konektor v mrtvé zóně přístroje a jeho útlum v protokolu chybí. Bez koncového vlákna chybí poslední konektor.</p>
 
 <h2 id="olts">Přímá metoda a útlumový rozpočet</h2>
-<p>Měření zdrojem a měřičem výkonu dává celkový útlum trasy přesněji než OTDR. Výsledek se porovnává s útlumovým rozpočtem, který se spočítá z délky a počtu spojení. Příklad pro jednovidové vlákno na 1310 nm s plánovacími hodnotami podle ČSN EN 50173-1:</p>
+<p>Měření zdrojem a měřičem výkonu (OLTS) udává celkový vložný útlum trasy mezi jejími konci. OTDR naopak ukazuje průběh trasy a polohu jednotlivých událostí, například svarů, konektorů nebo míst se zvýšeným útlumem. Obě metody se proto doplňují.</p>
+<p>Výsledek přímé metody se porovnává s útlumovým rozpočtem, který se spočítá z délky a počtu spojení. Příklad pro jednovidové vlákno na 1310 nm s plánovacími hodnotami podle ČSN EN 50173-1:</p>
 <dl class="kv">
   <div><dt>Vlákno 2,3 km</dt><dd>2,3 × 0,4 dB/km = 0,92 dB</dd></div>
   <div><dt>2 svary na trase</dt><dd>2 × 0,3 dB = 0,60 dB</dd></div>
@@ -38,7 +39,7 @@
 <p>Naměřená hodnota pod rozpočtem trasu potvrzuje. Protokol musí uvádět způsob referencování měřicích šňůr, jinak není jasné, kolik konektorů je ve výsledku započteno.</p>
 
 <h2 id="metalika">Certifikace metalické kabeláže</h2>
-<p>Každá linka se měří certifikačním přístrojem v konfiguraci permanent link podle ČSN EN 50346, s limity třídy E nebo EA. Protokol ukazuje výsledek vyhověl / nevyhověl a rezervu ke každému parametru. Výsledek označený hvězdičkou leží v pásmu nejistoty přístroje. Zadávací dokumentace by měla říct, zda je takový výsledek přípustný. K PDF patří i nativní soubory z přístroje, ze kterých lze protokoly kdykoli znovu vygenerovat.</p>
+<p>Každá linka se měří certifikačním přístrojem v konfiguraci permanent link podle ČSN EN 61935-1, s limity třídy E nebo EA podle ČSN EN 50173-1. Starší zadání ještě odkazují na ČSN EN 50346, která už neplatí. Protokol ukazuje výsledek vyhověl / nevyhověl a rezervu ke každému parametru. Výsledek označený hvězdičkou leží v pásmu nejistoty přístroje. Zadávací dokumentace by měla říct, zda je takový výsledek přípustný. K PDF patří i nativní soubory z přístroje, ze kterých lze protokoly kdykoli znovu vygenerovat.</p>
 
 <h2 id="dsp">Dokumentace skutečného provedení</h2>
 <ul>
@@ -82,7 +83,7 @@
   </ul>
 </div>
 <div>
-  <h2>Know-how</h2>
+  <h2>Další odborné texty</h2>
   <ul class="links">
     <li><a href="/know-how/vykaz-vymer-opticka-trasa">Výkaz výměr pro optickou trasu</a></li>
     <li><a href="/know-how/optika-ve-verejne-zakazce">Optika ve veřejné zakázce</a></li>

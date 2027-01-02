@@ -71,8 +71,8 @@ const VLAKNA = ['#2f7fd6', '#ff8a1f', '#2fa84f', '#8a5a34', '#8b98a5', '#ffffff'
 // Každé vlákno svazku vede na úvodní stránce k jedné službě, oboru nebo další stránce
 // a stejnou barvu má i hlavička té stránky. Pořadí shora dolů, v svazku zprava doleva.
 const SLUZBY = [
-  ['/sluzby/opticke-trasy', 'Optické trasy', 'Propojíme budovy v areálu: chráničky, zafouknutí kabelu, sváry a ukončení v rozvaděčích.', 'Jednovidová vlákna G.652D a G.657, mnohovidová OM3 až OM5, mikrotrubičky.'],
-  ['/sluzby/strukturovana-kabelaz', 'Strukturovaná kabeláž', 'Datové rozvody v kancelářích, školách a provozech, včetně rozvaděčů a změření každé linky.', 'Cat6 a Cat6A podle ČSN EN 50173 a 50174, kabely ve třídě B2ca.'],
+  ['/sluzby/opticke-trasy', 'Optické trasy', 'Propojíme budovy v areálu: chráničky, zafouknutí kabelu, svary a ukončení v rozvaděčích.', 'Jednovidová vlákna G.652D a G.657, mnohovidová OM3 až OM5, mikrotrubičky.'],
+  ['/sluzby/strukturovana-kabelaz', 'Strukturovaná kabeláž', 'Datové rozvody v kancelářích, školách a provozech, včetně rozvaděčů a změření každé linky.', 'Cat6 a Cat6A podle ČSN EN 50173 a 50174, třída reakce na oheň podle požárně bezpečnostního řešení stavby, například B2ca.'],
   ['/sluzby/aktivni-prvky', 'Aktivní prvky a Wi‑Fi', 'Přepínače, přístupové body a firewally nastavíme a předáme vašemu správci.', 'HPE Aruba, Cisco, Dell, Ubiquiti a MikroTik.'],
   ['/sluzby/mereni-a-dokumentace', 'Měření a dokumentace', 'Změříme i trasu, kterou stavěl někdo jiný, a doložíme ji protokolem.', 'OTDR na 1310 a 1550 nm, přímá metoda, certifikace metalických linek.'],
   ['/sluzby/projekce-slaboproudu', 'Projekce slaboproudu', 'Studie a dokumentace pro provádění stavby s výkazem výměr.', 'Datové rozvody, kontrola vstupu, kamery a Wi‑Fi podle vyhlášky 131/2024 Sb.'],
@@ -147,7 +147,7 @@ const parts = {
   },
   dodavka(list) {
     const c = [11, 10, 9, 8, 6, 5, 2];
-    return `<ul class="dodavka">${list.map(([a, b], i) => `<li>${konektor(VLAKNA[c[i % 7]])}<div><strong>${esc(a)}</strong><span>${esc(b)}</span></div></li>`).join('')}</ul>`;
+    return `<ul class="dodavka">${list.map(([a, b], i) => `<li>${konektor(VLAKNA[c[i % 7]])}<div><strong>${esc(a)}</strong> <span>${esc(b)}</span></div></li>`).join('')}</ul>`;
   },
   tel(cls = '') {
     return isPh(firma.telefon)
@@ -173,7 +173,7 @@ const parts = {
   // Zakázky s rozsahem, každá se dá otevřít
   vypis(slugs, tag = 'h3') {
     return `<ul class="zakazky">${slugs.map((s) => {
-      const r = s === 'teplarna' ? { nazev: 'Teplárna Dětmarovice, tři optické trasy', slug: 'teplarna-detmarovice', rozsah: '850 m, 52 vláken, 104 svarů', rok: '2026', detail: true } : refBySlug[s];
+      const r = s === 'teplarna' ? { nazev: 'Teplárna Dětmarovice, tři optické trasy', slug: 'teplarna-detmarovice', rozsah: '850 m, 52 vláken, 104 svarů pro SYSTHERM, DELAUDA a ČEZ ESL', rok: '2026', detail: true } : refBySlug[s];
       if (!r) { warn(`Neznámá reference: ${s}`); return ''; }
       return `<li><${tag}>${r.detail ? `<a href="${refUrl(r)}">${esc(r.nazev)}</a>` : esc(r.nazev)}</${tag}><p>${esc(r.rozsah)}</p><span>${esc(r.rok)}</span></li>`;
     }).join('')}</ul>`;
@@ -243,7 +243,7 @@ function render(tpl) {
       case 'ref_sluzba': return parts.refsForService(arg);
       case 'doklady': return parts.doklady();
       case 'emaily': return firma.emaily.map((e) => `<div><dt>${esc(e.ucel)}</dt><dd><a href="mailto:${esc(e.adresa)}">${esc(e.adresa)}</a></dd></div>`).join('\n            ');
-      case 'osoby': return firma.kontakty.map((k) => `<div class="clovek"><h3>${esc(k.jmeno)}</h3><p>${esc(k.role[0].toUpperCase() + k.role.slice(1))}</p>${k.telefon ? `<a href="tel:${k.telefon.replace(/[^\d+]/g, '')}">${esc(k.telefon)}</a>` : ''}<a href="mailto:${esc(k.email)}">${esc(k.email)}</a></div>`).join('');
+      case 'osoby': return firma.kontakty.map((k) => `<div class="clovek"><h3>${esc(k.jmeno)}</h3><p>${esc(k.role[0].toUpperCase() + k.role.slice(1))}</p><dl>${k.telefon ? `<div><dt>Telefon</dt> <dd><a href="tel:${k.telefon.replace(/[^\d+]/g, '')}">${esc(k.telefon)}</a></dd></div> ` : ''}<div><dt>E‑mail</dt> <dd><a href="mailto:${esc(k.email)}">${esc(k.email)}</a></dd></div></dl></div>`).join('');
 case 'svg': { const [n, cls] = arg.split('|'); return `<figure class="diagram ${cls || ''}">${svg(n)}</figure>`; }
       case 'kresba': return svg(arg);
       case 'areal': return arealMobil();
@@ -391,7 +391,7 @@ function paticka(kontakt) {
       <p class="foot-firma"><span class="f1"><strong>${esc(firma.nazev)}</strong><br>${esc(firma.sidlo.ulice)}<br>${esc(firma.sidlo.psc)} ${esc(firma.sidlo.obec)}</span><span>IČO ${esc(firma.ico)}<br>DIČ ${esc(firma.dic)}</span></p>
       <nav class="foot-nav" aria-label="Patička">
         ${FOOT.map(([h, links]) => `<p><b>${esc(h)}</b> ${links.map(([t, u]) => `<a href="${u}">${esc(t)}</a>`).join(' ')}</p>`).join('\n        ')}
-        <p class="foot-note">Jednotlivé sváry, měření a opravy do jednoho dne dělá naše značka <a href="https://fajbr.cz">Fajbr</a>.</p>
+        <p class="foot-note">Jednotlivé svary, měření a opravy do jednoho dne dělá naše značka <a href="https://fajbr.cz">Fajbr</a>.</p>
       </nav>
     </div>
   </div>
@@ -481,7 +481,7 @@ ${m.noindex ? '<meta name="robots" content="noindex">\n' : ''}${og.map(([k, v]) 
   ${body}
 </main>
 ${paticka(m.contact !== false)}${page.url === '/kontakt' ? '' : `
-<div class="lista"><a href="${telHref()}">Zavolat</a><a href="${esc(mailHref('Poptávka'))}">Napsat</a></div>`}
+<div class="lista"><a href="${telHref()}">Zavolat</a> <a href="${esc(mailHref('Poptávka'))}">Napsat</a></div>`}
 <script src="${P}js/menu.js?v=${VER_JS}" defer></script>${firma.statistiky ? `
 <script defer src="/u/script.js" data-website-id="${firma.statistiky.umami_id}" data-host-url="/u" data-domains="${firma.statistiky.domeny}"></script>` : ''}
 </body>
@@ -512,7 +512,7 @@ for (const r of refs.filter((x) => x.detail)) {
     ['Objednatel', r.objednatel], ...(r.zhotovitel ? [['Zhotovitel', r.zhotovitel]] : []),
     ['Obor', r.sektor], ['Doba realizace', r.doba_realizace],
     ...(r.dodavka ? [] : [['Rozsah', r.rozsah_detail]]),
-  ].map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${[].concat(v).map(esc).join('<br>')}</dd></div>`).join('');
+  ].filter(([, v]) => v && v.length).map(([k, v]) => `<div><dt>${esc(k)}</dt> <dd>${[].concat(v).map(esc).join('<br>')}</dd></div>`).join('');
   const odst = ['zadani', 'omezeni', 'dodali', 'predano'].map((k) => r.odstavce[k]).filter(Boolean).map((p) => `<p>${esc(p)}</p>`).join('\n');
   const fotky = r.fotky.length > 1
     ? r.fotky.slice(1).map((f) => `<figure><picture><source srcset="/img/${esc(f.soubor)}.webp" type="image/webp"><img src="/img/${esc(f.soubor)}.jpg" width="${f.sirka}" height="${f.vyska}" alt="${esc(f.alt)}" loading="lazy"></picture><figcaption>${esc(f.popisek)}</figcaption></figure>`).join('')

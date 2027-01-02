@@ -84,7 +84,7 @@
         "zadani": "Pro společnost DELAUDA jsme v Teplárně TAS Dětmarovice vybudovali optickou trasu z objektu biomasové kotelny SO06 do objektu AB (SO09). Jde o obdobné propojení jako trasa ze SO04, kterou jsme v areálu dokončili v květnu 2026.",
         "omezeni": "Celá trasa musela vést v chráničce. Její závěrečná část prochází kabelovým kanálem pod budovou SO09.",
         "dodali": "Položili jsme mikrotrubičku 14/10 v délce 250 m, ověřili ji tlakovou zkouškou a zafoukli 24vláknový mikrokabel G.657A1. Na obou koncích jsme vlákna svařili do optických van 24× SC, celkem 48 svarů, a dodali SFP moduly pro připojení technologie.",
-        "predano": "Předali jsme krycí list a protokoly OTDR všech 24 vláken, měřených z obou stran na 1310 a 1550 nm podle ČSN EN IEC 61280-4-1. Útlumy vláken, svarů i konektorů vyhověly limitům normy a projektové dokumentaci."
+        "predano": "Předali jsme krycí list a protokoly OTDR všech 24 vláken, měřených z obou stran na 1310 a 1550 nm. Útlumy vláken, svarů i konektorů vyhověly projektové dokumentaci."
       },
       "fotky": [
         {
@@ -182,7 +182,7 @@
       "odstavce": {
         "zadani": "Matiční gymnázium obnovovalo aktivní prvky školní sítě: Wi‑Fi, přepínače, firewall a úložiště. Zakázku jsme získali jako veřejnou zakázku malého rozsahu přímo od školy.",
         "omezeni": "",
-        "dodali": "Dodali jsme přístupové body a přepínače HPE Aruba, firewall nové generace, úložiště a záložní zdroj a osadili nový rozvaděč. Síť je rozdělená do oddělených sítí VLAN, přístupové body mají centrální správu. Přihlašování je napojené na školní doménu a škola je připojená do sítě eduroam.",
+        "dodali": "Dodali jsme přístupové body a přepínače HPE Aruba, firewall nové generace, úložiště a záložní zdroj a osadili nový rozvaděč. Síť je rozdělená na samostatné části (VLAN), přístupové body mají centrální správu. Přihlašování je napojené na školní doménu a škola je připojená do sítě eduroam.",
         "predano": "Součástí předání byl adresní plán, dokumentace nastavení a zaškolení správce sítě."
       },
       "fotky": [],
@@ -194,23 +194,23 @@
       "dodavka": [
         [
           "50 přístupových bodů HPE Aruba",
-          "Wi‑Fi 6 s centrální správou"
+          "standard Wi‑Fi 6, centrální správa"
         ],
         [
           "8 přepínačů HPE Aruba CX",
-          "po 48 portech, oddělené sítě VLAN, páteř 10 Gb/s"
+          "48 portů na přepínač, oddělené sítě VLAN, páteř 10 Gb/s"
         ],
         [
           "Firewall nové generace",
-          "pravidla, logování, licence na 5 let"
+          "bezpečnostní pravidla, logování a licence na 5 let"
         ],
         [
-          "Eduroam a přihlašování",
-          "RADIUS napojený na školní doménu"
+          "Přihlašování do sítě eduroam",
+          "ověřování přes server RADIUS napojený na školní doménu"
         ],
         [
           "Úložiště a virtualizace",
-          "4 disky po 8 TB, rozšíření serveru"
+          "čtyři disky po 8 TB a rozšíření stávajícího serveru"
         ],
         [
           "Rozvaděč a záložní zdroj",
@@ -218,7 +218,7 @@
         ],
         [
           "Dokumentace a zaškolení",
-          "adresní plán, předání správci sítě"
+          "adresní plán sítě a předání správci"
         ]
       ],
       "kratky_nazev": "Síť Matičního gymnázia v Ostravě"
@@ -321,7 +321,7 @@
       "odstavce": {
         "zadani": "Moravskoslezský kraj rozšiřoval kancelářské prostory v budově IBC v Ostravě. Zakázku jsme dodávali přímo kraji, v lednu a únoru 2026.",
         "omezeni": "",
-        "dodali": "Položili jsme 6 600 metrů datového kabelu Cat6 v třídě reakce na oheň B2ca-s1,d1,a1 a zapojili 60 dvojitých zásuvek, tedy 120 portů. Součástí byly silnoproudé rozvody a osvětlení s řízením DALI. Dodávka zahrnovala i související stavební úpravy a vzduchotechniku.",
+        "dodali": "Položili jsme 6 600 metrů datového kabelu Cat6 v třídě reakce na oheň B2ca-s1,d1,a1 a zapojili 60 dvojitých zásuvek, tedy 120 portů. Součástí byly silnoproudé rozvody a osvětlení s řízením DALI. Součástí zakázky byly i související stavební úpravy a vzduchotechnika.",
         "predano": "Předali jsme protokoly o měření datových kabelů, revizní zprávu a dokumentaci skutečného provedení."
       },
       "fotky": [
@@ -400,8 +400,8 @@
       "slug": "zs-havirov-sumbark",
       "nazev": "Optické rozvody, základní škola Havířov-Šumbark",
       "mesto": "Havířov",
-      "objednatel": "",
-      "tabulka_objednatel": "",
+      "objednatel": "TRIMR s.r.o.",
+      "tabulka_objednatel": "TRIMR s.r.o.",
       "sektor": "školství",
       "sluzby": [
         "opticke-trasy",
